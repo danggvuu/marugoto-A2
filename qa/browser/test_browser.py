@@ -1309,6 +1309,57 @@ class StudyFlows(unittest.TestCase):
         self.page.evaluate("switchTab('tab-quiz');toggleTimer()")
         self.assertTrue(self.page.evaluate('isTimerRunning'))
 
+    def test_a2_2_grammar_pdf_reference_tables_and_summary_links(self):
+        self.go('tests/On_Tap_Mini_Test_A2_2_1_4.html')
+        self.page.locator('button[onclick*="tab-theory"]').click()
+        pdf_link = self.page.locator('#tab-theory a[href$="ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf"]')
+        response = self.page.request.get(pdf_link.evaluate('(el) => el.href'))
+        self.assertEqual(response.status, 200)
+        self.assertTrue(response.body().startswith(b'%PDF'))
+        self.assertEqual(self.page.locator('.review-grammar-section .review-reference-table').count(), 5)
+        self.assertIn('親切そうです', self.page.locator('#review-grammar6').inner_text())
+        self.assertIn('一人に一つずつあげます。', self.page.locator('#review-grammar11').inner_text())
+        self.assertIn('持たないで', self.page.locator('#review-grammar14').inner_text())
+        self.assertIn('Vる／Vない', self.page.locator('#review-grammar15').inner_text())
+        self.assertIn('春になると、桜が咲きます。', self.page.locator('#review-grammar15').inner_text())
+
+        summary = self.page.locator('#review-grammar-summary')
+        summary.locator('summary').focus()
+        self.page.keyboard.press('Enter')
+        self.assertTrue(summary.evaluate('(el) => el.open'))
+        self.assertEqual(summary.locator('tbody tr').count(), 18)
+        self.assertEqual(summary.locator('.review-grammar-reminders li').count(), 6)
+        links = summary.locator('tbody a')
+        screenshot_dir = os.environ.get('MARUGOTO_SCREENSHOTS_DIR')
+        for width in [360, 1440]:
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 900})
+                self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+                tables = self.page.locator('.review-reference-table').evaluate_all('''tables =>
+                    tables.every(table => {
+                        const parent = table.parentElement.getBoundingClientRect();
+                        return parent.left >= 0 && parent.right <= innerWidth
+                            && table.querySelector('caption').clientWidth >= table.clientWidth - 2;
+                })''')
+                self.assertTrue(tables)
+                cell = self.page.locator('#review-grammar6 .review-reference-table td').first
+                self.assertEqual(cell.evaluate('(el) => getComputedStyle(el).display'),
+                                 'block' if width == 360 else 'table-cell')
+                if width == 360:
+                    self.assertIn('Loại từ', cell.evaluate('(el) => getComputedStyle(el, "::before").content'))
+                summary.scroll_into_view_if_needed()
+                if screenshot_dir:
+                    self.page.screenshot(path=str(Path(screenshot_dir) / f'a2-2-grammar-pdf-{width}.png'))
+                for index in range(links.count()):
+                    target = links.nth(index).get_attribute('href')
+                    links.nth(index).click()
+                    self.assertTrue(self.page.locator(target).is_visible())
+                    self.assertEqual(self.page.evaluate('currentTab'), 'tab-theory')
+                    self.assertEqual(self.page.evaluate('getComputedStyle(document.documentElement).scrollBehavior'), 'auto')
+        self.reload()
+        self.assertEqual(self.page.evaluate('currentTab'), 'tab-theory')
+        self.assertFalse(self.page.evaluate('timerStarted'))
+
     def test_exercise_controls_and_panels_do_not_move_on_hover_or_press(self):
         for path, selector in [
             ('tests/On_Tap_Mini_Test_A2_2_1_4.html#tab-kana', '.kana-review-input'),

@@ -16,7 +16,7 @@ let totalKanji = 0;
 
 const curriculumChecks = {
     3: ['ので', 'のは', 'なら', 'ずつ'],
-    4: ['てはいけません', 'てから', 'ないで', 'V thể từ điển ＋ と'],
+    4: ['てはいけません', 'てから', 'ないで', 'Vる／Vない ＋ と'],
     6: ['見られます', 'し、'],
     9: ['会えて、よかったです', 'しか', 'だけ'],
     10: ['楽しめるように', '願い事を書いたり', 'ように願います'],
@@ -198,7 +198,27 @@ assert(reviewHtml.includes('Bổ sung từ phiếu (13 mục)'));
 assert(reviewHtml.includes('49 mục đầu giữ nguyên thứ tự'));
 assert(!reviewHtml.includes('__KANJI_COUNT__') && !reviewHtml.includes('__SUPPLEMENT_COUNT__'));
 assert.strictEqual((reviewHtml.match(/class="contraction-table"/g) || []).length, 1);
-assert.strictEqual((reviewHtml.match(/<tr><td>/g) || []).length, 10, 'Review contraction table must have 10 verb rows');
+const reviewContractions = reviewHtml.match(/<table class="contraction-table">([\s\S]*?)<\/table>/)[1];
+assert.strictEqual((reviewContractions.match(/<tr><td>/g) || []).length, 10, 'Review contraction table must have 10 verb rows');
+const reviewSummary = reviewHtml.match(/<details[^>]*id="review-grammar-summary">([\s\S]*?)<\/details>/)[1];
+assert.strictEqual((reviewSummary.match(/<th scope="row">/g) || []).length, 18, 'PDF summary must cover all 18 structures');
+assert.strictEqual((reviewSummary.match(/<li>/g) || []).length, 6, 'PDF summary must include all six reminders');
+assert.strictEqual((reviewHtml.match(/class="review-reference-table"/g) || []).length, 6, 'Render the PDF summary and five rule tables');
+for (const match of reviewSummary.matchAll(/href="#(review-grammar\d+)"/g)) {
+    assert(reviewHtml.includes(`id="${match[1]}"`), `PDF summary target missing: ${match[1]}`);
+}
+assert(reviewHtml.includes('../ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf'), 'Review must link its source PDF');
+for (const [lesson, examples] of [
+    [2, ['ミナさんは親切そうです。']],
+    [3, ['一人に一つずつあげます。']],
+    [4, ['傘を持って出かけます。', '傘を持たないで出かけます。', '春になると、桜が咲きます。', 'Vる／Vない ＋ と、～。']],
+]) {
+    const lessonHtml = read(`lessons/Marugoto_A2_2_Lesson_${lesson}.html`);
+    for (const example of examples) {
+        assert(reviewHtml.includes(example), `PDF example/formula missing from review: ${example}`);
+        assert(lessonHtml.includes(example), `PDF example/formula missing from Lesson ${lesson}: ${example}`);
+    }
+}
 const lesson4Html = read('lessons/Marugoto_A2_2_Lesson_4.html');
 assert(lesson4Html.includes('class="contraction-table"'), 'Lesson 4 must render the canonical contraction data');
 assert.strictEqual((lesson4Html.match(/<tr><td>/g) || []).length, 10, 'Lesson 4 contraction table must have 10 rows');

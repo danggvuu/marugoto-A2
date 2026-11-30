@@ -629,6 +629,122 @@ window.MINI_A2_2_1_4_DATA = {{
 """
 
 
+REVIEW_REFERENCE_TABLES = {
+    3: [(
+        'Cách nối trước danh từ',
+        ('Loại từ', 'Cách nối', 'Ví dụ'),
+        [
+            ('Động từ', 'V thể thông thường + N', '私が買った本'),
+            ('Tính từ い', 'Aい + N', 'おいしい料理'),
+            ('Tính từ な', 'Aな + N', 'きれいな町'),
+            ('Danh từ', 'N1 の N2', '学生の人'),
+        ],
+    )],
+    6: [
+        ('Đổi tính từ sang dạng vẻ ngoài', ('Loại từ', 'Biến đổi', 'Ví dụ'), [
+            ('Tính từ い', 'Bỏ い + そう', 'おいしい → おいしそう'),
+            ('Tính từ な', 'Bỏ な + そう', '親切な → 親切そう'),
+            ('Ngoại lệ', 'いい → よさそう', 'よさそうです'),
+        ]),
+        ('Ba cách dùng của そう chỉ vẻ ngoài', ('Dạng', 'Chức năng', 'Ví dụ'), [
+            ('～そうです', 'Kết thúc câu', '親切そうです'),
+            ('～そうな + N', 'Bổ nghĩa danh từ', 'まじめそうな社員'),
+            ('～そうに + V', 'Bổ nghĩa động từ', '楽しそうに踊っています'),
+        ]),
+    ],
+    7: [(
+        'Đổi tính từ thành trạng từ',
+        ('Loại từ', 'Cách nối', 'Ví dụ'),
+        [
+            ('Tính từ い', 'Bỏ い + く + V', '短い → 短く切ります'),
+            ('Tính từ な', 'Bỏ な + に + V', '丁寧な → 丁寧に書きます'),
+            ('Dạng vẻ ngoài', '～そうに + V', '気持ちよさそうに遊んでいます'),
+        ],
+    )],
+    8: [(
+        'Cách nối với ので ở hiện tại khẳng định',
+        ('Loại từ', 'Cách nối', 'Ví dụ'),
+        [
+            ('Động từ', 'V thể thông thường + ので', '行くので'),
+            ('Tính từ い', 'Aい + ので', '暑いので'),
+            ('Tính từ な', 'Aな + ので', '静かなので'),
+            ('Danh từ', 'Nな + ので', '学生なので'),
+        ],
+    )],
+}
+
+REVIEW_GRAMMAR_SUMMARY = [
+    (1, 1, '～という意味です', 'Có nghĩa là...'),
+    (1, 2, 'N1 という N2', 'N2 có tên/gọi là N1'),
+    (1, 3, 'Thể thông thường + N', 'Bổ nghĩa danh từ; Aな và N có cách nối riêng'),
+    (2, 4, 'A は B が ADJです', 'A có bộ phận/đặc điểm B...'),
+    (2, 5, 'Vている + N', 'N đang làm V hoặc có hoạt động/đặc trưng V'),
+    (2, 6, 'Aそうです', 'Trông có vẻ...'),
+    (2, 6, 'Aそうな N', 'N trông có vẻ...'),
+    (2, 7, 'Aそうに V', 'Làm V với vẻ...'),
+    (2, 7, 'Aい → Aく V／Aな → Aに V', 'Làm V một cách...'),
+    (3, 8, '～ので', 'Vì... nên...; Aな/N dùng なので'),
+    (3, 9, '～のは Nです', 'Cái/người/thứ... chính là N'),
+    (3, 10, 'Nなら', 'Nếu là N thì...; đưa gợi ý theo chủ đề'),
+    (3, 11, 'Số lượng + ずつ', 'Mỗi người/mỗi loại/mỗi lượt cùng một lượng'),
+    (4, 12, '～ては／～ではいけません', 'Không được phép làm V'),
+    (4, 12, '～ちゃ／～じゃだめ', 'Không được làm V; dạng hội thoại'),
+    (4, 13, '～てから', 'Làm xong V1 rồi mới làm V2'),
+    (4, 14, 'Vて／Vないで、V', 'Làm V2 có/không kèm hành động V1'),
+    (4, 15, 'Vる／Vない + と', 'Cứ hễ... thì...; quy luật/kết quả thường xảy ra'),
+]
+
+REVIEW_GRAMMAR_REMINDERS = [
+    'という意味 giải thích nghĩa; というN giới thiệu tên gọi hoặc nội dung của N.',
+    'そうです kết câu; そうな bổ nghĩa danh từ; そうに bổ nghĩa động từ.',
+    'Khi bổ nghĩa động từ: Aい đổi thành Aく; Aな đổi thành Aに.',
+    'Trước ので ở hiện tại khẳng định: Aな/N dùng なので, không dùng だので.',
+    'てから nhấn mạnh làm xong rồi mới làm tiếp; て còn có thể chỉ cách thức/trạng thái.',
+    'ないで、V nghĩa là làm V mà không thực hiện hành động đứng trước.',
+]
+
+
+def render_review_reference_table(caption, headers, rows):
+    header_html = ''.join(f'<th scope="col">{escape(header)}</th>' for header in headers)
+    row_html = ''.join(
+        '<tr>' + ''.join(
+            f'<td data-label="{escape(header)}">{escape(cell)}</td>'
+            for header, cell in zip(headers, row)
+        ) + '</tr>'
+        for row in rows
+    )
+    return f'''<div class="review-reference-wrap">
+        <table class="review-reference-table">
+            <caption>{escape(caption)}</caption>
+            <thead><tr>{header_html}</tr></thead>
+            <tbody>{row_html}</tbody>
+        </table>
+    </div>'''
+
+
+def render_review_summary():
+    rows = ''.join(
+        f'''<tr><th scope="row">Bài {lesson}</th>
+            <td><a href="#review-grammar{section}">{escape(formula)}</a></td>
+            <td>{escape(meaning)}</td></tr>'''
+        for lesson, section, formula, meaning in REVIEW_GRAMMAR_SUMMARY
+    )
+    reminders = ''.join(f'<li>{escape(note)}</li>' for note in REVIEW_GRAMMAR_REMINDERS)
+    return f'''<details class="content-card review-grammar-summary" id="review-grammar-summary">
+        <summary>Tra nhanh {len(REVIEW_GRAMMAR_SUMMARY)} cấu trúc và 6 điểm dễ nhầm</summary>
+        <p>Chọn một cấu trúc để đến phần giải thích và ví dụ tương ứng.</p>
+        <div class="review-reference-wrap">
+            <table class="review-reference-table">
+                <caption>Bảng tổng hợp ngữ pháp Lesson 1–4 từ PDF</caption>
+                <thead><tr><th scope="col">Bài</th><th scope="col">Cấu trúc</th><th scope="col">Ý nghĩa / Chức năng</th></tr></thead>
+                <tbody>{rows}</tbody>
+            </table>
+        </div>
+        <h3>6 điểm dễ nhầm</h3>
+        <ol class="review-grammar-reminders">{reminders}</ol>
+    </details>'''
+
+
 def render_review_theory():
     lesson_cards = []
     section_number = 0
@@ -653,6 +769,10 @@ def render_review_theory():
             )
             contraction_html = render_review_contractions(lesson.get('contractions', [])) \
                 if lesson_number == 4 and section_number == 12 else ''
+            reference_html = ''.join(
+                render_review_reference_table(*table)
+                for table in REVIEW_REFERENCE_TABLES.get(section_number, [])
+            )
             sections.append(f'''<section class="content-section review-grammar-section" id="{section_id}">
                 <div class="section-header">
                     <h3 class="section-title">{section_number}. {escape(title)}</h3>
@@ -661,7 +781,7 @@ def render_review_theory():
                 <p class="review-grammar-description">{escape(description)}</p>
                 <div class="grammar-card">
                     <div class="grammar-body">
-                        <div class="formula-box"><span>Công thức:</span><br>{escape(formula)}</div>
+                        <div class="formula-box"><span>Công thức:</span><br>{escape(formula)}</div>{reference_html}
                         <div class="translation-practice">
                             <h4>Câu luyện dịch • Đáp án tham khảo</h4>
                             <div class="example-list">{example_rows}</div>
@@ -683,7 +803,8 @@ def render_review_theory():
         </div>''')
     return f'''<!-- TAB 1: LÝ THUYẾT MARUGOTO A2.2 BÀI 1–4 -->
     <div id="tab-theory" class="tab-panel">
-        <div class="review-theory-intro">15 mục ngữ pháp được đồng bộ từ nội dung bài học. Mỗi câu tiếng Nhật có bản dịch tham khảo để tự luyện dịch.</div>
+        <div class="review-theory-intro">{section_number} nhóm ngữ pháp, đối chiếu đủ {len(REVIEW_GRAMMAR_SUMMARY)} dạng cấu trúc trong <a href="../ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf" target="_blank" rel="noopener">PDF ôn ngữ pháp Lesson 1–4 (14 trang)</a>. Mỗi câu tiếng Nhật có bản dịch tham khảo để tự luyện dịch.</div>
+        {render_review_summary()}
         {''.join(lesson_cards)}
     </div>'''
 
@@ -728,7 +849,7 @@ HTML_CONTENT = """<!DOCTYPE html>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script src="../assets/js/audio-engine.js?v=2"></script>
-    <link rel="stylesheet" href="../assets/css/mini-test-11-14.css?v=2">
+    <link rel="stylesheet" href="../assets/css/mini-test-11-14.css?v=3">
     <link rel="stylesheet" href="../assets/css/kana-review-practice.css?v=5">
 </head>
 <body class="mini-test-page">

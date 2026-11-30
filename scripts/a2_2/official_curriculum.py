@@ -45,7 +45,7 @@ LESSON_CONTENT = {
         "subtitle": "Miêu tả ngoại hình/trạng thái, nhận diện người bằng mệnh đề bổ nghĩa, nói ấn tượng với そう và dùng trạng từ ～く／～に.",
         "sections": [
             ("Miêu tả tính chất: A は B が", "A là chủ đề chính; B là bộ phận hoặc đặc điểm của A. Dùng が trước tính từ. Khi bổ nghĩa danh từ, giữ cả cụm Bがtính từ; tính từ な cần な trước danh từ.", "A は B が［tính từ］です。／ B が Aい ＋ N ／ B が Aな ＋ N", [
-                ("さくらさんは目が大きいです。", "Sakura san thì đôi mắt to."),
+                ("さくらさんは目が大きいです。", "Sakura có đôi mắt to."),
                 ("森くんは髪が長い男の子です。", "Mori kun là bé trai tóc dài."),
                 ("象は耳が大きい動物です。", "Voi là loài động vật tai to."),
             ]),
@@ -56,6 +56,7 @@ LESSON_CONTENT = {
                 ("リリーは背が高くて、一人で踊っている女の子です。", "Lyly là cô gái vóc dáng cao, đang nhảy múa một mình."),
             ]),
             ("Trông có vẻ: ～そうです／～そうな N", "Phán đoán qua vẻ ngoài: tính từ い bỏ い, tính từ な bỏ な rồi thêm そう. Ngoại lệ: いい → よさそう, ない → なさそう. Đây là そう chỉ vẻ ngoài, khác thể thông thường + そうです mang nghĩa nghe nói; danh từ không ghép trực tiếp với そう theo mẫu này.", "Aい bỏ い／Aな bỏ な ＋ そうです。／～そうな ＋ N", [
+                ("ミナさんは親切そうです。", "Mina trông có vẻ tốt bụng."),
                 ("ミナさんは親しみやすそうです。", "Mina san trông có vẻ thân thiện. (Cách 1)"),
                 ("ミナさんは親しみやすそうな人です。", "Mina san là người trông có vẻ thân thiện. (Cách 2)"),
                 ("山田さんはまじめそうな社員です。", "Yamada san là nhân viên trông có vẻ nghiêm túc."),
@@ -96,6 +97,7 @@ LESSON_CONTENT = {
             ("Mỗi thứ / mỗi lượt: ～ずつ", "Dùng số lượng kèm lượng từ rồi thêm ずつ để chia đều cho từng đối tượng. Tem và bưu thiếp là vật mỏng nên đếm bằng 枚; cũng có 少しずつ: từng chút một.", "Số lượng ＋ ずつ（例：三つずつ／二枚ずつ）", [
                 ("ホットドッグとシーフードピザを三つずつください。", "Làm ơn hãy cho tôi hotdog và pizza hải sản, mỗi thứ 3 cái."),
                 ("切手とはがきを二枚ずつ買いました。", "Tôi đã mua tem và bưu thiếp, mỗi thứ 2 cái."),
+                ("一人に一つずつあげます。", "Cho mỗi người một cái."),
             ]),
         ],
         "links": ["～ので", "～のは", "～なら", "～ずつ"],
@@ -113,20 +115,23 @@ LESSON_CONTENT = {
             ("Làm V1 xong rồi làm V2: ～てから", "Nhấn mạnh V1 hoàn tất trước khi V2 bắt đầu. Chia động từ V1 sang thể て rồi thêm から; thời của cả câu do V2 quyết định.", "V1てから、V2。", [
                 ("牛肉の色が変わってから、スープに野菜を入れてくださいね。", "Sau khi thịt bò đổi màu, cậu cho rau vào nước súp nha."),
                 ("高校を卒業してから、アメリカに留学しました。", "Sau khi tốt nghiệp cấp ba, tớ đã du học ở Mỹ."),
-                ("大学生になってから、自分で部屋を掃除しました。", "Sau khi trở thành sinh viên đại học, tôi đã tự mình dọn dẹp phòng."),
+                ("大学生になってから、自分で部屋を掃除するようになりました。", "Sau khi trở thành sinh viên đại học, tôi bắt đầu tự dọn phòng."),
             ]),
             ("Trạng thái / cách thức: Vて／Vないで V2", "Vて diễn tả cách thức hoặc trạng thái đi kèm V2; Vないで diễn tả làm V2 mà không làm V1. Phân biệt với Vてから nhấn mạnh trình tự, và Vなくて có thể nêu nguyên nhân.", "（＋）V1て V2：có làm V1 ／（－）V1ないで V2：không làm V1", [
                 ("牛肉にチーズをのせて焼いてくださいね。", "Hãy phủ phô mai lên thịt bò, rồi nướng nha!"),
                 ("両親に相談しないで、自分で仕事を決めました。", "Tớ đã tự mình quyết định công việc mà không hỏi ý kiến bố mẹ."),
                 ("パンにバターをぬって食べます。", "Tôi phết bơ lên bánh mì rồi ăn."),
                 ("ジュースは甘いので、砂糖を入れないで飲んでください。", "Vì nước ép ngọt, nên hãy uống mà đừng cho đường."),
+                ("傘を持って出かけます。", "Ra ngoài có mang ô."),
+                ("傘を持たないで出かけます。", "Ra ngoài mà không mang ô."),
             ]),
-            ("Cứ hễ làm V thì: ～と", "Dùng thể từ điển + と cho kết quả tự nhiên, quy luật hoặc việc thường lặp lại. Mệnh đề kết quả trong cách dùng này không dùng lời mời, mệnh lệnh hay ý định chủ động.", "V thể từ điển ＋ と、～。", [
+            ("Cứ hễ làm V thì: ～と", "Dùng V thể từ điển hoặc Vない + と cho kết quả tự nhiên, quy luật hoặc việc thường lặp lại. Mệnh đề kết quả trong cách dùng này không dùng lời mời, mệnh lệnh hay ý định chủ động.", "Vる／Vない ＋ と、～。", [
                 ("ピザにチリソースをかけて食べると、もっとおいしくなりますよ。", "Pizza thì rưới tương ớt rồi ăn sẽ càng ngon hơn đấy."),
                 ("魚介類にアレルギーがあるので、えびやかになどを食べると、体がかゆくなります。", "Vì bị dị ứng với hải sản, nên khi ăn tôm, cua v.v..., tớ sẽ bị ngứa người. かゆい: ngứa."),
                 ("夏になると、暑くなります。", "Cứ hễ sang hè, sẽ nóng lên."),
                 ("魚を食べると、お腹が痛くなります。", "Cứ hễ ăn cá, tôi lại trở nên đau bụng."),
                 ("携帯電話を見ると、目が疲れます。", "Cứ hễ xem điện thoại, mắt tôi mỏi."),
+                ("春になると、桜が咲きます。", "Cứ sang xuân là hoa anh đào nở."),
             ]),
         ],
         "links": ["～ちゃ／～じゃだめ", "～てから", "Vて／Vないで", "～と"],
