@@ -16,16 +16,16 @@ import sys
 
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILDERS = [
-    "scripts/build_lesson_content.py",
+    "scripts/build/build_lesson_content.py",
     "scripts/a2_2/build_all_a2_2.py",
-    "scripts/build_mini_test_a2_2_1_4.py",
-    "scripts/build_mini_test_15_18.py",
-    "scripts/build_mini_test_11_14.py",
-    "scripts/build_cram_kanji_11_18.py",
-    "scripts/build_vocab_kanji_check_11_18.py",
-    "scripts/build_full_exam_11_18_system.py",
-    "scripts/build_tong_hop_11_18_page.py",
-    "scripts/build_tong_hop_11_18_js.py",
+    "scripts/build/build_mini_test_a2_2_1_4.py",
+    "scripts/build/build_mini_test_15_18.py",
+    "scripts/build/build_mini_test_11_14.py",
+    "scripts/build/build_cram_kanji_11_18.py",
+    "scripts/build/build_vocab_kanji_check_11_18.py",
+    "scripts/build/build_full_exam_11_18_system.py",
+    "scripts/build/build_tong_hop_11_18_page.py",
+    "scripts/build/build_tong_hop_11_18_js.py",
 ]
 REGRESSION_CHECKS = [
     ("Runtime regressions", ["node", "qa/regression/run_regression_tests.js"]),
@@ -43,9 +43,9 @@ REGRESSION_CHECKS = [
 
 def run_builders():
     for rel in BUILDERS:
-        full = os.path.join(WORKSPACE, rel)
         print(f"Running {rel}...")
-        subprocess.run([sys.executable, "-B", "-W", "error", full], check=True, cwd=WORKSPACE)
+        module = rel.removesuffix(".py").replace("/", ".")
+        subprocess.run([sys.executable, "-B", "-W", "error", "-m", module], check=True, cwd=WORKSPACE)
 
 
 def verify_html_integrity():

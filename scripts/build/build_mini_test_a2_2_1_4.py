@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-scripts/build_mini_test_a2_2_1_4.py
+scripts/build/build_mini_test_a2_2_1_4.py
 Tạo trang web chuyên đề Ôn Tập Mini Test Bài 1 - 4 (Marugoto A2-2):
 - Tab 1: 📖 Lý Thuyết Toàn Diện 4 Bài (Bài 1 ➔ 4)
 - Tab 2: 🎴 81 Từ Vựng Chuẩn Kèm Nút Copy Quizlet Sạch & Ẩn Nghĩa (Bài 1 - 4)
@@ -22,7 +22,7 @@ import re
 import sys
 from html import escape
 
-WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 if WORKSPACE not in sys.path:
     sys.path.insert(0, WORKSPACE)
 
@@ -30,7 +30,7 @@ from scripts.a2_2.official_curriculum import LESSON_CONTENT
 from scripts.a2_2.kana_review_content import KANA_REVIEW_LESSONS
 
 # 1. Load Official Vocab for Lessons 1 - 4
-with open(os.path.join(WORKSPACE, 'data/vocab_a2_2_official.json'), 'r', encoding='utf-8') as f:
+with open(os.path.join(WORKSPACE, 'data/generated/vocab_a2_2_official.json'), 'r', encoding='utf-8') as f:
     vocab_raw_dict = json.load(f)
 
 vocab_a2_2_1_4 = []
@@ -53,7 +53,7 @@ for l_key, l_label, l_num in [
         })
 
 # 2. Load Official Kanji for Lessons 1 - 4
-with open(os.path.join(WORKSPACE, 'data/kanji_vocab_a2_2.json'), 'r', encoding='utf-8') as f:
+with open(os.path.join(WORKSPACE, 'data/generated/kanji_vocab_a2_2.json'), 'r', encoding='utf-8') as f:
     kanji_raw_dict = json.load(f)
 
 # Sino-Vietnamese (Hán Việt) and mnemonics for the existing Kanji list.
@@ -803,7 +803,7 @@ def render_review_theory():
         </div>''')
     return f'''<!-- TAB 1: LÝ THUYẾT MARUGOTO A2.2 BÀI 1–4 -->
     <div id="tab-theory" class="tab-panel">
-        <div class="review-theory-intro">{section_number} nhóm ngữ pháp, đối chiếu đủ {len(REVIEW_GRAMMAR_SUMMARY)} dạng cấu trúc trong <a href="../ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf" target="_blank" rel="noopener">PDF ôn ngữ pháp Lesson 1–4 (14 trang)</a>. Mỗi câu tiếng Nhật có bản dịch tham khảo để tự luyện dịch.</div>
+        <div class="review-theory-intro">{section_number} nhóm ngữ pháp, đối chiếu đủ {len(REVIEW_GRAMMAR_SUMMARY)} dạng cấu trúc trong <a href="../docs/pdf/ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf" target="_blank" rel="noopener">PDF ôn ngữ pháp Lesson 1–4 (14 trang)</a>. Mỗi câu tiếng Nhật có bản dịch tham khảo để tự luyện dịch.</div>
         {render_review_summary()}
         {''.join(lesson_cards)}
     </div>'''

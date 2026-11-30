@@ -537,7 +537,7 @@ def _verb_form2_label(value: str) -> str:
 
 
 def apply_official_curriculum(lessons: list[dict], root: Path) -> None:
-    official_kanji = json.loads((root / "data/kanji_vocab_a2_2_official.json").read_text(encoding="utf-8"))
+    official_kanji = json.loads((root / "data/reference/kanji_vocab_a2_2_official.json").read_text(encoding="utf-8"))
     supplemental_source = {1: L1_KANJI_LIST, 2: L2_KANJI_LIST}
     for cfg in lessons:
         number = cfg["num"]

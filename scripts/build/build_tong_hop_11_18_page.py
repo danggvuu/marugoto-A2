@@ -1,7 +1,7 @@
 import os
-from build_review_11_18 import build as build_review
+from scripts.build.build_review_11_18 import build as build_review
 
-WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
 # 1. GENERATE HTML
 html_content = """<!DOCTYPE html>

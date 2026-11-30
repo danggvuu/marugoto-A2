@@ -13,13 +13,13 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.a2_2.build_full_439_vocab import FULL_OFFICIAL_VOCAB
+from scripts.content.a2_2_vocab import FULL_OFFICIAL_VOCAB
 
 OFFICIAL_VOCAB = FULL_OFFICIAL_VOCAB
 
 
 def sync_to_data_file():
-    data_path = ROOT / "data/vocab_a2_2_official.json"
+    data_path = ROOT / "data/generated/vocab_a2_2_official.json"
     formatted = {f"lesson_{num}": items for num, items in OFFICIAL_VOCAB.items()}
     data_path.write_text(json.dumps(formatted, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {data_path} with all 18 lessons ({sum(len(v) for v in OFFICIAL_VOCAB.values())} total items)!")

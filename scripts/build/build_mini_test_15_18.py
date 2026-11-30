@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-scripts/build_mini_test_15_18.py
+scripts/build/build_mini_test_15_18.py
 Tạo trang web chuyên đề Ôn Tập Mini Test Bài 15 - 18 (Marugoto A2-2 Final Review):
 - Tab 1: 📖 Lý Thuyết Trọng Tâm 4 Bài (Bài 15 ➔ 18)
 - Tab 2: 🎴 135 Từ Vựng Chuẩn Kèm Nút Copy Quizlet Sạch & Ẩn Nghĩa & Lọc Theo Bài
@@ -19,13 +19,8 @@ Tạo trang web chuyên đề Ôn Tập Mini Test Bài 15 - 18 (Marugoto A2-2 Fi
 
 import json
 import os
-import sys
 
-SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
-if SCRIPT_DIR not in sys.path:
-    sys.path.insert(0, SCRIPT_DIR)
-
-from mini_test_15_18_exams import (
+from scripts.content.mini_test_15_18_exams import (
     EXAM_152,
     EXAM_153,
     EXAM_154,
@@ -33,16 +28,16 @@ from mini_test_15_18_exams import (
     validate_exam_suite,
 )
 
-WORKSPACE = os.path.abspath(os.path.dirname(SCRIPT_DIR))
+WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
 # 1. Load Vocab
-with open(os.path.join(WORKSPACE, 'data/master_vocab_official.json'), 'r', encoding='utf-8') as f:
+with open(os.path.join(WORKSPACE, 'data/source/master_vocab_official.json'), 'r', encoding='utf-8') as f:
     all_vocab = json.load(f)
 
 vocab_15_18 = [w for w in all_vocab if w.get('l') in ['A2-15', 'A2-16', 'A2-17', 'A2-18']]
 
 # 2. Load Kanji
-with open(os.path.join(WORKSPACE, 'data/kanji_extracted.json'), 'r', encoding='utf-8') as f:
+with open(os.path.join(WORKSPACE, 'data/source/kanji_extracted.json'), 'r', encoding='utf-8') as f:
     all_kanji = json.load(f)
 
 kanji_15_18 = [k for k in all_kanji if k.get('lesson') in ['L15', 'L16', 'L17', 'L18'] or k.get('lessonName') in ['Bài 15', 'Bài 16', 'Bài 17', 'Bài 18']]
@@ -1130,7 +1125,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-from l15_18_typing_data import KANJI_15_18_ITEMS, KANJI_11_14_ITEMS, SENTENCE_TYPING_DATA
+from scripts.content.l15_18_typing_data import KANJI_15_18_ITEMS, KANJI_11_14_ITEMS, SENTENCE_TYPING_DATA
 
 os.makedirs(os.path.join(WORKSPACE, "assets/data"), exist_ok=True)
 data_payload = {

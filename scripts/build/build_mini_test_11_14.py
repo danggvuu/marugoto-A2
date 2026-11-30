@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-scripts/build_mini_test_11_14.py
+scripts/build/build_mini_test_11_14.py
 Tạo trang web chuyên đề Ôn Tập Mini Test Bài 11 - 14 (Marugoto A2-1 & A2-2):
 - Tab 1: 📖 Lý Thuyết Toàn Diện 4 Bài (Bài 11 ➔ 14)
 - Tab 2: 🎴 118 Từ Vựng Chuẩn Kèm Nút Copy Quizlet Sạch & Ẩn Nghĩa
@@ -19,16 +19,16 @@ Tạo trang web chuyên đề Ôn Tập Mini Test Bài 11 - 14 (Marugoto A2-1 & 
 import json
 import os
 
-WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
 # 1. Load Vocab
-with open(os.path.join(WORKSPACE, 'data/master_vocab_official.json'), 'r', encoding='utf-8') as f:
+with open(os.path.join(WORKSPACE, 'data/source/master_vocab_official.json'), 'r', encoding='utf-8') as f:
     all_vocab = json.load(f)
 
 vocab_11_14 = [w for w in all_vocab if w.get('l') in ['A2-11', 'A2-12', 'A2-13', 'A2-14']]
 
 # 2. Load Kanji
-with open(os.path.join(WORKSPACE, 'data/kanji_extracted.json'), 'r', encoding='utf-8') as f:
+with open(os.path.join(WORKSPACE, 'data/source/kanji_extracted.json'), 'r', encoding='utf-8') as f:
     all_kanji = json.load(f)
 
 kanji_11_14 = [k for k in all_kanji if k.get('lesson') in ['L11', 'L12', 'L13', 'L14'] or k.get('lessonName') in ['Bài 11', 'Bài 12', 'Bài 13', 'Bài 14']]

@@ -40,7 +40,4 @@ artifacts/
 *~
 ocr_bin
 data/extracted/
-
-# Extra reference PDFs kept only on this machine.
-# PDFs already tracked by Git remain part of the project.
-/docs/pdf/*.pdf
+# Reference PDFs in docs/pdf/ are versioned with the project.

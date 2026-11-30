@@ -3,7 +3,7 @@
 Master Builder for Marugoto A2-2 (All 9 Topics, Lessons 1 through 18):
 - Builds lessons/Marugoto_A2_2_Lesson_{1..18}.html
 - Builds assets/js/lessons/lesson_a2_2_{01..18}.js
-- Syncs data/kanji_vocab_a2_2.json
+- Syncs data/generated/kanji_vocab_a2_2.json
 - Updates assets/data/kanji_a2_data.js
 - Updates assets/nav.js with ALL_LESSONS_A2_2
 """
@@ -382,7 +382,7 @@ def sync_kanji_data():
     for cfg in LESSONS_CONFIG:
         all_kanji_vocab[f"lesson_{cfg['num']}"] = cfg["kanji_list"]
 
-    json_path = ROOT / "data/kanji_vocab_a2_2.json"
+    json_path = ROOT / "data/generated/kanji_vocab_a2_2.json"
     json_path.write_text(
         json.dumps(all_kanji_vocab, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"

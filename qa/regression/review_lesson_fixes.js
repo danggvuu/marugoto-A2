@@ -20,8 +20,7 @@ from pathlib import Path
 import sys
 
 root = Path.cwd()
-sys.path.insert(0, str(root / "scripts"))
-from build_lesson_content import correct_runtime_kanji_readings
+from scripts.build.build_lesson_content import correct_runtime_kanji_readings
 from scripts.a2_2.build_all_a2_2 import LESSONS_CONFIG
 from scripts.a2_2.generator_core import build_js_file, build_lesson_html
 from scripts.a2_2.official_curriculum import _verb_form2_label
@@ -117,7 +116,7 @@ function lessonContext(code) {
 const kanjiContext = { window: {} };
 vm.runInNewContext(generated.kanji, kanjiContext);
 assert.strictEqual(generated.kanji, read('assets/data/kanji_a2_data.js'), 'Reading corrections must be idempotent');
-const canonical = JSON.parse(read('data/kanji_extracted.json'));
+const canonical = JSON.parse(read('data/source/kanji_extracted.json'));
 const occurrences = new Map();
 const byChar = new Map();
 canonical.forEach(item => {

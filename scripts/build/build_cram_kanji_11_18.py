@@ -1,9 +1,9 @@
 import json
 import os
 
-WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
-with open(os.path.join(WORKSPACE, 'data/kanji_vocab_11_18.json'), 'r', encoding='utf-8') as f:
+with open(os.path.join(WORKSPACE, 'data/source/kanji_vocab_11_18.json'), 'r', encoding='utf-8') as f:
     vocab_list = json.load(f)
 
 # Build HTML content

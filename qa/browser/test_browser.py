@@ -1312,7 +1312,7 @@ class StudyFlows(unittest.TestCase):
     def test_a2_2_grammar_pdf_reference_tables_and_summary_links(self):
         self.go('tests/On_Tap_Mini_Test_A2_2_1_4.html')
         self.page.locator('button[onclick*="tab-theory"]').click()
-        pdf_link = self.page.locator('#tab-theory a[href$="ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf"]')
+        pdf_link = self.page.locator('#tab-theory a[href$="docs/pdf/ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf"]')
         response = self.page.request.get(pdf_link.evaluate('(el) => el.href'))
         self.assertEqual(response.status, 200)
         self.assertTrue(response.body().startswith(b'%PDF'))

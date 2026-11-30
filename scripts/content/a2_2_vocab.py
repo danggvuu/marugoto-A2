@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Full 439 vocabulary dictionary generated 100% authentically from:
-'Từ_vựng_N4_Marugoto__A2-2__Format.pdf' across all 18 lessons.
-Zero omissions, full continuous numbering 1..N.
+Curated 439-word vocabulary dictionary based on:
+'docs/pdf/Từ_vựng_N4_Marugoto__A2-2__Format.pdf' across all 18 lessons.
 """
 
 FULL_OFFICIAL_VOCAB = {

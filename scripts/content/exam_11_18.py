@@ -1,8 +1,3 @@
-import json
-import os
-
-WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
-
 # Đề Gốc PDF: 71 câu
 degoc_sections = [
     {

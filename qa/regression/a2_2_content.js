@@ -5,8 +5,8 @@ const vm = require('vm');
 const assert = require('assert');
 const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const source = JSON.parse(read('data/kanji_vocab_a2_2.json'));
-const officialKanji = JSON.parse(read('data/kanji_vocab_a2_2_official.json'));
+const source = JSON.parse(read('data/generated/kanji_vocab_a2_2.json'));
+const officialKanji = JSON.parse(read('data/reference/kanji_vocab_a2_2_official.json'));
 const context = { window: {} };
 vm.runInNewContext(read('assets/data/kanji_a2_data.js'), context);
 
@@ -207,7 +207,7 @@ assert.strictEqual((reviewHtml.match(/class="review-reference-table"/g) || []).l
 for (const match of reviewSummary.matchAll(/href="#(review-grammar\d+)"/g)) {
     assert(reviewHtml.includes(`id="${match[1]}"`), `PDF summary target missing: ${match[1]}`);
 }
-assert(reviewHtml.includes('../ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf'), 'Review must link its source PDF');
+assert(reviewHtml.includes('../docs/pdf/ON_TAP_NGU_PHAP_LESSON_1_4_A2_2.pdf'), 'Review must link its source PDF');
 for (const [lesson, examples] of [
     [2, ['ミナさんは親切そうです。']],
     [3, ['一人に一つずつあげます。']],

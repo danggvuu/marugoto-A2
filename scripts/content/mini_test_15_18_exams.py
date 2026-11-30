@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-scripts/mini_test_15_18_exams.py
+scripts/content/mini_test_15_18_exams.py
 Chứa 4 Mã Đề chuyên sâu mới (152, 153, 154, 155) nối tiếp Đề 151 trong
 tests/On_Tap_Mini_Test_A2_15_18.html, bám sát 100% Marugoto A2-1 Bài 15-18 + NPBS
 và đảm bảo 0 chữ Hán (Kanji) chưa học, không lẫn ngữ pháp ngoài bài.

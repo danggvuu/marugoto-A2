@@ -4,11 +4,11 @@ import re
 import random
 from html import escape
 
-WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
-with open(os.path.join(WORKSPACE, "data/kanji_vocab_11_18.json"), encoding="utf-8") as _kanji_file:
+with open(os.path.join(WORKSPACE, "data/source/kanji_vocab_11_18.json"), encoding="utf-8") as _kanji_file:
     _kanji_vocab_source = json.load(_kanji_file)
-with open(os.path.join(WORKSPACE, "data/kanji_extracted.json"), encoding="utf-8") as _kanji_file:
+with open(os.path.join(WORKSPACE, "data/source/kanji_extracted.json"), encoding="utf-8") as _kanji_file:
     _kanji_character_source = json.load(_kanji_file)
 _allowed_a2_1_kanji = {
     item["char"] for item in _kanji_character_source
@@ -44,7 +44,7 @@ def scoped_kanji_bank():
     return bank
 
 # Import the base sections we defined for DEGOC
-from generate_11_18_exam import degoc_sections
+from scripts.content.exam_11_18 import degoc_sections
 
 # Let's create a builder for the 5 additional exams (M111, M112, M113, M114, M115)
 # Each exam will have exactly the same structure:

@@ -1,6 +1,8 @@
 import json
 import os
 
+WORKSPACE = os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+
 pairs_data = [
     {
         "id": 1,
@@ -1448,8 +1450,8 @@ quiz_data = [
 ]
 
 # Write data JS file
-os.makedirs("assets/data", exist_ok=True)
-data_file = "assets/data/tu_tha_dong_tu_data.js"
+os.makedirs(os.path.join(WORKSPACE, "assets/data"), exist_ok=True)
+data_file = os.path.join(WORKSPACE, "assets/data/tu_tha_dong_tu_data.js")
 with open(data_file, "w", encoding="utf-8") as f:
     f.write("/* 50 Pairs of Transitive & Intransitive Verbs (自動詞・他動詞) & 20 Practice Quizzes */\n")
     f.write("window.TU_THA_PAIRS_DATA = " + json.dumps(pairs_data, ensure_ascii=False, indent=2) + ";\n")

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 # 31 items
 A2_2_KANJI_ITEMS = [
@@ -61,7 +61,7 @@ def update_kanji_data_js():
     cleaned_data = [item for item in current_data if not str(item.get("lesson", "")).startswith("A2-2")]
     
     # Read the generated source rather than maintaining a second copy of words.
-    source = json.loads((ROOT / "data/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
+    source = json.loads((ROOT / "data/generated/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
     groups = {(item["lesson"], item["kanji"]): item["group"] for item in A2_2_KANJI_ITEMS}
     groups.update({(item["lesson"], item["kanji"]): item["group"]
                    for item in current_data if item.get("group")})
@@ -85,7 +85,7 @@ def update_kanji_html():
     html_path = ROOT / "kanji_a2.html"
     content = html_path.read_text(encoding="utf-8")
     
-    source = json.loads((ROOT / "data/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
+    source = json.loads((ROOT / "data/generated/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
     counts = {lesson: len(source[f"lesson_{lesson}"]) for lesson in range(1, 19)}
     runtime = (ROOT / "assets/data/kanji_a2_data.js").read_text(encoding="utf-8")
     items = json.loads(re.search(r"var VOCAB_121_DATA = (\[.*?\]);", runtime)[1])

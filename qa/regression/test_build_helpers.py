@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def load_append_helper():
     spec = importlib.util.spec_from_file_location(
-        "review_append_kanji", ROOT / "scripts/append_a2_2_kanji.py")
+        "review_append_kanji", ROOT / "scripts/maintenance/append_a2_2_kanji.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -35,7 +35,7 @@ class BuildHelpersTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="marugoto helpers ")
         self.addCleanup(self.temp.cleanup)
         self.workspace = Path(self.temp.name)
-        for name in ("data/kanji_vocab_a2_2.json", "assets/data/kanji_a2_data.js", "kanji_a2.html"):
+        for name in ("data/generated/kanji_vocab_a2_2.json", "assets/data/kanji_a2_data.js", "kanji_a2.html"):
             dest = self.workspace / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, dest)
@@ -56,7 +56,7 @@ class BuildHelpersTest(unittest.TestCase):
         updated = runtime_items(path)
         non_a2_2 = lambda items: [item for item in items if not str(item["lesson"]).startswith("A2-2")]
         self.assertEqual(non_a2_2(original), non_a2_2(updated))
-        source = json.loads((self.workspace / "data/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
+        source = json.loads((self.workspace / "data/generated/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
         expected = [(f"A2-2 L{number}", item["word"], item["kana"], item["mean"])
                     for number in range(1, 19) for item in source[f"lesson_{number}"]]
         actual = [(item["lesson"], item["kanji"], item["kana"], item["vi"])
@@ -70,7 +70,7 @@ class BuildHelpersTest(unittest.TestCase):
             self.assertEqual((self.workspace / name).read_bytes(), snapshot)
 
     def test_incomplete_source_does_not_truncate_runtime(self):
-        path = self.workspace / "data/kanji_vocab_a2_2.json"
+        path = self.workspace / "data/generated/kanji_vocab_a2_2.json"
         source = json.loads(path.read_text(encoding="utf-8"))
         del source["lesson_18"]
         path.write_text(json.dumps(source), encoding="utf-8")
@@ -93,7 +93,7 @@ class BuildHelpersTest(unittest.TestCase):
         self.assertIn("Tất Cả (302)", html)
         self.assertIn("Trọn Bộ A2-2 (181)", html)
         self.assertIn("181 mục Kanji A2-2 bài 1–18.", html)
-        source = json.loads((self.workspace / "data/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
+        source = json.loads((self.workspace / "data/generated/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
         for number in range(1, 19):
             self.assertIn(f"Bài {number} ({len(source[f'lesson_{number}'])})</button>", html)
 

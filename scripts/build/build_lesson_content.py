@@ -11,11 +11,11 @@ from pathlib import Path
 import random
 import re
 
-from lesson_content_review import GRAMMAR, QUIZZES, VOCAB_EXAMPLES, CORRECTIONS, EXPLANATIONS
+from scripts.content.lesson_content_review import GRAMMAR, QUIZZES, VOCAB_EXAMPLES, CORRECTIONS, EXPLANATIONS
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 REVISION = "content-2026-11-16"
-READINGS = json.loads((ROOT / "data/kanji_reference_checks.json").read_text(encoding="utf-8"))["readingCorrections"]
+READINGS = json.loads((ROOT / "data/reference/kanji_reference_checks.json").read_text(encoding="utf-8"))["readingCorrections"]
 
 
 def fix_kanji_entries(entries):
@@ -38,7 +38,7 @@ def correct_runtime_kanji_readings(source):
 
 
 def build_kanji_corrections():
-    path = ROOT / "data/kanji_extracted.json"
+    path = ROOT / "data/source/kanji_extracted.json"
     entries = json.loads(path.read_text(encoding="utf-8"))
     fix_kanji_entries(entries)
     path.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

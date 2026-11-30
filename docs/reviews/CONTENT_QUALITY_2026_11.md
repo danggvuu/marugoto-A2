@@ -20,7 +20,7 @@ Các câu mới là **bài tự biên soạn theo chủ điểm**, không phải
 2. [Mục lục Katsudoo](../pdf/K_contents_eng.pdf), trang 1: mục tiêu giao tiếp và mẫu diễn đạt của từng bài.
 3. KanjiAPI: `https://kanjiapi.dev/v1/kanji/{chữ}`. Truy cập 16/11/2026.
    Snapshot số nét và các chỉnh sửa cách đọc được ghi tại
-   [`data/kanji_reference_checks.json`](../../data/kanji_reference_checks.json).
+   [`data/reference/kanji_reference_checks.json`](../../data/reference/kanji_reference_checks.json).
 
 Các PDF ngữ pháp tiếng Việt L1–4, L5–8, L9–10 trong máy là bản ảnh; không coi kết quả trích text rỗng là đã kiểm chứng nội dung từng trang. Lần này dùng mục lục Rikai/Katsudoo để đối chiếu phạm vi chủ điểm, không tuyên bố đã duyệt toàn bộ sách.
 

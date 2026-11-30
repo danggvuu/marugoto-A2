@@ -288,10 +288,10 @@ test('R9.1: vocab-hub suppresses immediate answers in test mode', () => {
 // R11: Generator Relative Path
 // -----------------------------------------------------------------------------
 console.log('\n--- R11: Build Generator Relative Workspace ---');
-const CramBuildCode = fs.readFileSync(path.join(ROOT, 'scripts/build_cram_kanji_11_18.py'), 'utf8');
+const CramBuildCode = fs.readFileSync(path.join(ROOT, 'scripts/build/build_cram_kanji_11_18.py'), 'utf8');
 test('R11.1: build_cram_kanji_11_18.py resolves workspace dynamically', () => {
     assert.ok(!CramBuildCode.includes("WORKSPACE = '/Users/"), 'build_cram_kanji_11_18.py must not hardcode user path');
-    assert.ok(CramBuildCode.includes('os.path.abspath(os.path.dirname(os.path.dirname(__file__)))'), 'build_cram_kanji_11_18.py must resolve workspace dynamically');
+    assert.ok(CramBuildCode.includes('os.path.abspath(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))'), 'build_cram_kanji_11_18.py must resolve workspace dynamically');
 });
 
 // -----------------------------------------------------------------------------

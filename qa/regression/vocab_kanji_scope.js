@@ -9,7 +9,7 @@ const c = { window: {} };
 vm.runInNewContext(read('assets/data/vocab_kanji_check_11_18_data.js'), c);
 const data = c.window.VOCAB_KANJI_CHECK_DATA;
 const allowedLessons = new Set(Array.from({length:8}, (_,i) => `A2-${i+11}`));
-const master = JSON.parse(read('data/kanji_extracted.json'));
+const master = JSON.parse(read('data/source/kanji_extracted.json'));
 const allowedChars = new Set(master.filter(x => /^L1[1-8]$/.test(x.lesson)).map(x => x.char));
 assert.strictEqual(data.version, 2);
 assert.strictEqual(data.allowedKanji.length, allowedChars.size);
