@@ -131,15 +131,6 @@
                     };
                 }
             }
-            /* Keep a pre-form-version draft useful without allowing it to overwrite a form answer. */
-            const legacy = savedAnswers[verb.id];
-            if (!state.answers[`${verb.id}:plain`] && legacy && typeof legacy.draft === 'string') {
-                state.answers[`${verb.id}:plain`] = {
-                    draft: legacy.draft,
-                    checked: legacy.checked === true,
-                    revealed: legacy.revealed === true
-                };
-            }
         }
     }
 
@@ -225,9 +216,13 @@
         if (el('volExpected')) el('volExpected').textContent = `${verb.kanji} → ${formatForm(expected)}`;
         if (el('volRuleHint')) {
             el('volRuleHint').textContent = verb.group === 1
-                ? `Nhóm 1: ${verb.ru.slice(-1)} → ${g1Suffix[verb.ru.slice(-1)]}. Sau đó dùng như động từ nhóm 2 (${state.form}).`
+                ? `Nhóm 1: ${verb.ru.slice(-1)} → ${g1Suffix[verb.ru.slice(-1)]}. Sau đó dùng như động từ nhóm 2.`
                 : verb.group === 2 ? 'Nhóm 2: bỏ る, thêm られる; các dạng sau dùng thân khả năng.'
                     : verb.ru.endsWith('する') ? 'Nhóm 3: する → できる; giữ nguyên phần đứng trước する.' : 'Nhóm 3: くる → こられる; 来られる đọc là こられる.';
+            if (state.form !== 'plain') {
+                const suffix = { polite: 'ます', negative: 'ない', past: 'た' }[state.form];
+                el('volRuleHint').textContent += ` Từ dạng khả năng ngắn, bỏ る và thêm ${suffix}.`;
+            }
         }
         const checked = list.filter(item => {
             const itemAnswer = answerFor(item);
