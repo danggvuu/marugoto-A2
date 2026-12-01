@@ -537,6 +537,8 @@ def _verb_form2_label(value: str) -> str:
 
 
 def apply_official_curriculum(lessons: list[dict], root: Path) -> None:
+    from scripts.a2_2.kanji_characters import cards_for_words
+
     official_kanji = json.loads((root / "data/reference/kanji_vocab_a2_2_official.json").read_text(encoding="utf-8"))
     supplemental_source = {1: L1_KANJI_LIST, 2: L2_KANJI_LIST}
     for cfg in lessons:
@@ -558,7 +560,7 @@ def apply_official_curriculum(lessons: list[dict], root: Path) -> None:
             for i, label in enumerate(content["links"], 1)
         ]
         cfg["kanji_list"] = official_kanji[f"lesson_{number}"]
-        cfg["kanji_cards"] = cfg["kanji_list"]
+        cfg["kanji_cards"] = cards_for_words(cfg["kanji_list"], root)
         # Some lessons mix advice, requests, ability and past forms in this cell.
         # Keep their authored values; change the label with the selected verb.
         cfg["verbs"] = [

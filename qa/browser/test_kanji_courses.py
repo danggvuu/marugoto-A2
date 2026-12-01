@@ -1,0 +1,176 @@
+"""Focused course-switching regressions. Run: python3 qa/browser/test_kanji_courses.py"""
+import unittest
+
+from playwright.sync_api import expect
+
+try:
+    from . import test_browser as harness
+except ImportError:
+    import test_browser as harness
+
+
+class KanjiCourses(unittest.TestCase):
+    setUpClass = classmethod(harness.StudyFlows.setUpClass.__func__)
+    tearDownClass = classmethod(harness.StudyFlows.tearDownClass.__func__)
+    setUp = harness.StudyFlows.setUp
+    tearDown = harness.StudyFlows.tearDown
+    go = harness.StudyFlows.go
+    reload = harness.StudyFlows.reload
+
+    def test_course_counts_pagination_filters_and_readings(self):
+        self.go('kanji_a2.html')
+        self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_1')
+        for course, label in [('A2_1', 'A2.1'), ('A2_2', 'A2.2')]:
+            with self.subTest(course=course):
+                self.page.locator(f'#course-{course}').click()
+                items = self.page.evaluate('activeKanjiData')
+                self.assertGreater(len(items), 0)
+                expect(self.page.locator(f'#course-{course}')).to_have_attribute('aria-pressed', 'true')
+                expect(self.page.locator(f'#courseCount-{course}')).to_have_text(f'({len(items)} chữ)')
+                expect(self.page.locator('#tabCountCards')).to_have_text(str(len(items)))
+                self.assertIn(label, self.page.locator('#selectionSummary').inner_text())
+                self.assertTrue(all(len(item['char']) == 1 for item in items))
+                self.assertTrue(all(isinstance(item['kun'], str) and isinstance(item['on'], str)
+                                    and (item['kun'].strip() or item['on'].strip()) for item in items))
+
+                seen = []
+                for start in range(0, len(items), 24):
+                    tiles = self.page.locator('#cardsContainer .kanji-compact-tile')
+                    expected = items[start:start + 24]
+                    self.assertEqual(tiles.locator('.k-tile-char').all_text_contents(), [item['char'] for item in expected])
+                    self.assertEqual(tiles.locator('.info-value-kun').all_text_contents(), [item['kun'] or '\u2014' for item in expected])
+                    self.assertEqual(tiles.locator('.info-value-on').all_text_contents(), [item['on'] or '\u2014' for item in expected])
+                    seen.extend(tiles.locator('.k-tile-char').all_text_contents())
+                    if start + 24 < len(items):
+                        self.page.locator('#kanjiPaginationTop').get_by_role('button', name='Tiếp →').click()
+                self.assertEqual(len(seen), len(items))
+                self.reload()
+                self.assertEqual(self.page.evaluate('currentKanjiCourse'), course)
+                self.assertEqual(self.page.locator('#cardsContainer .k-tile-char').all_text_contents(),
+                                 [item['char'] for item in items[start:start + 24]])
+
+                self.page.locator('#btnToggleDrawer').click()
+                lesson_ids = self.page.evaluate('KANJI_LESSON_ORDER')
+                for lesson_id in lesson_ids:
+                    self.page.locator('#rangeStartBar').select_option(lesson_id)
+                    self.page.locator('#rangeEndBar').select_option(lesson_id)
+                    self.page.locator('.btn-range-apply').click()
+                    expected = [item for item in items if item['lesson'] == lesson_id]
+                    expect(self.page.locator('#tabCountCards')).to_have_text(str(len(expected)))
+                    self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), [lesson_id])
+                self.page.locator('#preset-l1-5').click()
+                self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), lesson_ids[:5])
+                self.page.locator('#preset-none').click()
+                chips = self.page.locator('#chipsContainerKanji .lesson-chip')
+                chips.nth(2).click()
+                chips.nth(4).click(modifiers=['Shift'])
+                self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), lesson_ids[2:5])
+                self.page.locator('#preset-all').click()
+                self.page.locator('#searchInput').fill(items[0]['on'])
+                self.page.clock.run_for(150)
+                self.assertGreater(self.page.evaluate('filteredKanji.length'), 0)
+                self.assertTrue(self.page.evaluate('filteredKanji.every(item => activeKanjiData.includes(item))'))
+                self.page.locator('#searchClearBtn').click()
+                self.page.locator('#btnToggleDrawer').click()
+
+    def test_legacy_checkpoint_and_course_state_stay_separate(self):
+        self.go('kanji_a2.html')
+        self.page.evaluate("""() => {
+            localStorage.setItem(KANJI_CP_KEY, JSON.stringify({
+                selectedLessons: ['L5'], searchQuery: '', kanjiCurrentPage: 1,
+                kanjiViewMode: 'grid', typingAnswers: {'legacy': 'answer'}, showHints: true
+            }));
+        }""")
+        self.reload()
+        self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_1')
+        self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), ['L5'])
+        self.assertEqual(self.page.evaluate('typingAnswers'), {'legacy': 'answer'})
+        self.page.locator('#btnViewCards').click()
+        self.page.locator('#searchInput').fill(self.page.evaluate('filteredKanji[0].char'))
+        self.page.clock.run_for(150)
+        a21_query = self.page.locator('#searchInput').input_value()
+
+        self.page.locator('#course-A2_2').click()
+        self.page.locator('#btnViewGrid').click()
+        self.assertEqual(self.page.locator('#searchInput').input_value(), '')
+        self.assertEqual(self.page.evaluate('typingAnswers'), {})
+        self.assertTrue(self.page.evaluate("Array.from(selectedLessons).every(lid => lid.startsWith('A2-2 '))"))
+        self.page.evaluate("selectPreset('L5'); switchTab('tab-exercises')")
+        first_word = self.page.evaluate('currentVocabExercises[0].word')
+        self.page.locator('#ex-in-0').fill('course-two-answer')
+        self.page.locator('#searchInput').fill(self.page.evaluate('filteredKanji[0].char'))
+        self.page.clock.run_for(150)
+        a22_query = self.page.locator('#searchInput').input_value()
+        self.reload()
+        self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_2')
+        self.assertEqual(self.page.evaluate('kanjiViewMode'), 'grid')
+        self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), ['A2-2 L5'])
+        self.assertEqual(self.page.locator('#searchInput').input_value(), a22_query)
+        self.assertEqual(self.page.evaluate('typingAnswers')[first_word], 'course-two-answer')
+        self.page.locator('#course-A2_1').click()
+        self.assertEqual(self.page.evaluate('kanjiViewMode'), 'cards')
+        self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), ['L5'])
+        self.assertEqual(self.page.locator('#searchInput').input_value(), a21_query)
+        self.assertEqual(self.page.evaluate('typingAnswers'), {'legacy': 'answer'})
+        self.assertTrue(self.page.evaluate('showHints'))
+        self.page.locator('#course-A2_2').click()
+        self.assertEqual(self.page.locator('#searchInput').input_value(), a22_query)
+        self.assertEqual(self.page.evaluate('typingAnswers')[first_word], 'course-two-answer')
+
+    def test_quiz_uses_characters_and_respects_small_or_empty_filters(self):
+        self.go('kanji_a2.html')
+        for course in ['A2_1', 'A2_2']:
+            self.page.locator(f'#course-{course}').click()
+            self.page.evaluate("selectPreset('ALL'); switchTab('tab-exercises')")
+            target = self.page.evaluate('activeKanjiData[0]')
+            self.page.locator('#searchInput').fill(target['char'])
+            self.page.clock.run_for(150)
+            result = self.page.evaluate("""() => {
+                const random = Math.random;
+                try {
+                    Math.random = () => 0.75;
+                    generateQuiz();
+                    return {prompt:document.getElementById('quizPrompt').innerText,
+                        options:[...document.querySelectorAll('.quiz-opt')].map(el=>el.innerText)};
+                } finally {Math.random = random;}
+            }""")
+            self.assertEqual(result['prompt'], target['char'])
+            self.assertEqual(result['options'], [f"Kun: {target['kun']} · On: {target['on']}\n{target['meaning']}"])
+            self.page.locator('.quiz-opt').click()
+            expect(self.page.locator('.quiz-opt')).to_have_class('quiz-opt correct')
+            self.page.evaluate("""() => {
+                const random = Math.random;
+                try {Math.random = () => 0.25; generateQuiz();}
+                finally {Math.random = random;}
+            }""")
+            self.assertEqual(self.page.locator('.quiz-opt').inner_text(), f"{target['char']} [Hán Việt: {target['hv']}]")
+            self.assertIn(f"On: {target['on']}", self.page.locator('#quizPrompt').inner_text())
+            self.page.locator('#preset-none').click()
+            self.assertEqual(self.page.locator('.quiz-opt').count(), 0)
+            expect(self.page.locator('#nextQuizBtn')).to_be_hidden()
+            self.assertIn('Chưa có chữ Hán', self.page.locator('#quizPrompt').inner_text())
+
+    def test_a22_detail_readings_and_responsive_grid(self):
+        self.go('kanji_a2.html')
+        self.page.locator('#course-A2_2').click()
+        first = self.page.evaluate('activeKanjiData[0]')
+        for width in [360, 390, 768, 1440]:
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 900})
+                self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+                self.assertTrue(self.page.locator('.k-tile-readings').evaluate_all("""els => els.every(el =>
+                    el.scrollWidth <= el.clientWidth && [...el.querySelectorAll('span')].every(span =>
+                        parseFloat(getComputedStyle(span).fontSize) >= 17 &&
+                        span.getBoundingClientRect().right <= el.getBoundingClientRect().right))"""))
+        self.page.locator('.k-tile-btn-detail').first.click()
+        card = self.page.locator('.kanji-card').first
+        expect(card.locator('.kanji-badge')).to_have_text(first['char'])
+        expect(card.locator('.info-value-kun')).to_have_text(first['kun'])
+        expect(card.locator('.info-value-on')).to_have_text(first['on'])
+        self.assertIn('A2.2', card.locator('.lesson-tag').inner_text())
+        card.locator('[id^="btn-draw-"]').click()
+        expect(card.locator('.practice-canvas')).to_have_class('practice-canvas active')
+
+
+if __name__ == '__main__':
+    unittest.main()

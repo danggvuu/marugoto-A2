@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thẻ Học, Tập Viết & Bài Tập Kanji Marugoto A2-1</title>
+    <title>Thẻ Học, Tập Viết & Bài Tập Kanji Marugoto A2.1 &amp; A2.2</title>
     <!-- Animate UI Core (Spring Physics & Micro-Interactions) -->
     <link rel="stylesheet" href="assets/css/animate-ui.css">
     <script src="assets/js/animate-ui.js" defer></script>
     <script src="assets/js/audio-engine.js?v=2"></script>
     <link rel="stylesheet" href="assets/css/site-theme.css?v=11">
-    <link rel="stylesheet" href="assets/css/kanji-a2.css?v=2">
+    <link rel="stylesheet" href="assets/css/kanji-a2.css?v=3">
 </head>
 <body>
 
@@ -21,8 +21,8 @@
 
     <!-- Header Hero Banner -->
     <header class="page-hero-banner">
-        <h1>Kanji Marugoto A2-1</h1>
-        <p>144 chữ Hán · Chọn một chữ để nghe, xem nét và tập viết.</p>
+        <h1 id="kanjiCourseTitle">Kanji Marugoto A2.1</h1>
+        <p id="kanjiCourseSummary">Chọn một chữ Hán để học âm On/Kun, nghe, xem nét và tập viết.</p>
     </header>
 
     <!-- Mode Tabs (Segmented Control) -->
@@ -35,6 +35,13 @@
 
     <!-- High-Efficiency Compact Toolbar & Filter Card -->
     <div class="controls-card">
+        <div class="kanji-course-row">
+            <div class="kanji-course-toggle" role="group" aria-label="Giáo trình học chữ Hán">
+                <button type="button" class="kanji-course-btn active" id="course-A2_1" aria-pressed="true" onclick="setKanjiCourse('A2_1')">A2.1 <span id="courseCount-A2_1"></span></button>
+                <button type="button" class="kanji-course-btn" id="course-A2_2" aria-pressed="false" onclick="setKanjiCourse('A2_2')">A2.2 <span id="courseCount-A2_2"></span></button>
+            </div>
+            <p class="kanji-course-note">Học từng chữ với On/Kun; từ ghép ở mục Từ Vựng.</p>
+        </div>
         <!-- Row 1: Search, Quick Presets & Actions -->
         <div class="toolbar-primary-row">
             <div class="search-input-wrap">
@@ -52,7 +59,7 @@
 
             <div class="toolbar-actions">
                 <button type="button" class="btn-drawer-toggle" id="btnToggleDrawer" onclick="toggleLessonFilterDrawer()" title="Mở rộng để chọn từng bài lẻ hoặc chọn dải liên tục">
-                    <span>⚙️ Lọc 18 bài</span>
+                    <span id="lessonFilterLabel">⚙️ Lọc bài</span>
                     <span class="badge-counter" id="activeFilterBadge">18 bài</span>
                     <span id="drawerArrow">▾</span>
                 </button>
@@ -142,12 +149,12 @@
         <!-- Part 2: Multiple Choice Quiz -->
         <div class="exercise-section">
             <h2>🎯 Bài Tập 2: Trắc Nghiệm Phản Xạ Chữ Hán</h2>
-            <p style="color: var(--gray); font-size: 0.95rem;">Kiểm tra nhanh khả năng nhận diện mặt chữ, âm đọc và ý nghĩa:</p>
+            <p style="color: var(--gray); font-size: 0.95rem;">Ôn từng chữ Hán, âm On/Kun và ý nghĩa theo giáo trình và bộ lọc đang chọn:</p>
 
             <div class="quiz-container">
                 <span class="stroke-badge" id="quizTag">Câu hỏi phản xạ</span>
                 <div class="quiz-prompt" id="quizPrompt">秋</div>
-                <div class="quiz-sub" id="quizQuestionText">Chọn cách đọc và nghĩa đúng của từ trên:</div>
+                <div class="quiz-sub" id="quizQuestionText">Chọn âm On/Kun và nghĩa đúng của chữ trên:</div>
                 <div class="quiz-options" id="quizOptionsBox"></div>
                 <button class="btn" id="nextQuizBtn" style="display: none; margin: 0 auto;" onclick="generateQuiz()">Câu Tiếp Theo ➔</button>
             </div>
@@ -286,11 +293,12 @@
     </div>
 
     <footer>
-        <p>Hệ thống học Kanji Marugoto A2-1 • Chuẩn giáo trình Japan Foundation & FPT Software</p>
+        <p>Hệ thống học Kanji Marugoto A2.1 &amp; A2.2 • Chuẩn giáo trình Japan Foundation & FPT Software</p>
     </footer>
 </div>
     <script src="assets/data/kanji_a2_data.js?v=1"></script>
-    <script src="assets/js/kanji-a2.js?v=1"></script>
+    <script src="assets/data/kanji_a2_2_data.js?v=1"></script>
+    <script src="assets/js/kanji-a2.js?v=2"></script>
 
 <div class="toast-msg" id="toastMsg"></div>
 

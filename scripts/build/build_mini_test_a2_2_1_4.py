@@ -5,7 +5,7 @@ scripts/build/build_mini_test_a2_2_1_4.py
 Tạo trang web chuyên đề Ôn Tập Mini Test Bài 1 - 4 (Marugoto A2-2):
 - Tab 1: 📖 Lý Thuyết Toàn Diện 4 Bài (Bài 1 ➔ 4)
 - Tab 2: 🎴 81 Từ Vựng Chuẩn Kèm Nút Copy Quizlet Sạch & Ẩn Nghĩa (Bài 1 - 4)
-- Tab 3: ⛩️ 62 mục Kanji (49 mục bài học và 13 mục bổ sung từ phiếu)
+- Tab 3: ⛩️ Chữ Hán riêng lẻ kèm âm On/Kun và từ ví dụ theo bài hoặc phiếu
 - Tab 4: 🎯 ĐỀ THI THỬ ĐA DẠNG NĂNG LỰC (6 Dạng Bài • 32 Câu Chuẩn Sư Phạm 100 Điểm):
     + PHẦN I: Trắc Nghiệm Tổng Hợp Ngữ Pháp & Trợ Từ (10 Câu - 25 Điểm)
     + PHẦN II: Sắp Xếp Từ Thành Câu Hoàn Chỉnh ★ (5 Câu - 15 Điểm)
@@ -28,6 +28,7 @@ if WORKSPACE not in sys.path:
 
 from scripts.a2_2.official_curriculum import LESSON_CONTENT
 from scripts.a2_2.kana_review_content import KANA_REVIEW_LESSONS
+from scripts.a2_2.kanji_characters import cards_for_words
 
 # 1. Load Official Vocab for Lessons 1 - 4
 with open(os.path.join(WORKSPACE, 'data/generated/vocab_a2_2_official.json'), 'r', encoding='utf-8') as f:
@@ -56,79 +57,6 @@ for l_key, l_label, l_num in [
 with open(os.path.join(WORKSPACE, 'data/generated/kanji_vocab_a2_2.json'), 'r', encoding='utf-8') as f:
     kanji_raw_dict = json.load(f)
 
-# Sino-Vietnamese (Hán Việt) and mnemonics for the existing Kanji list.
-KANJI_META = {
-    # Lesson 1
-    '自己紹介': {'hv': 'TỰ KỶ THIỆU GIỚI', 'strokes': 26, 'formula': '自 (Tự thân) ＋ 己 (Bản thân) ＋ 紹 (Giới thiệu) ＋ 介 (Ở giữa)', 'mnemonic': 'Tự bản thân (自己) đứng ra giới thiệu (紹介) kết nối với mọi người.'},
-    '名前': {'hv': 'DANH TIỀN', 'strokes': 15, 'formula': '名 (Tịch 夕 + Khẩu 口) ＋ 前 (Tiền)', 'mnemonic': 'Tối đến (夕) cất tiếng gọi (口) tên (名) người đi ở phía trước (前).'},
-    '意味': {'hv': 'Ý VỊ', 'strokes': 21, 'formula': '意 (Âm 音 + Tâm 心) ＋ 味 (Khẩu 口 + Mùi 未)', 'mnemonic': 'Ý nghĩ phát ra từ trái tim (意) có phong vị, hương sắc riêng (味).'},
-    '本屋': {'hv': 'BẢN ỐC', 'strokes': 14, 'formula': '本 (Gốc rễ, sách) ＋ 屋 (Nhà, mái nhà)', 'mnemonic': 'Mái nhà (屋) chuyên chứa đựng các pho sách quý (本) chính là hiệu sách.'},
-    '近く': {'hv': 'CẬN', 'strokes': 7, 'formula': '斤 (Cái rìu) ＋ 辶 (Bước đi)', 'mnemonic': 'Vác rìu (斤) bước đi (辶) một đoạn ngắn là đến nơi rất gần (近く).'},
-    '住みます': {'hv': 'TRÚ', 'strokes': 7, 'formula': '亻 (Nhân đứng) ＋ 主 (Chủ nhân)', 'mnemonic': 'Con người (亻) làm chủ (主) một mảnh đất để sinh sống định cư (住).'},
-    '働きます': {'hv': 'ĐỘNG', 'strokes': 13, 'formula': '亻 (Nhân đứng) ＋ 動 (Chuyển động)', 'mnemonic': 'Con người (亻) không ngừng vận động, làm việc siêng năng (働).'},
-    '～番目（１番目）': {'hv': 'PHIÊN MỤC', 'strokes': 17, 'formula': '番 (Thứ tự) ＋ 目 (Mắt, số thứ tự)', 'mnemonic': 'Đôi mắt (目) chăm chú theo dõi từng số thứ tự (番) được xướng tên.'},
-
-    # Lesson 2
-    '兄': {'hv': 'HUYNH', 'strokes': 5, 'formula': '口 (Miệng) ＋ 儿 (Chân người)', 'mnemonic': 'Người anh cả trong nhà có tiếng nói lớn (口) chỉ bảo các em (儿).'},
-    'お兄さん': {'hv': 'HUYNH', 'strokes': 5, 'formula': 'お ＋ 兄 ＋ さん', 'mnemonic': 'Cách gọi anh trai của người khác hoặc xưng hô kính trọng với anh trai.'},
-    '姉': {'hv': 'TỶ', 'strokes': 8, 'formula': '女 (Phụ nữ) ＋ 市 (Chợ)', 'mnemonic': 'Người phụ nữ (女) đảm đang thường ra chợ (市) mua đồ cho cả nhà là chị gái.'},
-    'お姉さん': {'hv': 'TỶ', 'strokes': 8, 'formula': 'お ＋ 姉 ＋ さん', 'mnemonic': 'Cách gọi chị gái của người khác một cách lịch sự, kính cẩn.'},
-    '弟': {'hv': 'ĐỆ', 'strokes': 7, 'formula': 'Tượng hình sợi dây quấn quanh cọc tre', 'mnemonic': 'Người em trai nhỏ tuổi luôn được gia đình bảo bọc, gắn kết chặt chẽ.'},
-    '妹': {'hv': 'MUỘI', 'strokes': 8, 'formula': '女 (Phụ nữ) ＋ 未 (Chưa đến)', 'mnemonic': 'Người con gái (女) còn nhỏ tuổi, tương lai chưa tới (未) là em gái.'},
-    '家族': {'hv': 'GIA TỘC', 'strokes': 21, 'formula': '家 (Mái nhà 宀 + Lợn 豕) ＋ 族 (Cờ 方 + Mũi tên 矢)', 'mnemonic': 'Dưới cùng một mái nhà (家), các thành viên đoàn kết như một đạo quân (族).'},
-    '長い': {'hv': 'TRƯỜNG', 'strokes': 8, 'formula': 'Hình ảnh mái tóc dài của vị trưởng lão', 'mnemonic': 'Mái tóc dài buông xõa biểu trưng cho thời gian dài lâu, trường thọ.'},
-    '短い': {'hv': 'ĐOẢN', 'strokes': 12, 'formula': '矢 (Mũi tên) ＋ 豆 (Hạt đậu)', 'mnemonic': 'Mũi tên (矢) ngắn chỉ bằng độ dài của những hạt đậu (豆) xếp lại.'},
-    '低い': {'hv': 'ĐÊ', 'strokes': 7, 'formula': '亻 (Người) ＋ 氐 (Chân đế, gốc)', 'mnemonic': 'Người (亻) cúi mình xuống tận gốc rễ (氐) diễn tả vị trí thấp bé.'},
-    '上手': {'hv': 'THƯỢNG THỦ', 'strokes': 7, 'formula': '上 (Ở trên) ＋ 手 (Bàn tay)', 'mnemonic': 'Bàn tay (手) luôn giơ lên vị trí dẫn đầu (上) biểu thị sự giỏi giang, thành thạo.'},
-    '歌': {'hv': 'CA', 'strokes': 14, 'formula': '哥 (Khả ＋ Khả) ＋ 欠 (Há miệng)', 'mnemonic': 'Há to miệng (欠) ngân nga từng câu hát du dương (歌).'},
-    '歌います': {'hv': 'CA', 'strokes': 14, 'formula': '歌 (Bài hát) ＋ います', 'mnemonic': 'Động từ ca hát, ngân nga giai điệu âm nhạc.'},
-
-    # Lesson 3
-    'お客さん': {'hv': 'KHÁCH', 'strokes': 9, 'formula': 'お ＋ 客 (Mái nhà 宀 + Mỗi 各) ＋ さん', 'mnemonic': 'Mỗi người (各) bước vào dưới mái nhà (宀) đều là vị khách quý (客).'},
-    '注文': {'hv': 'CHÚ VĂN', 'strokes': 12, 'formula': '注 (Thủy 氵+ Chủ 主) ＋ 文 (Chữ nghĩa)', 'mnemonic': 'Rót hết tâm tư (注) vào từng câu chữ (文) khi đặt hàng, gọi món.'},
-    '注意': {'hv': 'CHÚ Ý', 'strokes': 16, 'formula': '注 (Rót vào) ＋ 意 (Ý nghĩ, tâm trí)', 'mnemonic': 'Rót toàn bộ sự chú ý (注) và tâm trí (意) vào việc đang làm.'},
-    '洋食': {'hv': 'DƯƠNG THỰC', 'strokes': 18, 'formula': '洋 (Đại dương, phương Tây) ＋ 食 (Ăn uống)', 'mnemonic': 'Món ăn (食) bắt nguồn từ bên kia đại dương phương Tây (洋).'},
-    '洋服': {'hv': 'DƯƠNG PHỤC', 'strokes': 17, 'formula': '洋 (Phương Tây) ＋ 服 (Quần áo)', 'mnemonic': 'Trang phục, quần áo (服) theo phong cách hiện đại phương Tây (洋).'},
-    '和食': {'hv': 'HÒA THỰC', 'strokes': 17, 'formula': '和 (Hòa hợp, Nhật Bản) ＋ 食 (Ẩm thực)', 'mnemonic': 'Ẩm thực truyền thống Nhật Bản (和食) tinh tế và hòa hợp với thiên nhiên.'},
-    '和服': {'hv': 'HÒA PHỤC', 'strokes': 16, 'formula': '和 (Nhật Bản) ＋ 服 (Trang phục)', 'mnemonic': 'Trang phục truyền thống Nhật Bản (như Kimono, Yukata).'},
-    '和室': {'hv': 'HÒA THẤT', 'strokes': 17, 'formula': '和 (Nhật Bản) ＋ 室 (Căn phòng)', 'mnemonic': 'Căn phòng trải chiếu Tatami mang phong cách kiến trúc Nhật Bản.'},
-    '方': {'hv': 'PHƯƠNG', 'strokes': 4, 'formula': 'Bộ Phương (Phương hướng, cách thức)', 'mnemonic': 'Vị khách quý hoặc cách thức làm một việc gì đó (〜方).'},
-    '地方': {'hv': 'ĐỊA PHƯƠNG', 'strokes': 10, 'formula': '地 (Đất đai) ＋ 方 (Phương hướng)', 'mnemonic': 'Các vùng miền, khu vực địa phương trên khắp đất nước.'},
-    '方法': {'hv': 'PHƯƠNG PHÁP', 'strokes': 12, 'formula': '方 (Phương thức) ＋ 法 (Pháp luật, quy tắc)', 'mnemonic': 'Quy tắc và phương pháp (方法) đúng đắn để giải quyết công việc.'},
-    '有名': {'hv': 'HỮU DANH', 'strokes': 12, 'formula': '有 (Có) ＋ 名 (Tên tuổi)', 'mnemonic': 'Có (有) tên tuổi (名) lẫy lừng được thiên hạ biết đến là nổi tiếng.'},
-    '有料': {'hv': 'HỮU LIỆU', 'strokes': 16, 'formula': '有 (Có) ＋ 料 (Phí tổn, tiền)', 'mnemonic': 'Dịch vụ có tính phí, phải trả tiền (有料) mới được sử dụng.'},
-    '牛肉': {'hv': 'NGƯU NHỤC', 'strokes': 10, 'formula': '牛 (Con bò) ＋ 肉 (Thịt)', 'mnemonic': 'Thịt (肉) của con bò (牛) - nguyên liệu quen thuộc trong ẩm thực.'},
-    '牛乳': {'hv': 'NGƯU NHŨ', 'strokes': 12, 'formula': '牛 (Con bò) ＋ 乳 (Sữa mẹ, vú)', 'mnemonic': 'Dòng sữa tươi mát (乳) lấy từ con bò cái (牛).'},
-    '冷たい': {'hv': 'LÃNH', 'strokes': 7, 'formula': '冫 (Băng giá) ＋ 令 (Hiệu lệnh)', 'mnemonic': 'Những giọt nước đóng băng (冫) lạnh buốt khi chạm vào.'},
-    '冷える': {'hv': 'LÃNH', 'strokes': 7, 'formula': '冷 (Lạnh) ＋ える', 'mnemonic': 'Tự bản thân thời tiết hoặc đồ vật nguội đi, lạnh cóng.'},
-    '冷やす': {'hv': 'LÃNH', 'strokes': 7, 'formula': '冷 (Lạnh) ＋ やす', 'mnemonic': 'Hành động chủ động làm lạnh đồ ăn, thức uống (bỏ vào tủ lạnh).'},
-
-    # Lesson 4
-    'ご飯': {'hv': 'PHẠN', 'strokes': 12, 'formula': 'ご ＋ 飯 (Thực 食 + Phản 反)', 'mnemonic': 'Bữa cơm (飯) thơm ngon luôn là nguồn năng lượng mỗi ngày.'},
-    '塩': {'hv': 'DIÊM', 'strokes': 13, 'formula': '土 (Đất) ＋ 鹵 (Muối mỏ) ＋ 皿 (Cái đĩa)', 'mnemonic': 'Những hạt muối trắng (塩) khai thác từ biển được bày trên đĩa.'},
-    '全て': {'hv': 'TOÀN', 'strokes': 6, 'formula': '全 (Toàn bộ) ＋ て', 'mnemonic': 'Dưới một mái vương (王), gom góp toàn bộ tất cả mọi thứ.'},
-    '全然': {'hv': 'TOÀN NHIÊN', 'strokes': 18, 'formula': '全 (Toàn bộ) ＋ 然 (Tự nhiên, vậy)', 'mnemonic': 'Hoàn toàn, tuyệt nhiên (thường đi với thể phủ định).'},
-    '全部': {'hv': 'TOÀN BỘ', 'strokes': 17, 'formula': '全 (Toàn bộ) ＋ 部 (Bộ phận)', 'mnemonic': 'Gom góp tất cả các bộ phận lại thành một chỉnh thể toàn bộ.'},
-    '安全': {'hv': 'AN TOÀN', 'strokes': 12, 'formula': '安 (An bình) ＋ 全 (Toàn vẹn)', 'mnemonic': 'Mọi việc yên ổn (安) và toàn vẹn (全) không gặp nguy hiểm.'},
-    '熱い': {'hv': 'NHIỆT', 'strokes': 15, 'formula': '埶 (Trồng trọt) ＋ 灬 (Lửa nóng)', 'mnemonic': 'Ngọn lửa đỏ rực phía dưới (灬) tỏa ra hơi nóng bừng bừng.'},
-    '苦い': {'hv': 'KHỔ', 'strokes': 8, 'formula': '艹 (Cỏ cây) ＋ 古 (Cũ kỹ)', 'mnemonic': 'Cây cỏ dại (艹) lâu năm (古) thường có vị đắng ngắt.'},
-    '苦しい': {'hv': 'KHỔ', 'strokes': 8, 'formula': '苦 (Đắng cay) ＋ しい', 'mnemonic': 'Cảm giác đau đớn, khó thở hoặc khốn khổ trong cuộc sống.'},
-    '苦手': {'hv': 'KHỔ THỦ', 'strokes': 12, 'formula': '苦 (Đau khổ) ＋ 手 (Bàn tay)', 'mnemonic': 'Bàn tay (手) thấy khổ sở (苦) khi phải làm việc mình yếu kém, không giỏi.'},
-    '紹介': {'hv': 'THIỆU GIỚI', 'strokes': 15, 'formula': '紹 (Tơ 糸 + Triệu 召) ＋ 介 (Người đứng giữa)', 'mnemonic': 'Sợi tơ (糸) kết nối lời mời (召), có người đứng giữa (介) làm cầu nối giới thiệu.'},
-    '一番目': {'hv': 'NHẤT PHIÊN MỤC', 'strokes': 18, 'formula': '一 (Một) ＋ 番 (Thứ tự) ＋ 目 (Mục)', 'mnemonic': 'Mục đầu tiên (一) trong thứ tự (番) được đánh dấu là vị trí thứ nhất (目).'},
-    '住所': {'hv': 'TRÚ SỞ', 'strokes': 15, 'formula': '住 (Người 亻 + Chủ 主) ＋ 所 (Cửa 戶 + Rìu 斤)', 'mnemonic': 'Nơi chốn (所) một người (亻) cư trú (住) chính là địa chỉ.'},
-    '姉妹': {'hv': 'TỶ MUỘI', 'strokes': 16, 'formula': '姉 (Chị gái) ＋ 妹 (Em gái)', 'mnemonic': 'Hai chữ chỉ người nữ (女) ghép thành cặp chị gái và em gái.'},
-    '水族館': {'hv': 'THỦY TỘC QUÁN', 'strokes': 31, 'formula': '水 (Nước) ＋ 族 (Tộc) ＋ 館 (Tòa nhà)', 'mnemonic': 'Tòa nhà (館) nuôi các loài sinh vật (族) sống dưới nước (水) là thủy cung.'},
-    '成長': {'hv': 'THÀNH TRƯỜNG', 'strokes': 14, 'formula': '成 (Thành) ＋ 長 (Dài, trưởng)', 'mnemonic': 'Quá trình lớn lên và đạt đến trạng thái trưởng thành.'},
-    '近所': {'hv': 'CẬN SỞ', 'strokes': 15, 'formula': '近 (Gần) ＋ 所 (Nơi chốn)', 'mnemonic': 'Những nơi chốn (所) ở gần (近) nhà mình là khu lân cận.'},
-    '兄弟': {'hv': 'HUYNH ĐỆ', 'strokes': 12, 'formula': '兄 (Anh trai) ＋ 弟 (Em trai)', 'mnemonic': 'Hai chữ chỉ người anh và người em, ghép lại thành anh em.'},
-    '近い': {'hv': 'CẬN', 'strokes': 7, 'formula': '斤 (Rìu) ＋ 辶 (Bước đi)', 'mnemonic': 'Đi một quãng ngắn là đến nơi gần.'},
-    '一番': {'hv': 'NHẤT PHIÊN', 'strokes': 13, 'formula': '一 (Một) ＋ 番 (Thứ tự)', 'mnemonic': 'Vị trí số một trong thứ tự là đứng đầu, cao nhất.'},
-    '最近': {'hv': 'TỐI CẬN', 'strokes': 19, 'formula': '最 (Nhất, tối) ＋ 近 (Gần)', 'mnemonic': 'Khoảng thời gian gần nhất với hiện tại là gần đây.'},
-    '部屋': {'hv': 'BỘ ỐC', 'strokes': 20, 'formula': '部 (Bộ phận) ＋ 屋 (Nhà)', 'mnemonic': 'Một phần không gian được ngăn trong nhà là căn phòng.'},
-    '歌手': {'hv': 'CA THỦ', 'strokes': 18, 'formula': '歌 (Bài hát) ＋ 手 (Người thực hiện)', 'mnemonic': 'Người (手) thể hiện bài hát (歌) là ca sĩ.'}
-}
-
 SUPPLEMENT_KANJI = [
     {'word': '紹介', 'lesson': 'L1', 'kana': 'しょうかい', 'mean': 'Giới thiệu'},
     {'word': '一番目', 'lesson': 'L1', 'kana': 'いちばんめ', 'mean': 'Thứ nhất'},
@@ -152,50 +80,19 @@ for l_key, l_label, l_num in [
     ('lesson_3', 'Bài 3', 'L3'),
     ('lesson_4', 'Bài 4', 'L4')
 ]:
-    for item in kanji_raw_dict.get(l_key, []):
-        w = item.get('word', '')
-        meta = KANJI_META.get(w)
-        if not meta:
-            raise ValueError(f'Missing Kanji metadata for {w}')
+    for card in cards_for_words(kanji_raw_dict.get(l_key, []), root=WORKSPACE):
         kanji_a2_2_1_4.append({
-            'char': w,
-            'word': w,
-            'kana': item.get('kana', ''),
-            'hiragana': item.get('kana', ''),
-            'meaning': item.get('mean', ''),
-            'shortMeaning': item.get('mean', '').split(',')[0].strip(),
-            'hv': meta['hv'],
+            **card,
             'lesson': l_num,
             'lessonName': l_label,
-            'strokes': meta['strokes'],
-            'formula': meta['formula'],
-            'mnemonic': meta['mnemonic'],
-            'kun': item.get('kana', ''),
-            'on': '—',
-            'examples': [
-                {'word': w, 'reading': item.get('kana', ''), 'vi': item.get('mean', '')}
-            ]
         })
 
-for item in SUPPLEMENT_KANJI:
-    meta = KANJI_META[item['word']]
+for card in cards_for_words(SUPPLEMENT_KANJI, root=WORKSPACE):
     kanji_a2_2_1_4.append({
-        'char': item['word'],
-        'word': item['word'],
-        'kana': item['kana'],
-        'hiragana': item['kana'],
-        'meaning': item['mean'],
-        'shortMeaning': item['mean'].split(',')[0].strip(),
-        'hv': meta['hv'],
+        **card,
         'lesson': 'SUPPLEMENT',
         'lessonName': 'Bổ sung • Phiếu',
         'sourceScope': 'worksheet',
-        'strokes': meta['strokes'],
-        'formula': meta['formula'],
-        'mnemonic': meta['mnemonic'],
-        'kun': item['kana'],
-        'on': '—',
-        'examples': [{'word': item['word'], 'reading': item['kana'], 'vi': item['mean']}]
     })
 
 # 3. Data for Part I: Multiple Choice (10 Questions - 25 pts)
@@ -825,11 +722,13 @@ def render_review_contractions(rows):
     </div>'''
 
 
-OFFICIAL_KANJI_COUNT = sum(
-    len(kanji_raw_dict.get(f'lesson_{n}', [])) for n in range(1, 5)
-)
+KANJI_SCOPE_COUNTS = {
+    scope: sum(card['lesson'] == scope for card in kanji_a2_2_1_4)
+    for scope in ('L1', 'L2', 'L3', 'L4', 'SUPPLEMENT')
+}
+OFFICIAL_KANJI_COUNT = sum(KANJI_SCOPE_COUNTS[f'L{n}'] for n in range(1, 5))
 KANJI_COUNT = len(kanji_a2_2_1_4)
-SUPPLEMENT_COUNT = len(SUPPLEMENT_KANJI)
+SUPPLEMENT_COUNT = KANJI_SCOPE_COUNTS['SUPPLEMENT']
 
 data_js_path = os.path.join(WORKSPACE, 'assets/data/mini_a2_2_1_4_data.js')
 with open(data_js_path, 'w', encoding='utf-8') as f:
@@ -902,7 +801,7 @@ HTML_CONTENT = """<!DOCTYPE html>
             </div>
             <div class="stat-pill">
                 <span class="stat-pill-dot" style="background: #3b82f6;"></span>
-                <span>🎴 <strong>81 Từ Vựng & __KANJI_COUNT__ mục Kanji</strong></span>
+                <span>🎴 <strong>81 Từ Vựng & __KANJI_COUNT__ thẻ chữ Hán</strong></span>
             </div>
             <div class="stat-pill">
                 <span class="stat-pill-dot" style="background: #ec4899;"></span>
@@ -917,7 +816,7 @@ HTML_CONTENT = """<!DOCTYPE html>
             <button class="tab-btn" onclick="switchTab('tab-kana', this)">Luyện nhập • 80 câu</button>
             <button class="tab-btn" onclick="switchTab('tab-theory', this)">📖 Lý Thuyết 1–4</button>
             <button class="tab-btn" onclick="switchTab('tab-vocab', this)">🎴 81 Từ Vựng</button>
-            <button class="tab-btn" onclick="switchTab('tab-kanji', this)">⛩️ __KANJI_COUNT__ mục Kanji</button>
+            <button class="tab-btn" onclick="switchTab('tab-kanji', this)">⛩️ __KANJI_COUNT__ thẻ chữ Hán</button>
             <button class="tab-btn active" onclick="switchTab('tab-quiz', this)">🎯 Đề Thi • 32 Câu</button>
             <button class="tab-btn" onclick="switchTab('tab-cheat', this)">⚡ Cẩm Nang Bỏ Túi</button>
         </div>
@@ -1235,28 +1134,28 @@ HTML_CONTENT = """<!DOCTYPE html>
         <div class="toolbar-card">
             <div class="filter-row" id="kanjiFilterGroup">
                 <span style="font-size: 0.85rem; font-weight: 800; color: var(--gray-600); margin-right: 4px;">CHỌN BÀI:</span>
-                <button type="button" class="filter-btn active" onclick="filterKanji('ALL', this)">⛩️ Tất cả (__KANJI_COUNT__ mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L1', this)">Bài 1 (8 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L2', this)">Bài 2 (13 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L3', this)">Bài 3 (18 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L4', this)">Bài 4 (10 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('SUPPLEMENT', this)">Bổ sung từ phiếu (__SUPPLEMENT_COUNT__ mục)</button>
+                <button type="button" class="filter-btn active" onclick="filterKanji('ALL', this)">⛩️ Tất cả (__KANJI_COUNT__ thẻ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L1', this)">Bài 1 (__L1_KANJI_COUNT__ chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L2', this)">Bài 2 (__L2_KANJI_COUNT__ chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L3', this)">Bài 3 (__L3_KANJI_COUNT__ chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L4', this)">Bài 4 (__L4_KANJI_COUNT__ chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('SUPPLEMENT', this)">Bổ sung từ phiếu (__SUPPLEMENT_COUNT__ chữ)</button>
             </div>
             <div class="action-row">
                 <div class="search-input-box">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="kanjiSearchInput" placeholder="Tìm từ Kanji, Hán Việt, cách đọc hoặc ý nghĩa..." oninput="handleKanjiSearch()">
+                    <input type="text" id="kanjiSearchInput" placeholder="Tìm chữ Hán, Hán Việt, On/Kun, nghĩa hoặc từ ví dụ..." oninput="handleKanjiSearch()">
                 </div>
-                <button type="button" class="btn-quizlet" onclick="copyKanjiQuizletTabFormat()" title="Định dạng Tab sạch chuẩn Quizlet">
-                    📋 Copy Kanji Tab (<span id="quizletKanjiCount">__KANJI_COUNT__</span> mục)
+                <button type="button" class="btn-quizlet" onclick="copyKanjiQuizletTabFormat()" title="Chữ Hán [Tab] Nghĩa, Hán Việt, âm On/Kun và từ ví dụ">
+                    📋 Copy Kanji Tab (<span id="quizletKanjiCount">__KANJI_COUNT__</span> thẻ)
                 </button>
-                <button type="button" class="btn-quizlet" onclick="copyKanjiColonFormat()" style="background: linear-gradient(135deg, #059669, #10b981);" title="Từ Kanji, nghĩa, Hán Việt và cách đọc">
+                <button type="button" class="btn-quizlet" onclick="copyKanjiColonFormat()" style="background: linear-gradient(135deg, #059669, #10b981);" title="Chữ Hán: Nghĩa, Hán Việt, âm On/Kun và từ ví dụ">
                     📋 Copy Kanji Dấu (：)
                 </button>
             </div>
         </div>
 
-        <p class="kanji-scope-note">__OFFICIAL_KANJI_COUNT__ mục đầu giữ nguyên thứ tự từ danh sách Kanji của bài 1–4; __SUPPLEMENT_COUNT__ mục cuối được thêm riêng theo phiếu và gắn nhãn bổ sung. Danh sách Kanji chính thức toàn A2.2 không thay đổi.</p>
+        <p class="kanji-scope-note">__OFFICIAL_KANJI_COUNT__ thẻ từ bài 1–4 và __SUPPLEMENT_COUNT__ thẻ bổ sung từ phiếu. Mỗi thẻ học một chữ Hán riêng lẻ với âm On/Kun và từ ví dụ. Chữ trùng được gộp trong từng bài hoặc phần phiếu; một chữ có thể xuất hiện lại ở phạm vi khác.</p>
 
         <div class="kanji-grid" id="kanjiContainer">
             <!-- Render via JS -->
@@ -1552,8 +1451,8 @@ HTML_CONTENT = """<!DOCTYPE html>
 <!-- Toast Notification -->
 <div id="toast" class="toast">Đã sao chép vào bộ nhớ tạm!</div>
 
-<script src="../assets/data/mini_a2_2_1_4_data.js?v=4"></script>
-    <script src="../assets/js/mini-test-a2-2-1-4.js?v=6"></script>
+<script src="../assets/data/mini_a2_2_1_4_data.js?v=5"></script>
+    <script src="../assets/js/mini-test-a2-2-1-4.js?v=7"></script>
 <script src="../assets/nav.js?v=12" defer></script>
 </body>
 </html>
@@ -1572,6 +1471,8 @@ HTML_CONTENT = (
 HTML_CONTENT = HTML_CONTENT.replace('__KANJI_COUNT__', str(KANJI_COUNT))
 HTML_CONTENT = HTML_CONTENT.replace('__SUPPLEMENT_COUNT__', str(SUPPLEMENT_COUNT))
 HTML_CONTENT = HTML_CONTENT.replace('__OFFICIAL_KANJI_COUNT__', str(OFFICIAL_KANJI_COUNT))
+for scope, count in KANJI_SCOPE_COUNTS.items():
+    HTML_CONTENT = HTML_CONTENT.replace(f'__{scope}_KANJI_COUNT__', str(count))
 
 html_path = os.path.join(WORKSPACE, 'tests/On_Tap_Mini_Test_A2_2_1_4.html')
 with open(html_path, 'w', encoding='utf-8') as f:

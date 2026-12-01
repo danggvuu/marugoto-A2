@@ -1180,40 +1180,16 @@ function renderKanji(list) {
         return;
     }
 
-    container.innerHTML = list.map(item => {
-        const rawChar = item.char || '';
-        const charLen = rawChar.length;
-        let lenClass = 'char-len-1';
-        let charBoxHtml = rawChar;
-
-        if (rawChar.includes('（') && rawChar.includes('）')) {
-            lenClass = 'char-len-long';
-            const parts = rawChar.split('（');
-            const mainWord = parts[0];
-            const subWord = parts[1].replace('）', '');
-            charBoxHtml = `<span class="char-main">${mainWord}</span><span class="char-sub">（${subWord}）</span>`;
-        } else if (charLen >= 4) {
-            lenClass = 'char-len-4';
-        } else if (charLen === 3) {
-            lenClass = 'char-len-3';
-        } else if (charLen === 2) {
-            lenClass = 'char-len-2';
-        }
-
-        const safeChar = rawChar.replace(/'/g, "\\'");
-        const hiraganaText = item.hiragana || '';
-
-        return `
+    container.innerHTML = list.map(item => `
         <div class="kanji-card">
             <div class="kanji-header">
-                <div class="kanji-char-box jp-text ${lenClass}">${charBoxHtml}</div>
+                <div class="kanji-char-box jp-text char-len-1">${item.char}</div>
                 <div class="kanji-meta">
                     <div class="kanji-title-row">
                         <div class="kanji-hv">
                             <span class="hv-name">${item.hv}</span>
-                            ${hiraganaText ? `<span class="kanji-reading-pill jp-text">(${hiraganaText})</span>` : ''}
                         </div>
-                        <button type="button" class="kanji-copy-btn" onclick="copySingleKanji('${safeChar}')" title="Sao chép chữ Hán này">
+                        <button type="button" class="kanji-copy-btn" onclick="copySingleKanji('${item.char}', '${item.lesson}')" title="Sao chép chữ Hán, âm On/Kun và từ ví dụ của thẻ này">
                             📋 Copy
                         </button>
                     </div>
@@ -1221,21 +1197,28 @@ function renderKanji(list) {
                     <div class="kanji-sub-row">
                         <span class="kanji-tag">${item.lessonName}</span>
                         <span class="kanji-tag">${item.strokes} nét</span>
-                        <span class="kanji-tag kanji-tag-reading">Đọc: ${hiraganaText}</span>
                     </div>
                 </div>
             </div>
 
             <div class="kanji-detail-box">
                 <div class="kanji-reading-item">
+                    <strong>Âm On:</strong> <span class="jp-text" lang="ja">${item.on || '—'}</span>
+                </div>
+                <div class="kanji-reading-item">
+                    <strong>Âm Kun:</strong> <span class="jp-text" lang="ja">${item.kun || '—'}</span>
+                </div>
+                <div class="kanji-reading-item">
                     <strong>Chiết tự:</strong> <span>${item.formula || '—'}</span>
                 </div>
+                ${item.strokeGuide ? `<div class="kanji-reading-item"><strong>Hướng dẫn viết:</strong> <span>${item.strokeGuide}</span></div>` : ''}
             </div>
 
             <div class="kanji-mnemonic">
                 💡 <strong>Mẹo nhớ:</strong> ${item.mnemonic || '—'}
             </div>
 
+            <div class="kanji-reading-item"><strong>Từ ví dụ:</strong></div>
             <ul class="kanji-words">
                 ${(item.examples || []).map(ex => `
                     <li class="kanji-word-item">
@@ -1245,8 +1228,7 @@ function renderKanji(list) {
                 `).join('')}
             </ul>
         </div>
-        `;
-    }).join('');
+        `).join('');
 }
 
 function filterKanji(lesson, btn) {
@@ -1271,18 +1253,16 @@ function handleKanjiSearch() {
 }
 
 function applyKanjiFilter() {
-    const keyword = (document.getElementById('kanjiSearchInput').value || '').trim().toLowerCase();
+    const keyword = (document.getElementById('kanjiSearchInput').value || '').normalize('NFKC').trim().toLowerCase();
     let filtered = rawKanji;
     if (currentKanjiFilter !== 'ALL') {
         filtered = filtered.filter(k => k.lesson === currentKanjiFilter);
     }
     if (keyword) {
-        filtered = filtered.filter(k => 
-            k.char.includes(keyword) ||
-            k.hv.toLowerCase().includes(keyword) ||
-            k.meaning.toLowerCase().includes(keyword) ||
-            (k.hiragana && k.hiragana.includes(keyword))
-        );
+        filtered = filtered.filter(k => [
+            k.char, k.hv, k.meaning, k.on, k.kun,
+            ...(k.examples || []).flatMap(example => [example.word, example.reading, example.vi])
+        ].some(value => String(value || '').normalize('NFKC').toLowerCase().includes(keyword)));
     }
     currentFilteredKanji = filtered;
     const countEl = document.getElementById('quizletKanjiCount');
@@ -1291,14 +1271,17 @@ function applyKanjiFilter() {
 }
 
 function formatKanjiLine(item, delimiter = ' : ') {
-    const ch = item.char;
-    const mean = item.shortMeaning || item.meaning;
-    const hv = (item.hv || '').toUpperCase();
-    const rd = item.hiragana || '';
-    if (delimiter === '\t') {
-        return `${ch}、${mean}, ${hv}\t${rd}`;
-    }
-    return `${ch}、${mean}, ${hv}: ${rd}`;
+    const examples = (item.examples || []).map(example =>
+        `${example.word} (${example.reading}): ${example.vi}`
+    ).join('; ');
+    const definition = [
+        item.meaning,
+        item.hv ? `Hán Việt: ${item.hv}` : '',
+        `On: ${item.on || '—'}`,
+        `Kun: ${item.kun || '—'}`,
+        examples ? `Ví dụ: ${examples}` : ''
+    ].filter(Boolean).join(' | ');
+    return `${item.char}${delimiter}${definition}`;
 }
 
 function copyKanjiColonFormat() {
@@ -1308,7 +1291,7 @@ function copyKanjiColonFormat() {
     }
     const text = currentFilteredKanji.map(k => formatKanjiLine(k, ' : ')).join('\n');
     navigator.clipboard.writeText(text).then(() => {
-        showToast(`✅ Đã copy ${currentFilteredKanji.length} chữ Hán (Dấu hai chấm)!`);
+        showToast(`✅ Đã copy ${currentFilteredKanji.length} thẻ chữ Hán (Dấu hai chấm)!`);
     }).catch(() => {
         fallbackCopyText(text, currentFilteredKanji.length, 'Dấu hai chấm');
     });
@@ -1321,14 +1304,14 @@ function copyKanjiQuizletTabFormat() {
     }
     const text = currentFilteredKanji.map(k => formatKanjiLine(k, '\t')).join('\n');
     navigator.clipboard.writeText(text).then(() => {
-        showToast(`✅ Đã copy ${currentFilteredKanji.length} chữ Hán chuẩn Quizlet Tab!`);
+        showToast(`✅ Đã copy ${currentFilteredKanji.length} thẻ chữ Hán chuẩn Quizlet Tab!`);
     }).catch(() => {
         fallbackCopyText(text, currentFilteredKanji.length, 'Quizlet Tab');
     });
 }
 
-function copySingleKanji(char) {
-    const item = rawKanji.find(k => k.char === char);
+function copySingleKanji(char, lesson) {
+    const item = rawKanji.find(k => k.char === char && k.lesson === lesson);
     if (!item) return;
     const line = formatKanjiLine(item, ' : ');
     navigator.clipboard.writeText(line).then(() => {
@@ -1500,7 +1483,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPart6();
 
     renderVocab(rawVocab);
-    renderKanji(rawKanji);
+    applyKanjiFilter();
 
     startTimer();
     restoreMiniCheckpoint();

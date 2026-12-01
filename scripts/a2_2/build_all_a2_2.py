@@ -389,6 +389,19 @@ def sync_kanji_data():
     )
     print(f"Synced {json_path} for all 18 lessons!")
 
+    character_cards = [
+        {**card, "lesson": f"A2-2 L{cfg['num']}", "lessonName": f"A2.2 Bài {cfg['num']}"}
+        for cfg in LESSONS_CONFIG for card in cfg["kanji_cards"]
+    ]
+    (ROOT / "data/generated/kanji_characters_a2_2.json").write_text(
+        json.dumps(character_cards, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (ROOT / "assets/data/kanji_a2_2_data.js").write_text(
+        "/* Character readings: KANJIDIC / EDRDG via kanjiapi.dev; CC BY-SA 4.0. */\n"
+        + "window.A2_2_KANJI_DATA = " + json.dumps(character_cards, ensure_ascii=False, indent=2) + ";\n",
+        encoding="utf-8"
+    )
+
     # Update assets/data/kanji_a2_data.js
     js_path = ROOT / "assets/data/kanji_a2_data.js"
     content = js_path.read_text(encoding="utf-8")
@@ -469,7 +482,7 @@ def main():
             vocab_count=len(cfg["vocab"]),
             grammar_count=len(cfg["grammar"]),
             verb_count=len(cfg["verbs"]),
-            kanji_count=len(cfg["kanji_list"]),
+            kanji_count=len(cfg["kanji_cards"]),
             grammar_blocks=cfg["grammar"],
             kanji_cards=cfg["kanji_cards"],
             js_filename=js_file,

@@ -100,9 +100,12 @@ function saveKanjiCheckpoint() {
     try {
         const searchEl = document.getElementById('searchInput');
         const search121El = document.getElementById('search121Input');
+        kanjiCourseStates[currentKanjiCourse] = captureKanjiCourseState();
         const payload = {
             t: Date.now(),
             currentKanjiTab,
+            currentKanjiCourse,
+            courseStates: kanjiCourseStates,
             kanjiCurrentPage,
             kanjiViewMode,
             selectedLessons: Array.from(selectedLessons),
@@ -143,8 +146,8 @@ function switchTab(tabId, opts) {
 }
 
 // Multi-Lesson Filter System
-const KANJI_LESSON_ORDER = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18'];
-const KANJI_LESSON_TITLES = {
+const KANJI_BASE_LESSON_ORDER = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18'];
+const KANJI_A2_1_LESSON_TITLES = {
     'L1': 'Bài 1: Tôi và gia đình',
     'L2': 'Bài 2: Sở thích & Ngôn ngữ',
     'L3': 'Bài 3: Mùa & Thiên nhiên',
@@ -164,14 +167,92 @@ const KANJI_LESSON_TITLES = {
     'L17': 'Bài 17: Quà tặng & Kỷ niệm',
     'L18': 'Bài 18: Lễ hội & Trang phục'
 };
+const KANJI_COURSES = {
+    A2_1: { label: 'A2.1', data: kanjiData, lessonPrefix: '' },
+    A2_2: { label: 'A2.2', data: window.A2_2_KANJI_DATA || [], lessonPrefix: 'A2-2 ' }
+};
+let currentKanjiCourse = 'A2_1';
+let activeKanjiData = KANJI_COURSES.A2_1.data;
+let KANJI_LESSON_ORDER = [...KANJI_BASE_LESSON_ORDER];
+let KANJI_LESSON_TITLES = KANJI_A2_1_LESSON_TITLES;
 let selectedLessons = new Set(KANJI_LESSON_ORDER); // Mặc định chọn tất cả các bài
 let lastClickedLessonIdx = -1;
+const kanjiCourseStates = {};
+let lessonCounts = {};
 
-// Đếm số Kanji theo từng bài
-const lessonCounts = {};
-kanjiData.forEach(item => {
-    lessonCounts[item.lesson] = (lessonCounts[item.lesson] || 0) + 1;
-});
+function kanjiLessonLabel(lid) {
+    return `Bài ${String(lid).match(/L(\d+)$/)?.[1] || lid}`;
+}
+
+function kanjiLessonDomId(lid) {
+    return lid.replace(/\s+/g, '-');
+}
+
+function kanjiLessonName(item) {
+    return `${KANJI_COURSES[currentKanjiCourse].label} · ${kanjiLessonLabel(item.lesson)}`;
+}
+
+function configureKanjiCourse(courseId) {
+    currentKanjiCourse = courseId;
+    const course = KANJI_COURSES[courseId];
+    activeKanjiData = course.data;
+    KANJI_LESSON_ORDER = KANJI_BASE_LESSON_ORDER.map(lid => course.lessonPrefix + lid);
+    KANJI_LESSON_TITLES = courseId === 'A2_1' ? KANJI_A2_1_LESSON_TITLES : {};
+    lessonCounts = {};
+    activeKanjiData.forEach(item => {
+        lessonCounts[item.lesson] = (lessonCounts[item.lesson] || 0) + 1;
+        if (courseId === 'A2_2') KANJI_LESSON_TITLES[item.lesson] = item.lessonName;
+    });
+    Object.entries(KANJI_COURSES).forEach(([id, entry]) => {
+        const button = document.getElementById(`course-${id}`);
+        button.classList.toggle('active', id === courseId);
+        button.setAttribute('aria-pressed', String(id === courseId));
+        document.getElementById(`courseCount-${id}`).textContent = `(${entry.data.length} chữ)`;
+    });
+    document.getElementById('kanjiCourseTitle').textContent = `Kanji Marugoto ${course.label}`;
+    document.getElementById('kanjiCourseSummary').textContent = `${activeKanjiData.length} chữ Hán · ${course.label} · Học từng chữ với âm On/Kun, xem nét và tập viết.`;
+    document.getElementById('lessonFilterLabel').textContent = `⚙️ Lọc ${KANJI_LESSON_ORDER.length} bài ${course.label}`;
+}
+
+function captureKanjiCourseState() {
+    return {
+        selectedLessons: Array.from(selectedLessons),
+        searchQuery: document.getElementById('searchInput').value,
+        kanjiCurrentPage,
+        kanjiViewMode,
+        typingAnswers,
+        typingGraded,
+        showHints
+    };
+}
+
+function applyKanjiCourseState(state = {}) {
+    selectedLessons = new Set(Array.isArray(state.selectedLessons)
+        ? state.selectedLessons.filter(lid => KANJI_LESSON_ORDER.includes(lid)) : KANJI_LESSON_ORDER);
+    const query = typeof state.searchQuery === 'string' ? state.searchQuery : '';
+    document.getElementById('searchInput').value = query;
+    document.getElementById('searchClearBtn').style.display = query ? 'block' : 'none';
+    kanjiCurrentPage = Number.isInteger(state.kanjiCurrentPage) ? Math.max(1, state.kanjiCurrentPage) : 1;
+    if (['cards', 'grid'].includes(state.kanjiViewMode)) kanjiViewMode = state.kanjiViewMode;
+    document.getElementById('btnViewCards').classList.toggle('active', kanjiViewMode === 'cards');
+    document.getElementById('btnViewGrid').classList.toggle('active', kanjiViewMode === 'grid');
+    typingAnswers = state.typingAnswers && typeof state.typingAnswers === 'object' && !Array.isArray(state.typingAnswers) ? state.typingAnswers : {};
+    typingGraded = Boolean(state.typingGraded);
+    showHints = Boolean(state.showHints);
+    lastClickedLessonIdx = -1;
+}
+
+function setKanjiCourse(courseId) {
+    if (!Object.hasOwn(KANJI_COURSES, courseId) || currentKanjiCourse === courseId) return;
+    clearTimeout(kanjiSearchDebounceTimer);
+    kanjiCourseStates[currentKanjiCourse] = captureKanjiCourseState();
+    configureKanjiCourse(courseId);
+    applyKanjiCourseState(kanjiCourseStates[courseId]);
+    initKanjiLessonChips();
+    updatePresetPillsState();
+    updateChipsUI();
+    applyLessonFilter(true);
+}
 
 // Toast notification
 function showToast(msg) {
@@ -205,20 +286,21 @@ function initKanjiLessonChips() {
 
     KANJI_LESSON_ORDER.forEach((lid, idx) => {
         const count = lessonCounts[lid] || 0;
-        const title = KANJI_LESSON_TITLES[lid] || lid;
+        const title = KANJI_LESSON_TITLES[lid] || kanjiLessonLabel(lid);
+        const domId = kanjiLessonDomId(lid);
 
         // A. Tạo Option Item trong Custom Multi-Select Dropdown
         if (msList) {
             const itemEl = document.createElement('label');
             itemEl.className = `ms-option-item ${selectedLessons.has(lid) ? 'selected' : ''}`;
-            itemEl.id = `ms-item-kanji-${lid}`;
+            itemEl.id = `ms-item-kanji-${domId}`;
             itemEl.onclick = (e) => {
                 if (e.target && e.target.type === 'checkbox') return;
                 toggleLesson(lid, idx, e);
             };
             itemEl.innerHTML = `
-                <input type="checkbox" class="ms-checkbox" id="ms-cb-kanji-${lid}" ${selectedLessons.has(lid) ? 'checked' : ''} onchange="toggleLesson('${lid}', ${idx}, event)">
-                <span class="ms-item-tag">${lid.replace('L', 'Bài ')}</span>
+                <input type="checkbox" class="ms-checkbox" id="ms-cb-kanji-${domId}" ${selectedLessons.has(lid) ? 'checked' : ''} onchange="toggleLesson('${lid}', ${idx}, event)">
+                <span class="ms-item-tag">${kanjiLessonLabel(lid)}</span>
                 <span class="ms-item-title">${title.split(':')[1]?.trim() || title}</span>
                 <span class="ms-item-count">${count} chữ</span>
             `;
@@ -229,11 +311,11 @@ function initKanjiLessonChips() {
         if (container) {
             const chip = document.createElement('button');
             chip.className = `lesson-chip ${selectedLessons.has(lid) ? 'active' : ''}`;
-            chip.id = `chip-${lid}`;
+            chip.id = `chip-${domId}`;
             chip.title = `${title} (${count} chữ Hán)`;
             chip.innerHTML = `
                 <span class="chip-check">${selectedLessons.has(lid) ? '✓' : '+'}</span>
-                <span>${lid.replace('L', 'Bài ')}</span>
+                <span>${kanjiLessonLabel(lid)}</span>
                 <span class="chip-count">${count}</span>
             `;
             chip.onclick = (e) => toggleLesson(lid, idx, e);
@@ -248,12 +330,12 @@ function initKanjiLessonChips() {
             if (pair.s && pair.e) {
                 const opt1 = document.createElement('option');
                 opt1.value = lid;
-                opt1.textContent = `${lid.replace('L', 'Bài ')} - ${title.split(':')[1]?.trim() || title}`;
+                opt1.textContent = title.includes(':') ? title : kanjiLessonLabel(lid);
                 pair.s.appendChild(opt1);
 
                 const opt2 = document.createElement('option');
                 opt2.value = lid;
-                opt2.textContent = `${lid.replace('L', 'Bài ')} - ${title.split(':')[1]?.trim() || title}`;
+                opt2.textContent = opt1.textContent;
                 pair.e.appendChild(opt2);
             }
         });
@@ -261,11 +343,11 @@ function initKanjiLessonChips() {
 
     const lastLesson = KANJI_LESSON_ORDER[KANJI_LESSON_ORDER.length - 1];
     if (rangeStart && rangeEnd) {
-        rangeStart.value = "L1";
+        rangeStart.value = KANJI_LESSON_ORDER[0];
         rangeEnd.value = lastLesson;
     }
     if (rangeStartBar && rangeEndBar) {
-        rangeStartBar.value = "L1";
+        rangeStartBar.value = KANJI_LESSON_ORDER[0];
         rangeEndBar.value = lastLesson;
     }
 }
@@ -291,13 +373,14 @@ document.addEventListener('click', (e) => {
 
 // Toggle một bài học (Hỗ trợ Shift + Click chọn dải bài liên tục)
 function toggleLesson(lid, idx, event) {
+    if (KANJI_LESSON_ORDER[idx] !== lid) return;
     if (event && event.shiftKey && lastClickedLessonIdx !== -1) {
         const start = Math.min(lastClickedLessonIdx, idx);
         const end = Math.max(lastClickedLessonIdx, idx);
         for (let i = start; i <= end; i++) {
             selectedLessons.add(KANJI_LESSON_ORDER[i]);
         }
-        showToast(`Đã chọn liên tục từ ${KANJI_LESSON_ORDER[start].replace('L', 'Bài ')} đến ${KANJI_LESSON_ORDER[end].replace('L', 'Bài ')}!`);
+        showToast(`Đã chọn liên tục từ ${kanjiLessonLabel(KANJI_LESSON_ORDER[start])} đến ${kanjiLessonLabel(KANJI_LESSON_ORDER[end])}!`);
     } else {
         if (selectedLessons.has(lid)) {
             selectedLessons.delete(lid);
@@ -316,7 +399,7 @@ function toggleLesson(lid, idx, event) {
 function applyRangeSelection(isBar = false) {
     const startEl = isBar ? document.getElementById('rangeStartBar') : document.getElementById('rangeStart');
     const endEl = isBar ? document.getElementById('rangeEndBar') : document.getElementById('rangeEnd');
-    const startId = startEl ? startEl.value : 'L1';
+    const startId = startEl ? startEl.value : KANJI_LESSON_ORDER[0];
     const endId = endEl ? endEl.value : KANJI_LESSON_ORDER[KANJI_LESSON_ORDER.length - 1];
     const sIdx = KANJI_LESSON_ORDER.indexOf(startId);
     const eIdx = KANJI_LESSON_ORDER.indexOf(endId);
@@ -333,7 +416,7 @@ function applyRangeSelection(isBar = false) {
     updatePresetPillsState();
     updateChipsUI();
     applyLessonFilter();
-    showToast(`Đã chọn dải bài: ${KANJI_LESSON_ORDER[start].replace('L', 'Bài ')} ➔ ${KANJI_LESSON_ORDER[end].replace('L', 'Bài ')} (${end - start + 1} bài)!`);
+    showToast(`Đã chọn dải bài: ${kanjiLessonLabel(KANJI_LESSON_ORDER[start])} ➔ ${kanjiLessonLabel(KANJI_LESSON_ORDER[end])} (${end - start + 1} bài)!`);
 }
 
 function onRangeDropdownChange() {
@@ -344,23 +427,12 @@ function onRangeDropdownChange() {
 function selectPreset(type) {
     selectedLessons.clear();
 
-    if (type === 'ALL') {
-        KANJI_LESSON_ORDER.forEach(l => selectedLessons.add(l));
-    } else if (type === 'L1_5') {
-        ['L1', 'L2', 'L3', 'L4', 'L5'].forEach(l => selectedLessons.add(l));
-    } else if (type === 'L6_10') {
-        ['L6', 'L7', 'L8', 'L9', 'L10'].forEach(l => selectedLessons.add(l));
-    } else if (type === 'L10_11') {
-        ['L10', 'L11'].forEach(l => selectedLessons.add(l));
-    } else if (type === 'L11_18') {
-        ['L11', 'L12', 'L13', 'L14', 'L15', 'L16', 'L17', 'L18'].forEach(l => selectedLessons.add(l));
-    } else if (type === 'L11') {
-        selectedLessons.add('L11');
-    } else if (type === 'L3') {
-        selectedLessons.add('L3');
-    } else if (type === 'NONE') {
-        // Rỗng
-    }
+    const range = type.match(/^L(\d+)(?:_(\d+))?$/);
+    KANJI_LESSON_ORDER.forEach((lid, idx) => {
+        if (type === 'ALL' || (range && idx + 1 >= Number(range[1]) && idx + 1 <= Number(range[2] || range[1]))) {
+            selectedLessons.add(lid);
+        }
+    });
 
     lastClickedLessonIdx = -1;
     updatePresetPillsState(type);
@@ -384,7 +456,8 @@ function updateChipsUI() {
         const isSel = selectedLessons.has(lid);
 
         // 1. Cập nhật Chip Button
-        const chip = document.getElementById(`chip-${lid}`);
+        const domId = kanjiLessonDomId(lid);
+        const chip = document.getElementById(`chip-${domId}`);
         if (chip) {
             chip.classList.toggle('active', isSel);
             const check = chip.querySelector('.chip-check');
@@ -392,9 +465,9 @@ function updateChipsUI() {
         }
 
         // 2. Cập nhật Checkbox trong Dropdown
-        const itemEl = document.getElementById(`ms-item-kanji-${lid}`);
+        const itemEl = document.getElementById(`ms-item-kanji-${domId}`);
         if (itemEl) itemEl.classList.toggle('selected', isSel);
-        const cb = document.getElementById(`ms-cb-kanji-${lid}`);
+        const cb = document.getElementById(`ms-cb-kanji-${domId}`);
         if (cb) cb.checked = isSel;
     });
 
@@ -405,7 +478,7 @@ function updateChipsUI() {
 
     if (triggerText) {
         if (selectedLessons.size === KANJI_LESSON_ORDER.length) {
-            triggerText.textContent = `🌟 Tất Cả ${KANJI_LESSON_ORDER.length} Bài (${kanjiData.length} chữ Hán)`;
+            triggerText.textContent = `🌟 Tất Cả ${KANJI_LESSON_ORDER.length} Bài (${activeKanjiData.length} chữ Hán)`;
             if (triggerBadge) triggerBadge.textContent = `${KANJI_LESSON_ORDER.length}/${KANJI_LESSON_ORDER.length}`;
         } else if (selectedLessons.size === 0) {
             triggerText.textContent = "⚠️ Chưa chọn bài nào (vui lòng chọn)";
@@ -413,10 +486,10 @@ function updateChipsUI() {
         } else if (selectedLessons.size === 1) {
             const only = Array.from(selectedLessons)[0];
             const t = KANJI_LESSON_TITLES[only] || only;
-            triggerText.textContent = `${only.replace('L', 'Bài ')}: ${t.split(':')[1]?.trim() || t}`;
+            triggerText.textContent = `${kanjiLessonLabel(only)}: ${t.split(':')[1]?.trim() || t}`;
             if (triggerBadge) triggerBadge.textContent = `1/${KANJI_LESSON_ORDER.length}`;
         } else {
-            const sortedSel = KANJI_LESSON_ORDER.filter(l => selectedLessons.has(l)).map(l => l.replace('L', 'Bài '));
+            const sortedSel = KANJI_LESSON_ORDER.filter(l => selectedLessons.has(l)).map(kanjiLessonLabel);
             triggerText.textContent = `📚 Đang chọn ${selectedLessons.size} bài (${sortedSel.join(', ')})`;
             if (triggerBadge) triggerBadge.textContent = `${selectedLessons.size}/${KANJI_LESSON_ORDER.length}`;
         }
@@ -449,7 +522,7 @@ function applyLessonFilter(keepPage = false) {
     if (!keepPage) kanjiCurrentPage = 1;
     const query = document.getElementById('searchInput') ? document.getElementById('searchInput').value.trim().toLowerCase() : '';
 
-    filteredKanji = kanjiData.filter(item => {
+    filteredKanji = activeKanjiData.filter(item => {
         const matchLesson = selectedLessons.has(item.lesson);
         const matchQuery = !query ||
             item.char.includes(query) ||
@@ -466,16 +539,16 @@ function applyLessonFilter(keepPage = false) {
     if (tabCount) tabCount.textContent = filteredKanji.length;
     const filterBadge = document.getElementById('activeFilterBadge');
     if (filterBadge) {
-        filterBadge.textContent = selectedLessons.size === KANJI_LESSON_ORDER.length ? '18 bài' : `${selectedLessons.size} bài`;
+        filterBadge.textContent = `${selectedLessons.size} bài`;
     }
     if (summary) {
         if (selectedLessons.size === KANJI_LESSON_ORDER.length) {
-            summary.textContent = `Đang chọn: Tất cả ${KANJI_LESSON_ORDER.length} bài (${filteredKanji.length} chữ Hán)`;
+            summary.textContent = `${KANJI_COURSES[currentKanjiCourse].label} · Tất cả ${KANJI_LESSON_ORDER.length} bài (${filteredKanji.length} chữ Hán)`;
         } else if (selectedLessons.size === 0) {
             summary.textContent = `Chưa chọn bài nào (vui lòng bấm chọn bài)`;
         } else {
-            const sortedSel = KANJI_LESSON_ORDER.filter(l => selectedLessons.has(l)).map(l => l.replace('L', 'Bài '));
-            summary.textContent = `Đang chọn: ${selectedLessons.size} bài (${sortedSel.join(', ')}) • ${filteredKanji.length} chữ Hán`;
+            const sortedSel = KANJI_LESSON_ORDER.filter(l => selectedLessons.has(l)).map(kanjiLessonLabel);
+            summary.textContent = `${KANJI_COURSES[currentKanjiCourse].label} · ${selectedLessons.size} bài (${sortedSel.join(', ')}) • ${filteredKanji.length} chữ Hán`;
         }
     }
 
@@ -608,6 +681,12 @@ function speakKanjiReadings(readings, button) {
 function renderCards(data, preserveScroll = false) {
     const container = document.getElementById('cardsContainer');
     if (!container) return;
+    if (window._kanjiObserver) window._kanjiObserver.disconnect();
+    Object.keys(kanjiPlayers).forEach(index => {
+        kanjiPlayers[index].isPlaying = false;
+        clearTimeout(kanjiPlayers[index].timer);
+        delete kanjiPlayers[index];
+    });
     container.innerHTML = '';
 
     if (!data || data.length === 0) {
@@ -645,12 +724,12 @@ function renderCards(data, preserveScroll = false) {
                 <div class="k-tile-body">
                     <div class="k-tile-meaning">${item.meaning}</div>
                     <div class="k-tile-readings">
-                        <div><strong class="k-lbl">Kun:</strong> <span class="info-value-kun">${item.kun}</span></div>
-                        <div><strong class="k-lbl">On:</strong> <span class="info-value-on">${item.on}</span></div>
+                        <div><strong class="k-lbl">Kun:</strong> <span class="info-value-kun">${item.kun || '—'}</span></div>
+                        <div><strong class="k-lbl">On:</strong> <span class="info-value-on">${item.on || '—'}</span></div>
                     </div>
                 </div>
                 <div class="k-tile-footer">
-                    <span class="k-tile-lesson">${item.lessonName}</span>
+                    <span class="k-tile-lesson">${kanjiLessonName(item)}</span>
                     <button type="button" class="k-tile-btn-detail" onclick="window.viewKanjiDetail(${globalIndex})" title="Mở thẻ chi tiết, xem nét bút và luyện viết">Luyện viết ➔</button>
                 </div>
             `;
@@ -689,7 +768,7 @@ function renderCards(data, preserveScroll = false) {
                 <div class="kanji-badge" style="cursor:pointer;" onclick="speakKanjiReadings('${/[ぁ-んァ-ヶ]/.test(item.kun) ? item.kun : item.on}', this)" title="Nghe các âm ${/[ぁ-んァ-ヶ]/.test(item.kun) ? 'Kun: ' + item.kun : 'On: ' + item.on}">${item.char}</div>
                 <div class="han-viet-title">${item.hv}</div>
                 <span class="stroke-badge">✍️ ${item.strokes} nét</span>
-                <div class="lesson-tag">${item.lessonName}</div>
+                <div class="lesson-tag">${kanjiLessonName(item)}</div>
             </div>
 
             <div class="card-body">
@@ -705,12 +784,12 @@ function renderCards(data, preserveScroll = false) {
                             <li class="info-item">
                                 <span class="info-bullet">•</span>
                                 <span class="info-label">Kun:</span>
-                                <span class="info-value-kun" style="cursor:pointer;" onclick="speakKanjiReadings('${item.kun}', this)" title="Nghe âm Kun">${item.kun}</span> <button type="button" class="fc-speaker-btn" style="width:20px; height:20px; font-size:10px; margin-left:4px; vertical-align:middle;" onclick="speakKanjiReadings('${item.kun}', this)" title="Nghe âm Kun" ${/[ぁ-んァ-ヶ]/.test(item.kun) ? '' : 'disabled'}>🔊</button>
+                                <span class="info-value-kun" style="cursor:pointer;" onclick="speakKanjiReadings('${item.kun}', this)" title="Nghe âm Kun">${item.kun || '—'}</span> <button type="button" class="fc-speaker-btn" style="width:20px; height:20px; font-size:10px; margin-left:4px; vertical-align:middle;" onclick="speakKanjiReadings('${item.kun}', this)" title="Nghe âm Kun" ${/[ぁ-んァ-ヶ]/.test(item.kun) ? '' : 'disabled'}>🔊</button>
                             </li>
                             <li class="info-item">
                                 <span class="info-bullet">•</span>
                                 <span class="info-label">On:</span>
-                                <span class="info-value-on" style="cursor:pointer;" onclick="speakKanjiReadings('${item.on}', this)" title="Nghe âm On">${item.on}</span> <button type="button" class="fc-speaker-btn" style="width:20px; height:20px; font-size:10px; margin-left:4px; vertical-align:middle;" onclick="speakKanjiReadings('${item.on}', this)" title="Nghe âm On" ${/[ぁ-んァ-ヶ]/.test(item.on) ? '' : 'disabled'}>🔊</button>
+                                <span class="info-value-on" style="cursor:pointer;" onclick="speakKanjiReadings('${item.on}', this)" title="Nghe âm On">${item.on || '—'}</span> <button type="button" class="fc-speaker-btn" style="width:20px; height:20px; font-size:10px; margin-left:4px; vertical-align:middle;" onclick="speakKanjiReadings('${item.on}', this)" title="Nghe âm On" ${/[ぁ-んァ-ヶ]/.test(item.on) ? '' : 'disabled'}>🔊</button>
                             </li>
                         </ul>
 
@@ -1455,13 +1534,6 @@ function resetTypingExercise() {
 
 // EXERCISE 2: MULTIPLE CHOICE QUIZ
 function generateQuiz() {
-    const pool = filteredKanji.length >= 4 ? filteredKanji : kanjiData;
-    const target = pool[Math.floor(Math.random() * pool.length)];
-    const ex = target.examples[0];
-
-    // Randomly pick quiz type: 0 = Kanji -> Reading/Meaning, 1 = Reading -> Kanji
-    const quizType = Math.random() > 0.5 ? 0 : 1;
-
     const promptEl = document.getElementById('quizPrompt');
     const subEl = document.getElementById('quizQuestionText');
     const tagEl = document.getElementById('quizTag');
@@ -1471,33 +1543,38 @@ function generateQuiz() {
     nextBtn.style.display = 'none';
     optBox.innerHTML = '';
 
-    const wrongPool = kanjiData.filter(k => k.char !== target.char).sort(() => 0.5 - Math.random()).slice(0, 3);
+    if (!filteredKanji.length) {
+        tagEl.innerText = KANJI_COURSES[currentKanjiCourse].label;
+        promptEl.innerText = 'Chưa có chữ Hán';
+        subEl.innerText = 'Chọn bài hoặc đổi từ khóa để luyện tập.';
+        return;
+    }
+
+    const target = filteredKanji[Math.floor(Math.random() * filteredKanji.length)];
+    const wrongPool = Array.from(new Map(filteredKanji.filter(k => k.char !== target.char)
+        .map(item => [item.char, item])).values()).sort(() => 0.5 - Math.random()).slice(0, 3);
+    const readingAnswer = item => `Kun: ${item.kun || '—'} · On: ${item.on || '—'}\n${item.meaning}`;
+    // Both directions study a single character; compounds stay in vocabulary exercises.
+    const quizType = Math.random() > 0.5 ? 0 : 1;
 
     if (quizType === 0) {
-        tagEl.innerText = `${target.lessonName} • Hán Việt: ${target.hv.toUpperCase()}`;
-        promptEl.innerText = ex.word;
-        subEl.innerText = "Chọn cách đọc và nghĩa đúng của từ Kanji trên:";
+        tagEl.innerText = `${kanjiLessonName(target)} • Hán Việt: ${target.hv.toUpperCase()}`;
+        promptEl.innerText = target.char;
+        subEl.innerText = 'Chọn âm On/Kun và nghĩa đúng của chữ Hán trên:';
 
-        const correctAns = `${ex.reading} (${ex.vi})`;
-        const options = [
-            correctAns,
-            `${wrongPool[0].examples[0].reading} (${wrongPool[0].examples[0].vi})`,
-            `${wrongPool[1].examples[0].reading} (${wrongPool[1].examples[0].vi})`,
-            `${wrongPool[2].examples[0].reading} (${wrongPool[2].examples[0].vi})`
-        ].sort(() => 0.5 - Math.random());
+        const correctAns = readingAnswer(target);
+        const options = [...new Set([correctAns, ...wrongPool.map(readingAnswer)])].sort(() => 0.5 - Math.random());
 
         renderQuizOptions(options, correctAns, optBox, nextBtn);
     } else {
-        tagEl.innerText = `${target.lessonName} • Chọn Chữ Hán Đúng`;
-        promptEl.innerText = `${ex.reading}`;
-        subEl.innerText = `Nghĩa là "${ex.vi}". Đâu là chữ Kanji đúng?`;
+        tagEl.innerText = `${kanjiLessonName(target)} • Chọn Chữ Hán Đúng`;
+        promptEl.innerText = readingAnswer(target);
+        subEl.innerText = 'Đâu là chữ Hán có âm On/Kun và nghĩa trên?';
 
-        const correctAns = `${ex.word} [Hán Việt: ${target.hv}]`;
+        const correctAns = `${target.char} [Hán Việt: ${target.hv}]`;
         const options = [
             correctAns,
-            `${wrongPool[0].examples[0].word} [Hán Việt: ${wrongPool[0].hv}]`,
-            `${wrongPool[1].examples[0].word} [Hán Việt: ${wrongPool[1].hv}]`,
-            `${wrongPool[2].examples[0].word} [Hán Việt: ${wrongPool[2].hv}]`
+            ...wrongPool.map(item => `${item.char} [Hán Việt: ${item.hv}]`)
         ].sort(() => 0.5 - Math.random());
 
         renderQuizOptions(options, correctAns, optBox, nextBtn);
@@ -1534,13 +1611,15 @@ function restoreKanjiCheckpoint() {
         if (!saved || typeof saved !== 'object') return false;
         isRestoringKanji = true;
 
-        if (Array.isArray(saved.selectedLessons)) {
-            selectedLessons = new Set(saved.selectedLessons);
+        // Checkpoints saved before course switching belong to A2.1.
+        if (saved.courseStates && typeof saved.courseStates === 'object') {
+            Object.keys(KANJI_COURSES).forEach(id => {
+                const state = saved.courseStates[id];
+                if (state && typeof state === 'object' && !Array.isArray(state)) kanjiCourseStates[id] = state;
+            });
         }
-        const searchEl = document.getElementById('searchInput');
-        if (searchEl && typeof saved.searchQuery === 'string') {
-            searchEl.value = saved.searchQuery;
-        }
+        configureKanjiCourse(Object.hasOwn(KANJI_COURSES, saved.currentKanjiCourse) ? saved.currentKanjiCourse : 'A2_1');
+        applyKanjiCourseState(saved);
         if (saved.current121Lesson !== undefined && typeof current121Lesson !== 'undefined') {
             current121Lesson = saved.current121Lesson;
             document.querySelectorAll('.filter-121-btn').forEach(btn => {
@@ -1555,16 +1634,9 @@ function restoreKanjiCheckpoint() {
         if (search121El && typeof saved.search121Query === 'string') {
             search121El.value = saved.search121Query;
         }
-        if (saved.typingAnswers && typeof saved.typingAnswers === 'object') {
-            typingAnswers = saved.typingAnswers;
-        }
-        kanjiCurrentPage = Number.isInteger(saved.kanjiCurrentPage) ? Math.max(1, saved.kanjiCurrentPage) : 1;
         kanjiViewMode = saved.kanjiViewMode === 'grid' ? 'grid' : 'cards';
         document.getElementById('btnViewCards').classList.toggle('active', kanjiViewMode === 'cards');
         document.getElementById('btnViewGrid').classList.toggle('active', kanjiViewMode === 'grid');
-        typingGraded = Boolean(saved.typingGraded);
-        showHints = Boolean(saved.showHints);
-
         initKanjiLessonChips();
         updatePresetPillsState();
         if (typeof updateChipsUI === 'function') updateChipsUI();
@@ -1585,6 +1657,7 @@ function restoreKanjiCheckpoint() {
 
 window.addEventListener('DOMContentLoaded', () => {
     if (!restoreKanjiCheckpoint()) {
+        configureKanjiCourse('A2_1');
         initKanjiLessonChips();
         isRestoringKanji = true;
         applyLessonFilter();
@@ -1609,7 +1682,3 @@ function toggleLessonFilterDrawer() {
     if (arrow) arrow.textContent = isOpen ? '▴' : '▾';
     if (btn) btn.classList.toggle('active', isOpen);
 }
-
-
-
-
