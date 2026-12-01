@@ -37,6 +37,9 @@
 .lesson-a2-2 :is(.kanji-info, .quiz-opt) { min-width: 0; overflow-wrap: anywhere; }
 .lesson-a2-2 .quiz-opt:disabled { opacity: 1; }
 .lesson-a2-2 .content-section { scroll-margin-top: 140px; }
+.lesson-a2-2 #sec-kanji .kanji-readings { font-size: 1.05rem; line-height: 1.7; }
+.lesson-a2-2 #sec-kanji .kanji-info ul { padding-left: 1.2em; margin-top: 6px; }
+.lesson-a2-2 #sec-kanji .kanji-source { font-size: .85rem; margin-top: 10px; }
 @media (max-width: 600px) {
     .lesson-a2-2 .quiz-opts { grid-template-columns: minmax(0, 1fr); }
 }

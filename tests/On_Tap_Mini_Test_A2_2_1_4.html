@@ -63,7 +63,7 @@
             </div>
             <div class="stat-pill">
                 <span class="stat-pill-dot" style="background: #3b82f6;"></span>
-                <span>🎴 <strong>81 Từ Vựng & 62 mục Kanji</strong></span>
+                <span>🎴 <strong>81 Từ Vựng & 77 thẻ chữ Hán</strong></span>
             </div>
             <div class="stat-pill">
                 <span class="stat-pill-dot" style="background: #ec4899;"></span>
@@ -78,7 +78,7 @@
             <button class="tab-btn" onclick="switchTab('tab-kana', this)">Luyện nhập • 80 câu</button>
             <button class="tab-btn" onclick="switchTab('tab-theory', this)">📖 Lý Thuyết 1–4</button>
             <button class="tab-btn" onclick="switchTab('tab-vocab', this)">🎴 81 Từ Vựng</button>
-            <button class="tab-btn" onclick="switchTab('tab-kanji', this)">⛩️ 62 mục Kanji</button>
+            <button class="tab-btn" onclick="switchTab('tab-kanji', this)">⛩️ 77 thẻ chữ Hán</button>
             <button class="tab-btn active" onclick="switchTab('tab-quiz', this)">🎯 Đề Thi • 32 Câu</button>
             <button class="tab-btn" onclick="switchTab('tab-cheat', this)">⚡ Cẩm Nang Bỏ Túi</button>
         </div>
@@ -841,28 +841,29 @@
         <div class="toolbar-card">
             <div class="filter-row" id="kanjiFilterGroup">
                 <span style="font-size: 0.85rem; font-weight: 800; color: var(--gray-600); margin-right: 4px;">CHỌN BÀI:</span>
-                <button type="button" class="filter-btn active" onclick="filterKanji('ALL', this)">⛩️ Tất cả (62 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L1', this)">Bài 1 (8 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L2', this)">Bài 2 (13 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L3', this)">Bài 3 (18 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('L4', this)">Bài 4 (10 mục)</button>
-                <button type="button" class="filter-btn" onclick="filterKanji('SUPPLEMENT', this)">Bổ sung từ phiếu (13 mục)</button>
+                <button type="button" class="filter-btn active" onclick="filterKanji('ALL', this)">⛩️ Tất cả (77 thẻ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L1', this)">Bài 1 (15 chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L2', this)">Bài 2 (12 chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L3', this)">Bài 3 (19 chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('L4', this)">Bài 4 (9 chữ)</button>
+                <button type="button" class="filter-btn" onclick="filterKanji('SUPPLEMENT', this)">Bổ sung từ phiếu (22 chữ)</button>
             </div>
             <div class="action-row">
                 <div class="search-input-box">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="kanjiSearchInput" placeholder="Tìm từ Kanji, Hán Việt, cách đọc hoặc ý nghĩa..." oninput="handleKanjiSearch()">
+                    <input type="text" id="kanjiSearchInput" placeholder="Tìm chữ Hán, Hán Việt, On/Kun, nghĩa hoặc từ ví dụ..." oninput="handleKanjiSearch()">
                 </div>
-                <button type="button" class="btn-quizlet" onclick="copyKanjiQuizletTabFormat()" title="Định dạng Tab sạch chuẩn Quizlet">
-                    📋 Copy Kanji Tab (<span id="quizletKanjiCount">62</span> mục)
+                <button type="button" class="btn-quizlet" onclick="copyKanjiQuizletTabFormat()" title="Chữ Hán [Tab] Nghĩa, Hán Việt, âm On/Kun và từ ví dụ">
+                    📋 Copy Kanji Tab (<span id="quizletKanjiCount">77</span> thẻ)
                 </button>
-                <button type="button" class="btn-quizlet" onclick="copyKanjiColonFormat()" style="background: linear-gradient(135deg, #059669, #10b981);" title="Từ Kanji, nghĩa, Hán Việt và cách đọc">
+                <button type="button" class="btn-quizlet" onclick="copyKanjiColonFormat()" style="background: linear-gradient(135deg, #059669, #10b981);" title="Chữ Hán: Nghĩa, Hán Việt, âm On/Kun và từ ví dụ">
                     📋 Copy Kanji Dấu (：)
                 </button>
             </div>
         </div>
 
-        <p class="kanji-scope-note">49 mục đầu giữ nguyên thứ tự từ danh sách Kanji của bài 1–4; 13 mục cuối được thêm riêng theo phiếu và gắn nhãn bổ sung. Danh sách Kanji chính thức toàn A2.2 không thay đổi.</p>
+        <p class="kanji-scope-note">55 thẻ từ bài 1–4 và 22 thẻ bổ sung từ phiếu. Mỗi thẻ học một chữ Hán riêng lẻ với âm On/Kun và từ ví dụ. Chữ trùng được gộp trong từng bài hoặc phần phiếu; một chữ có thể xuất hiện lại ở phạm vi khác.</p>
+        <p class="kanji-scope-note">Âm đọc và số nét: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>. Dấu chấm tách đuôi kana (あつ.い → 暑い); dấu — là không có âm được liệt kê.</p>
 
         <div class="kanji-grid" id="kanjiContainer">
             <!-- Render via JS -->
@@ -1158,8 +1159,8 @@
 <!-- Toast Notification -->
 <div id="toast" class="toast">Đã sao chép vào bộ nhớ tạm!</div>
 
-<script src="../assets/data/mini_a2_2_1_4_data.js?v=4"></script>
-    <script src="../assets/js/mini-test-a2-2-1-4.js?v=6"></script>
+<script src="../assets/data/mini_a2_2_1_4_data.js?v=5"></script>
+    <script src="../assets/js/mini-test-a2-2-1-4.js?v=7"></script>
 <script src="../assets/nav.js?v=12" defer></script>
 </body>
 </html>

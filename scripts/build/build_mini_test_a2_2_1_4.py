@@ -1156,6 +1156,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         </div>
 
         <p class="kanji-scope-note">__OFFICIAL_KANJI_COUNT__ thẻ từ bài 1–4 và __SUPPLEMENT_COUNT__ thẻ bổ sung từ phiếu. Mỗi thẻ học một chữ Hán riêng lẻ với âm On/Kun và từ ví dụ. Chữ trùng được gộp trong từng bài hoặc phần phiếu; một chữ có thể xuất hiện lại ở phạm vi khác.</p>
+        <p class="kanji-scope-note">Âm đọc và số nét: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>. Dấu chấm tách đuôi kana (あつ.い → 暑い); dấu — là không có âm được liệt kê.</p>
 
         <div class="kanji-grid" id="kanjiContainer">
             <!-- Render via JS -->

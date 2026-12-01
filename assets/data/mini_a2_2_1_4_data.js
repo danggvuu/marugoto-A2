@@ -814,1443 +814,1691 @@ window.MINI_A2_2_1_4_DATA = {
 ],
     rawKanji: [
   {
-    "char": "自己紹介",
-    "word": "自己紹介",
-    "kana": "じこしょうかい",
-    "hiragana": "じこしょうかい",
-    "meaning": "Giới thiệu bản thân",
-    "shortMeaning": "Giới thiệu bản thân",
-    "hv": "TỰ KỶ THIỆU GIỚI",
-    "lesson": "L1",
-    "lessonName": "Bài 1",
-    "strokes": 26,
-    "formula": "自 (Tự thân) ＋ 己 (Bản thân) ＋ 紹 (Giới thiệu) ＋ 介 (Ở giữa)",
-    "mnemonic": "Tự bản thân (自己) đứng ra giới thiệu (紹介) kết nối với mọi người.",
-    "kun": "じこしょうかい",
-    "on": "—",
+    "char": "自",
+    "hv": "Tự",
+    "meaning": "Tự mình",
+    "strokes": 6,
+    "on": "ジ、シ",
+    "kun": "みずか.ら、おの.ずから、おの.ずと",
     "examples": [
       {
         "word": "自己紹介",
         "reading": "じこしょうかい",
         "vi": "Giới thiệu bản thân"
       }
-    ]
+    ],
+    "formula": "丿 ＋ 目 (Mục)",
+    "strokeGuide": "Nét phẩy ngắn trên đỉnh ➔ chữ Mục (目 - 5 nét bên dưới).",
+    "mnemonic": "Chỉ tay vào mũi chính giữa khuôn mặt tức là nói về Tự (自) mình.",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
-    "char": "名前",
-    "word": "名前",
-    "kana": "なまえ",
-    "hiragana": "なまえ",
-    "meaning": "Tên",
-    "shortMeaning": "Tên",
-    "hv": "DANH TIỀN",
+    "char": "己",
+    "hv": "Kỷ",
+    "meaning": "Bản thân",
+    "strokes": 3,
+    "on": "コ、キ",
+    "kun": "おのれ、つちのと、な",
+    "examples": [
+      {
+        "word": "自己紹介",
+        "reading": "じこしょうかい",
+        "vi": "Giới thiệu bản thân"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hình dáng uốn cong của dải lụa hoặc bản thân con người đang cúi mình tự soi chiếu KỶ niệm.",
     "lesson": "L1",
-    "lessonName": "Bài 1",
-    "strokes": 15,
-    "formula": "名 (Tịch 夕 + Khẩu 口) ＋ 前 (Tiền)",
-    "mnemonic": "Tối đến (夕) cất tiếng gọi (口) tên (名) người đi ở phía trước (前).",
-    "kun": "なまえ",
-    "on": "—",
+    "lessonName": "Bài 1"
+  },
+  {
+    "char": "紹",
+    "hv": "Thiệu",
+    "meaning": "Giới thiệu, nối tiếp",
+    "strokes": 11,
+    "on": "ショウ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "自己紹介",
+        "reading": "じこしょうかい",
+        "vi": "Giới thiệu bản thân"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dùng sợi tơ (糸) kết nối và chiêu (召) mời người mới đến làm quen (Thiệu).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
+  },
+  {
+    "char": "介",
+    "hv": "Giới",
+    "meaning": "Ở giữa, làm trung gian",
+    "strokes": 4,
+    "on": "カイ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "自己紹介",
+        "reading": "じこしょうかい",
+        "vi": "Giới thiệu bản thân"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hình người (人) đứng ở giữa làm cầu nối hai bên (Giới).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
+  },
+  {
+    "char": "名",
+    "hv": "Danh",
+    "meaning": "Tên, danh tiếng",
+    "strokes": 6,
+    "on": "メイ、ミョウ",
+    "kun": "な、-な",
     "examples": [
       {
         "word": "名前",
         "reading": "なまえ",
         "vi": "Tên"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Buổi tối (夕) không thấy rõ nhau phải dùng miệng (口) gọi TÊN (Danh).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
-    "char": "意味",
-    "word": "意味",
-    "kana": "いみ",
-    "hiragana": "いみ",
-    "meaning": "Ý nghĩa",
-    "shortMeaning": "Ý nghĩa",
-    "hv": "Ý VỊ",
+    "char": "前",
+    "hv": "Tiền",
+    "meaning": "Phía trước, trước đây",
+    "strokes": 9,
+    "on": "ゼン",
+    "kun": "まえ、-まえ",
+    "examples": [
+      {
+        "word": "名前",
+        "reading": "なまえ",
+        "vi": "Tên"
+      }
+    ],
+    "formula": "丷 ＋ 一 ＋ 月 ＋ 刂 (Đao)",
+    "strokeGuide": "Phần trên (3 nét) ➔ bộ Nguyệt (月) bên dưới trái ➔ bộ Đao (刂) bên dưới phải.",
+    "mnemonic": "Cầm dao (刂) tiến về phía Trước cắt cỏ mở đường.",
     "lesson": "L1",
-    "lessonName": "Bài 1",
-    "strokes": 21,
-    "formula": "意 (Âm 音 + Tâm 心) ＋ 味 (Khẩu 口 + Mùi 未)",
-    "mnemonic": "Ý nghĩ phát ra từ trái tim (意) có phong vị, hương sắc riêng (味).",
-    "kun": "いみ",
-    "on": "—",
+    "lessonName": "Bài 1"
+  },
+  {
+    "char": "意",
+    "hv": "Ý",
+    "meaning": "Ý nghĩ, ý định",
+    "strokes": 13,
+    "on": "イ",
+    "kun": "—",
     "examples": [
       {
         "word": "意味",
         "reading": "いみ",
         "vi": "Ý nghĩa"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Âm thanh (音) phát ra từ trái tim (心) chính là Ý niệm.",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
-    "char": "本屋",
-    "word": "本屋",
-    "kana": "ほんや",
-    "hiragana": "ほんや",
-    "meaning": "Hiệu sách",
-    "shortMeaning": "Hiệu sách",
-    "hv": "BẢN ỐC",
+    "char": "味",
+    "hv": "Vị",
+    "meaning": "Mùi vị",
+    "strokes": 8,
+    "on": "ミ",
+    "kun": "あじ、あじ.わう",
+    "examples": [
+      {
+        "word": "意味",
+        "reading": "いみ",
+        "vi": "Ý nghĩa"
+      }
+    ],
+    "formula": "口 (Khẩu) ＋ 未 (Vị - chưa trổ)",
+    "strokeGuide": "Bộ Khẩu (口 - 3 nét) bên trái ➔ chữ Vị (未 - 5 nét: ngang ngắn, ngang dài, sổ, phẩy, mác) bên phải.",
+    "mnemonic": "Cái miệng (口) nếm thử quả non chưa chín (未) để biết Vị (味).",
     "lesson": "L1",
-    "lessonName": "Bài 1",
-    "strokes": 14,
-    "formula": "本 (Gốc rễ, sách) ＋ 屋 (Nhà, mái nhà)",
-    "mnemonic": "Mái nhà (屋) chuyên chứa đựng các pho sách quý (本) chính là hiệu sách.",
-    "kun": "ほんや",
-    "on": "—",
+    "lessonName": "Bài 1"
+  },
+  {
+    "char": "本",
+    "hv": "Bản",
+    "meaning": "Sách, gốc",
+    "strokes": 5,
+    "on": "ホン",
+    "kun": "もと",
     "examples": [
       {
         "word": "本屋",
         "reading": "ほんや",
         "vi": "Hiệu sách"
       }
-    ]
+    ],
+    "formula": "木 (Cây) ＋ 一 (Gốc)",
+    "strokeGuide": "Viết chữ Mộc (木 - 4 nét: ngang, sổ, phẩy, mác) trước ➔ gạch ngang nhỏ ở gốc cuối cùng.",
+    "mnemonic": "Gỗ từ gốc cây (木) đem làm giấy đóng thành Sách (本).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
-    "char": "近く",
-    "word": "近く",
-    "kana": "ちかく",
-    "hiragana": "ちかく",
-    "meaning": "Gần, gần đây",
-    "shortMeaning": "Gần",
-    "hv": "CẬN",
+    "char": "屋",
+    "hv": "Ốc",
+    "meaning": "Nhà, cửa hàng",
+    "strokes": 9,
+    "on": "オク",
+    "kun": "や",
+    "examples": [
+      {
+        "word": "本屋",
+        "reading": "ほんや",
+        "vi": "Hiệu sách"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Ngôi nhà có mái che (尸) nơi người ta đến (至) để ở hoặc buôn bán (Ốc).",
     "lesson": "L1",
-    "lessonName": "Bài 1",
+    "lessonName": "Bài 1"
+  },
+  {
+    "char": "近",
+    "hv": "Cận",
+    "meaning": "Gần",
     "strokes": 7,
-    "formula": "斤 (Cái rìu) ＋ 辶 (Bước đi)",
-    "mnemonic": "Vác rìu (斤) bước đi (辶) một đoạn ngắn là đến nơi rất gần (近く).",
-    "kun": "ちかく",
-    "on": "—",
+    "on": "キン、コン",
+    "kun": "ちか.い",
     "examples": [
       {
         "word": "近く",
         "reading": "ちかく",
         "vi": "Gần, gần đây"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Chiếc rìu (斤) đang đi (辶) tới rất GẦN (Cận).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
-    "char": "住みます",
-    "word": "住みます",
-    "kana": "すみます",
-    "hiragana": "すみます",
-    "meaning": "Sống, cư trú",
-    "shortMeaning": "Sống",
-    "hv": "TRÚ",
-    "lesson": "L1",
-    "lessonName": "Bài 1",
+    "char": "住",
+    "hv": "Trú",
+    "meaning": "Cư trú, sinh sống",
     "strokes": 7,
-    "formula": "亻 (Nhân đứng) ＋ 主 (Chủ nhân)",
-    "mnemonic": "Con người (亻) làm chủ (主) một mảnh đất để sinh sống định cư (住).",
-    "kun": "すみます",
-    "on": "—",
+    "on": "ジュウ、ヂュウ、チュウ",
+    "kun": "す.む、す.まう、-ず.まい",
     "examples": [
       {
         "word": "住みます",
         "reading": "すみます",
         "vi": "Sống, cư trú"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người (亻) làm chủ (主) nơi mình SINH SỐNG (Trú).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
-    "char": "働きます",
-    "word": "働きます",
-    "kana": "はたらきます",
-    "hiragana": "はたらきます",
+    "char": "働",
+    "hv": "Động",
     "meaning": "Làm việc",
-    "shortMeaning": "Làm việc",
-    "hv": "ĐỘNG",
-    "lesson": "L1",
-    "lessonName": "Bài 1",
     "strokes": 13,
-    "formula": "亻 (Nhân đứng) ＋ 動 (Chuyển động)",
-    "mnemonic": "Con người (亻) không ngừng vận động, làm việc siêng năng (働).",
-    "kun": "はたらきます",
-    "on": "—",
+    "on": "ドウ",
+    "kun": "はたら.く",
     "examples": [
       {
         "word": "働きます",
         "reading": "はたらきます",
         "vi": "Làm việc"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người (亻) dùng sức lực (力) chuyển động (動) để LÀM VIỆC (Động).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
-    "char": "～番目（１番目）",
-    "word": "～番目（１番目）",
-    "kana": "～ばんめ（いちばんめ）",
-    "hiragana": "～ばんめ（いちばんめ）",
-    "meaning": "Thứ ～ (thứ nhất)",
-    "shortMeaning": "Thứ ～ (thứ nhất)",
-    "hv": "PHIÊN MỤC",
-    "lesson": "L1",
-    "lessonName": "Bài 1",
-    "strokes": 17,
-    "formula": "番 (Thứ tự) ＋ 目 (Mắt, số thứ tự)",
-    "mnemonic": "Đôi mắt (目) chăm chú theo dõi từng số thứ tự (番) được xướng tên.",
-    "kun": "～ばんめ（いちばんめ）",
-    "on": "—",
+    "char": "番",
+    "hv": "Phiên",
+    "meaning": "Lượt, số thứ tự",
+    "strokes": 12,
+    "on": "バン",
+    "kun": "つが.い",
     "examples": [
       {
         "word": "～番目（１番目）",
         "reading": "～ばんめ（いちばんめ）",
         "vi": "Thứ ～ (thứ nhất)"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Phân chia (釆) từng thửa ruộng (田) theo số thứ tự (Phiên).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
+  },
+  {
+    "char": "目",
+    "hv": "Mục",
+    "meaning": "Mắt, thứ tự",
+    "strokes": 5,
+    "on": "モク、ボク",
+    "kun": "め、-め、ま-",
+    "examples": [
+      {
+        "word": "～番目（１番目）",
+        "reading": "～ばんめ（いちばんめ）",
+        "vi": "Thứ ～ (thứ nhất)"
+      }
+    ],
+    "formula": "Khung hình chữ nhật ＋ 2 nét ngang trong",
+    "strokeGuide": "Sổ trái ➔ gập ngang sổ xuống ➔ 2 nét ngang trong ➔ đóng đáy ngang.",
+    "mnemonic": "Hình vẽ tròng mắt có con ngươi tinh anh sáng Mục (目).",
+    "lesson": "L1",
+    "lessonName": "Bài 1"
   },
   {
     "char": "兄",
-    "word": "兄",
-    "kana": "あに",
-    "hiragana": "あに",
-    "meaning": "Anh trai (của mình)",
-    "shortMeaning": "Anh trai (của mình)",
-    "hv": "HUYNH",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
+    "hv": "Huynh",
+    "meaning": "Anh trai",
     "strokes": 5,
-    "formula": "口 (Miệng) ＋ 儿 (Chân người)",
-    "mnemonic": "Người anh cả trong nhà có tiếng nói lớn (口) chỉ bảo các em (儿).",
+    "on": "ケイ、キョウ",
     "kun": "あに",
-    "on": "—",
     "examples": [
       {
         "word": "兄",
         "reading": "あに",
         "vi": "Anh trai (của mình)"
-      }
-    ]
-  },
-  {
-    "char": "お兄さん",
-    "word": "お兄さん",
-    "kana": "おにいさん",
-    "hiragana": "おにいさん",
-    "meaning": "Anh trai (của người khác)",
-    "shortMeaning": "Anh trai (của người khác)",
-    "hv": "HUYNH",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
-    "strokes": 5,
-    "formula": "お ＋ 兄 ＋ さん",
-    "mnemonic": "Cách gọi anh trai của người khác hoặc xưng hô kính trọng với anh trai.",
-    "kun": "おにいさん",
-    "on": "—",
-    "examples": [
+      },
       {
         "word": "お兄さん",
         "reading": "おにいさん",
         "vi": "Anh trai (của người khác)"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Đứa trẻ có cái miệng to (口) biết nói điều hay và đôi chân (儿) vững chãi là người Anh.",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
     "char": "姉",
-    "word": "姉",
-    "kana": "あね",
-    "hiragana": "あね",
-    "meaning": "Chị gái (của mình)",
-    "shortMeaning": "Chị gái (của mình)",
-    "hv": "TỶ",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
+    "hv": "Tỷ",
+    "meaning": "Chị gái",
     "strokes": 8,
-    "formula": "女 (Phụ nữ) ＋ 市 (Chợ)",
-    "mnemonic": "Người phụ nữ (女) đảm đang thường ra chợ (市) mua đồ cho cả nhà là chị gái.",
-    "kun": "あね",
-    "on": "—",
+    "on": "シ",
+    "kun": "あね、はは",
     "examples": [
       {
         "word": "姉",
         "reading": "あね",
         "vi": "Chị gái (của mình)"
-      }
-    ]
-  },
-  {
-    "char": "お姉さん",
-    "word": "お姉さん",
-    "kana": "おねえさん",
-    "hiragana": "おねえさん",
-    "meaning": "Chị gái (của người khác)",
-    "shortMeaning": "Chị gái (của người khác)",
-    "hv": "TỶ",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
-    "strokes": 8,
-    "formula": "お ＋ 姉 ＋ さん",
-    "mnemonic": "Cách gọi chị gái của người khác một cách lịch sự, kính cẩn.",
-    "kun": "おねえさん",
-    "on": "—",
-    "examples": [
+      },
       {
         "word": "お姉さん",
         "reading": "おねえさん",
         "vi": "Chị gái (của người khác)"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người phụ nữ (女) quản lý việc chợ búa thành thị (市) là Chị gái.",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
     "char": "弟",
-    "word": "弟",
-    "kana": "おとうと",
-    "hiragana": "おとうと",
+    "hv": "Đệ",
     "meaning": "Em trai",
-    "shortMeaning": "Em trai",
-    "hv": "ĐỆ",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
     "strokes": 7,
-    "formula": "Tượng hình sợi dây quấn quanh cọc tre",
-    "mnemonic": "Người em trai nhỏ tuổi luôn được gia đình bảo bọc, gắn kết chặt chẽ.",
+    "on": "テイ、ダイ、デ",
     "kun": "おとうと",
-    "on": "—",
     "examples": [
       {
         "word": "弟",
         "reading": "おとうと",
         "vi": "Em trai"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dây quấn quanh cây cung (弓) của người Em trai.",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
     "char": "妹",
-    "word": "妹",
-    "kana": "いもうと",
-    "hiragana": "いもうと",
+    "hv": "Muội",
     "meaning": "Em gái",
-    "shortMeaning": "Em gái",
-    "hv": "MUỘI",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
     "strokes": 8,
-    "formula": "女 (Phụ nữ) ＋ 未 (Chưa đến)",
-    "mnemonic": "Người con gái (女) còn nhỏ tuổi, tương lai chưa tới (未) là em gái.",
+    "on": "マイ",
     "kun": "いもうと",
-    "on": "—",
     "examples": [
       {
         "word": "妹",
         "reading": "いもうと",
         "vi": "Em gái"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người con gái (女) còn non nớt chưa trưởng thành (未 - vị) là Em gái.",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
-    "char": "家族",
-    "word": "家族",
-    "kana": "かぞく",
-    "hiragana": "かぞく",
-    "meaning": "Gia đình",
-    "shortMeaning": "Gia đình",
-    "hv": "GIA TỘC",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
-    "strokes": 21,
-    "formula": "家 (Mái nhà 宀 + Lợn 豕) ＋ 族 (Cờ 方 + Mũi tên 矢)",
-    "mnemonic": "Dưới cùng một mái nhà (家), các thành viên đoàn kết như một đạo quân (族).",
-    "kun": "かぞく",
-    "on": "—",
+    "char": "家",
+    "hv": "Gia",
+    "meaning": "Nhà, gia đình",
+    "strokes": 10,
+    "on": "カ、ケ",
+    "kun": "いえ、や、うち",
     "examples": [
       {
         "word": "家族",
         "reading": "かぞく",
         "vi": "Gia đình"
       }
-    ]
+    ],
+    "formula": "宀 (Miên - mái nhà) ＋ 豕 (Thỉ - con lợn)",
+    "strokeGuide": "Bộ Miên (宀 - 3 nét nóc nhà) ➔ chữ Thỉ (豕 - 7 nét dưới: ngang, phẩy, cong móc, 4 phẩy nhỏ).",
+    "mnemonic": "Dưới mái nhà (宀) chăn nuôi đàn lợn (豕) ấm cúng tổ ấm Gia (家) đình.",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
-    "char": "長い",
-    "word": "長い",
-    "kana": "ながい",
-    "hiragana": "ながい",
-    "meaning": "Dài",
-    "shortMeaning": "Dài",
-    "hv": "TRƯỜNG",
+    "char": "族",
+    "hv": "Tộc",
+    "meaning": "Gia tộc, nhóm",
+    "strokes": 11,
+    "on": "ゾク",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "家族",
+        "reading": "かぞく",
+        "vi": "Gia đình"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dưới lá cờ (方) tập hợp những người cầm mũi tên (矢) cùng chung một Gia tộc.",
     "lesson": "L2",
-    "lessonName": "Bài 2",
+    "lessonName": "Bài 2"
+  },
+  {
+    "char": "長",
+    "hv": "Trường",
+    "meaning": "Dài, trưởng",
     "strokes": 8,
-    "formula": "Hình ảnh mái tóc dài của vị trưởng lão",
-    "mnemonic": "Mái tóc dài buông xõa biểu trưng cho thời gian dài lâu, trường thọ.",
-    "kun": "ながい",
-    "on": "—",
+    "on": "チョウ",
+    "kun": "なが.い、おさ",
     "examples": [
       {
         "word": "長い",
         "reading": "ながい",
         "vi": "Dài"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hình ảnh mái tóc dài phủ xuống và chiếc gậy chống của người lớn tuổi (Trường).",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
-    "char": "短い",
-    "word": "短い",
-    "kana": "みじかい",
-    "hiragana": "みじかい",
+    "char": "短",
+    "hv": "Đoản",
     "meaning": "Ngắn",
-    "shortMeaning": "Ngắn",
-    "hv": "ĐOẢN",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
     "strokes": 12,
-    "formula": "矢 (Mũi tên) ＋ 豆 (Hạt đậu)",
-    "mnemonic": "Mũi tên (矢) ngắn chỉ bằng độ dài của những hạt đậu (豆) xếp lại.",
-    "kun": "みじかい",
-    "on": "—",
+    "on": "タン",
+    "kun": "みじか.い",
     "examples": [
       {
         "word": "短い",
         "reading": "みじかい",
         "vi": "Ngắn"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Mũi tên (矢) đem so với chiếc đĩa hạt đậu (豆) thấy ngắn ngủi (Đoản).",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
-    "char": "低い",
-    "word": "低い",
-    "kana": "ひくい",
-    "hiragana": "ひくい",
+    "char": "低",
+    "hv": "Đê",
     "meaning": "Thấp",
-    "shortMeaning": "Thấp",
-    "hv": "ĐÊ",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
     "strokes": 7,
-    "formula": "亻 (Người) ＋ 氐 (Chân đế, gốc)",
-    "mnemonic": "Người (亻) cúi mình xuống tận gốc rễ (氐) diễn tả vị trí thấp bé.",
-    "kun": "ひくい",
-    "on": "—",
+    "on": "テイ",
+    "kun": "ひく.い、ひく.める、ひく.まる",
     "examples": [
       {
         "word": "低い",
         "reading": "ひくい",
         "vi": "Thấp"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người (亻) cúi đầu xuống đến tận đáy (氐) là người Thấp bé hoặc khiêm nhường.",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
-    "char": "上手",
-    "word": "上手",
-    "kana": "じょうず",
-    "hiragana": "じょうず",
-    "meaning": "Giỏi, khéo",
-    "shortMeaning": "Giỏi",
-    "hv": "THƯỢNG THỦ",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
-    "strokes": 7,
-    "formula": "上 (Ở trên) ＋ 手 (Bàn tay)",
-    "mnemonic": "Bàn tay (手) luôn giơ lên vị trí dẫn đầu (上) biểu thị sự giỏi giang, thành thạo.",
-    "kun": "じょうず",
-    "on": "—",
+    "char": "上",
+    "hv": "Thượng",
+    "meaning": "Trên, lên",
+    "strokes": 3,
+    "on": "ジョウ、ショウ、シャン",
+    "kun": "うえ、-うえ、うわ-、かみ、あ.げる、-あ.げる、あ.がる、-あ.がる、あ.がり、-あ.がり、のぼ.る、のぼ.り、のぼ.せる、のぼ.す、たてまつ.る",
     "examples": [
       {
         "word": "上手",
         "reading": "じょうず",
         "vi": "Giỏi, khéo"
       }
-    ]
+    ],
+    "formula": "Sổ ngắn ＋ ngang ngắn ＋ ngang dài đáy",
+    "strokeGuide": "Nét sổ đứng ➔ nét ngang ngắn bên phải ➔ nét ngang dài bên dưới.",
+    "mnemonic": "Nét sổ vươn cao phía TRÊN đường ngang chỉ vị trí Thượng (上).",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
+  },
+  {
+    "char": "手",
+    "hv": "Thủ",
+    "meaning": "Tay",
+    "strokes": 4,
+    "on": "シュ、ズ",
+    "kun": "て、て-、-て、た-",
+    "examples": [
+      {
+        "word": "上手",
+        "reading": "じょうず",
+        "vi": "Giỏi, khéo"
+      }
+    ],
+    "formula": "Nét phẩy ＋ 2 nét ngang ＋ sổ cong móc",
+    "strokeGuide": "Phẩy ngắn trên ➔ ngang ngắn ➔ ngang dài ➔ sổ cong móc giữa.",
+    "mnemonic": "Hình bàn tay xòe ra năm ngón làm nên cơ nghiệp Thủ (手).",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
     "char": "歌",
-    "word": "歌",
-    "kana": "うた",
-    "hiragana": "うた",
-    "meaning": "Bài hát",
-    "shortMeaning": "Bài hát",
-    "hv": "CA",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
+    "hv": "Ca",
+    "meaning": "Bài hát, hát",
     "strokes": 14,
-    "formula": "哥 (Khả ＋ Khả) ＋ 欠 (Há miệng)",
-    "mnemonic": "Há to miệng (欠) ngân nga từng câu hát du dương (歌).",
-    "kun": "うた",
-    "on": "—",
+    "on": "カ",
+    "kun": "うた、うた.う",
     "examples": [
       {
         "word": "歌",
         "reading": "うた",
         "vi": "Bài hát"
-      }
-    ]
-  },
-  {
-    "char": "歌います",
-    "word": "歌います",
-    "kana": "うたいます",
-    "hiragana": "うたいます",
-    "meaning": "Hát",
-    "shortMeaning": "Hát",
-    "hv": "CA",
-    "lesson": "L2",
-    "lessonName": "Bài 2",
-    "strokes": 14,
-    "formula": "歌 (Bài hát) ＋ います",
-    "mnemonic": "Động từ ca hát, ngân nga giai điệu âm nhạc.",
-    "kun": "うたいます",
-    "on": "—",
-    "examples": [
+      },
       {
         "word": "歌います",
         "reading": "うたいます",
         "vi": "Hát"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người ta mở miệng liên hồi (哥) thở ra hơi (欠) để cất tiếng Hát (Ca).",
+    "lesson": "L2",
+    "lessonName": "Bài 2"
   },
   {
-    "char": "お客さん",
-    "word": "お客さん",
-    "kana": "おきゃくさん",
-    "hiragana": "おきゃくさん",
-    "meaning": "Khách hàng",
-    "shortMeaning": "Khách hàng",
-    "hv": "KHÁCH",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
+    "char": "客",
+    "hv": "Khách",
+    "meaning": "Khách",
     "strokes": 9,
-    "formula": "お ＋ 客 (Mái nhà 宀 + Mỗi 各) ＋ さん",
-    "mnemonic": "Mỗi người (各) bước vào dưới mái nhà (宀) đều là vị khách quý (客).",
-    "kun": "おきゃくさん",
-    "on": "—",
+    "on": "キャク、カク",
+    "kun": "—",
     "examples": [
       {
         "word": "お客さん",
         "reading": "おきゃくさん",
         "vi": "Khách hàng"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "注文",
-    "word": "注文",
-    "kana": "ちゅうもん",
-    "hiragana": "ちゅうもん",
-    "meaning": "Order, gọi món, đặt hàng",
-    "shortMeaning": "Order",
-    "hv": "CHÚ VĂN",
+    "char": "注",
+    "hv": "Chú",
+    "meaning": "Rót, chú ý",
+    "strokes": 8,
+    "on": "チュウ",
+    "kun": "そそ.ぐ、さ.す、つ.ぐ",
+    "examples": [
+      {
+        "word": "注文",
+        "reading": "ちゅうもん",
+        "vi": "Order, gọi món, đặt hàng"
+      },
+      {
+        "word": "注意",
+        "reading": "ちゅうい",
+        "vi": "Chú ý, nhắc nhở"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dòng nước (氵) rót ngay ngắn vào cây đèn cầy (主) để Chú tâm quan sát.",
     "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 12,
-    "formula": "注 (Thủy 氵+ Chủ 主) ＋ 文 (Chữ nghĩa)",
-    "mnemonic": "Rót hết tâm tư (注) vào từng câu chữ (文) khi đặt hàng, gọi món.",
-    "kun": "ちゅうもん",
-    "on": "—",
+    "lessonName": "Bài 3"
+  },
+  {
+    "char": "文",
+    "hv": "Văn",
+    "meaning": "Văn, câu chữ",
+    "strokes": 4,
+    "on": "ブン、モン",
+    "kun": "ふみ、あや",
     "examples": [
       {
         "word": "注文",
         "reading": "ちゅうもん",
         "vi": "Order, gọi món, đặt hàng"
       }
-    ]
+    ],
+    "formula": "亠 ＋ 乂",
+    "strokeGuide": "Chấm trên cùng ➔ nét ngang ➔ nét phẩy ➔ nét mác.",
+    "mnemonic": "Những nét chữ đan chéo tạo nên áng Văn hóa đặc sắc.",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "注意",
-    "word": "注意",
-    "kana": "ちゅうい",
-    "hiragana": "ちゅうい",
-    "meaning": "Chú ý, nhắc nhở",
-    "shortMeaning": "Chú ý",
-    "hv": "CHÚ Ý",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 16,
-    "formula": "注 (Rót vào) ＋ 意 (Ý nghĩ, tâm trí)",
-    "mnemonic": "Rót toàn bộ sự chú ý (注) và tâm trí (意) vào việc đang làm.",
-    "kun": "ちゅうい",
-    "on": "—",
+    "char": "意",
+    "hv": "Ý",
+    "meaning": "Ý nghĩ, ý định",
+    "strokes": 13,
+    "on": "イ",
+    "kun": "—",
     "examples": [
       {
         "word": "注意",
         "reading": "ちゅうい",
         "vi": "Chú ý, nhắc nhở"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Âm thanh (音) phát ra từ trái tim (心) chính là Ý niệm.",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "洋食",
-    "word": "洋食",
-    "kana": "ようしょく",
-    "hiragana": "ようしょく",
-    "meaning": "Đồ ăn kiểu Tây",
-    "shortMeaning": "Đồ ăn kiểu Tây",
-    "hv": "DƯƠNG THỰC",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 18,
-    "formula": "洋 (Đại dương, phương Tây) ＋ 食 (Ăn uống)",
-    "mnemonic": "Món ăn (食) bắt nguồn từ bên kia đại dương phương Tây (洋).",
-    "kun": "ようしょく",
-    "on": "—",
+    "char": "洋",
+    "hv": "Dương",
+    "meaning": "Đại dương, phương Tây",
+    "strokes": 9,
+    "on": "ヨウ",
+    "kun": "—",
     "examples": [
       {
         "word": "洋食",
         "reading": "ようしょく",
         "vi": "Đồ ăn kiểu Tây"
-      }
-    ]
-  },
-  {
-    "char": "洋服",
-    "word": "洋服",
-    "kana": "ようふく",
-    "hiragana": "ようふく",
-    "meaning": "Quần áo kiểu Tây",
-    "shortMeaning": "Quần áo kiểu Tây",
-    "hv": "DƯƠNG PHỤC",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 17,
-    "formula": "洋 (Phương Tây) ＋ 服 (Quần áo)",
-    "mnemonic": "Trang phục, quần áo (服) theo phong cách hiện đại phương Tây (洋).",
-    "kun": "ようふく",
-    "on": "—",
-    "examples": [
+      },
       {
         "word": "洋服",
         "reading": "ようふく",
         "vi": "Quần áo kiểu Tây"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "和食",
-    "word": "和食",
-    "kana": "わしょく",
-    "hiragana": "わしょく",
-    "meaning": "Đồ ăn kiểu Nhật",
-    "shortMeaning": "Đồ ăn kiểu Nhật",
-    "hv": "HÒA THỰC",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 17,
-    "formula": "和 (Hòa hợp, Nhật Bản) ＋ 食 (Ẩm thực)",
-    "mnemonic": "Ẩm thực truyền thống Nhật Bản (和食) tinh tế và hòa hợp với thiên nhiên.",
-    "kun": "わしょく",
-    "on": "—",
+    "char": "食",
+    "hv": "Thực",
+    "meaning": "Ăn, thức ăn",
+    "strokes": 9,
+    "on": "ショク、ジキ",
+    "kun": "く.う、く.らう、た.べる、は.む",
     "examples": [
+      {
+        "word": "洋食",
+        "reading": "ようしょく",
+        "vi": "Đồ ăn kiểu Tây"
+      },
       {
         "word": "和食",
         "reading": "わしょく",
         "vi": "Đồ ăn kiểu Nhật"
       }
-    ]
+    ],
+    "formula": "亼 (Mái nhà) ＋ 艮 (Cái bát thức ăn)",
+    "strokeGuide": "Nét phẩy và nét mác tạo mái ➔ nét ngang ➔ nét sổ gập ➔ các nét bên dưới.",
+    "mnemonic": "Mọi người quây quần dưới mái nhà cùng nhau Ăn cơm.",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "和服",
-    "word": "和服",
-    "kana": "わふく",
-    "hiragana": "わふく",
-    "meaning": "Quần áo kiểu Nhật",
-    "shortMeaning": "Quần áo kiểu Nhật",
-    "hv": "HÒA PHỤC",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 16,
-    "formula": "和 (Nhật Bản) ＋ 服 (Trang phục)",
-    "mnemonic": "Trang phục truyền thống Nhật Bản (như Kimono, Yukata).",
-    "kun": "わふく",
-    "on": "—",
+    "char": "服",
+    "hv": "Phục",
+    "meaning": "Quần áo, phục vụ",
+    "strokes": 8,
+    "on": "フク",
+    "kun": "—",
     "examples": [
+      {
+        "word": "洋服",
+        "reading": "ようふく",
+        "vi": "Quần áo kiểu Tây"
+      },
       {
         "word": "和服",
         "reading": "わふく",
         "vi": "Quần áo kiểu Nhật"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "和室",
-    "word": "和室",
-    "kana": "わしつ",
-    "hiragana": "わしつ",
-    "meaning": "Phòng kiểu Nhật",
-    "shortMeaning": "Phòng kiểu Nhật",
-    "hv": "HÒA THẤT",
+    "char": "和",
+    "hv": "Hòa",
+    "meaning": "Hòa hợp, Nhật Bản",
+    "strokes": 8,
+    "on": "ワ、オ、カ",
+    "kun": "やわ.らぐ、やわ.らげる、なご.む、なご.やか、あ.える",
+    "examples": [
+      {
+        "word": "和食",
+        "reading": "わしょく",
+        "vi": "Đồ ăn kiểu Nhật"
+      },
+      {
+        "word": "和服",
+        "reading": "わふく",
+        "vi": "Quần áo kiểu Nhật"
+      },
+      {
+        "word": "和室",
+        "reading": "わしつ",
+        "vi": "Phòng kiểu Nhật"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
     "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 17,
-    "formula": "和 (Nhật Bản) ＋ 室 (Căn phòng)",
-    "mnemonic": "Căn phòng trải chiếu Tatami mang phong cách kiến trúc Nhật Bản.",
-    "kun": "わしつ",
-    "on": "—",
+    "lessonName": "Bài 3"
+  },
+  {
+    "char": "室",
+    "hv": "Thất",
+    "meaning": "Phòng",
+    "strokes": 9,
+    "on": "シツ",
+    "kun": "むろ",
     "examples": [
       {
         "word": "和室",
         "reading": "わしつ",
         "vi": "Phòng kiểu Nhật"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
     "char": "方",
-    "word": "方",
-    "kana": "かた",
-    "hiragana": "かた",
-    "meaning": "Vị, cách làm~",
-    "shortMeaning": "Vị",
-    "hv": "PHƯƠNG",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
+    "hv": "Phương",
+    "meaning": "Phương hướng, cách, vị",
     "strokes": 4,
-    "formula": "Bộ Phương (Phương hướng, cách thức)",
-    "mnemonic": "Vị khách quý hoặc cách thức làm một việc gì đó (〜方).",
-    "kun": "かた",
-    "on": "—",
+    "on": "ホウ",
+    "kun": "かた、-かた、-がた",
     "examples": [
       {
         "word": "方",
         "reading": "かた",
         "vi": "Vị, cách làm~"
+      },
+      {
+        "word": "地方",
+        "reading": "ちほう",
+        "vi": "Địa phương"
+      },
+      {
+        "word": "方法",
+        "reading": "ほうほう",
+        "vi": "Phương pháp, cách thức"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "地方",
-    "word": "地方",
-    "kana": "ちほう",
-    "hiragana": "ちほう",
-    "meaning": "Địa phương",
-    "shortMeaning": "Địa phương",
-    "hv": "ĐỊA PHƯƠNG",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 10,
-    "formula": "地 (Đất đai) ＋ 方 (Phương hướng)",
-    "mnemonic": "Các vùng miền, khu vực địa phương trên khắp đất nước.",
-    "kun": "ちほう",
-    "on": "—",
+    "char": "地",
+    "hv": "Địa",
+    "meaning": "Đất, vùng đất",
+    "strokes": 6,
+    "on": "チ、ジ",
+    "kun": "—",
     "examples": [
       {
         "word": "地方",
         "reading": "ちほう",
         "vi": "Địa phương"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "方法",
-    "word": "方法",
-    "kana": "ほうほう",
-    "hiragana": "ほうほう",
-    "meaning": "Phương pháp, cách thức",
-    "shortMeaning": "Phương pháp",
-    "hv": "PHƯƠNG PHÁP",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 12,
-    "formula": "方 (Phương thức) ＋ 法 (Pháp luật, quy tắc)",
-    "mnemonic": "Quy tắc và phương pháp (方法) đúng đắn để giải quyết công việc.",
-    "kun": "ほうほう",
-    "on": "—",
+    "char": "法",
+    "hv": "Pháp",
+    "meaning": "Phương pháp, luật",
+    "strokes": 8,
+    "on": "ホウ、ハッ、ホッ、フラン",
+    "kun": "のり",
     "examples": [
       {
         "word": "方法",
         "reading": "ほうほう",
         "vi": "Phương pháp, cách thức"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "有名",
-    "word": "有名",
-    "kana": "ゆうめい",
-    "hiragana": "ゆうめい",
-    "meaning": "Nổi tiếng",
-    "shortMeaning": "Nổi tiếng",
-    "hv": "HỮU DANH",
+    "char": "有",
+    "hv": "Hữu",
+    "meaning": "Có",
+    "strokes": 6,
+    "on": "ユウ、ウ",
+    "kun": "あ.る",
+    "examples": [
+      {
+        "word": "有名",
+        "reading": "ゆうめい",
+        "vi": "Nổi tiếng"
+      },
+      {
+        "word": "有料",
+        "reading": "ゆうりょう",
+        "vi": "Có phí, mất phí"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Bàn tay cầm miếng thịt (nguyệt) tức là CÓ (Hữu).",
     "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 12,
-    "formula": "有 (Có) ＋ 名 (Tên tuổi)",
-    "mnemonic": "Có (有) tên tuổi (名) lẫy lừng được thiên hạ biết đến là nổi tiếng.",
-    "kun": "ゆうめい",
-    "on": "—",
+    "lessonName": "Bài 3"
+  },
+  {
+    "char": "名",
+    "hv": "Danh",
+    "meaning": "Tên, danh tiếng",
+    "strokes": 6,
+    "on": "メイ、ミョウ",
+    "kun": "な、-な",
     "examples": [
       {
         "word": "有名",
         "reading": "ゆうめい",
         "vi": "Nổi tiếng"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Buổi tối (夕) không thấy rõ nhau phải dùng miệng (口) gọi TÊN (Danh).",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "有料",
-    "word": "有料",
-    "kana": "ゆうりょう",
-    "hiragana": "ゆうりょう",
-    "meaning": "Có phí, mất phí",
-    "shortMeaning": "Có phí",
-    "hv": "HỮU LIỆU",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 16,
-    "formula": "有 (Có) ＋ 料 (Phí tổn, tiền)",
-    "mnemonic": "Dịch vụ có tính phí, phải trả tiền (有料) mới được sử dụng.",
-    "kun": "ゆうりょう",
-    "on": "—",
+    "char": "料",
+    "hv": "Liệu",
+    "meaning": "Nguyên liệu, phí",
+    "strokes": 10,
+    "on": "リョウ",
+    "kun": "—",
     "examples": [
       {
         "word": "有料",
         "reading": "ゆうりょう",
         "vi": "Có phí, mất phí"
       }
-    ]
+    ],
+    "formula": "米 (Mễ - gạo) ＋ 斗 (Đấu - cái đong lường)",
+    "strokeGuide": "Bộ Mễ (米 - 6 nét) bên trái ➔ bộ Đấu (斗 - 4 nét: chấm, ngang, ngang, sổ dài) bên phải.",
+    "mnemonic": "Lúa gạo (米) đem vào cái đấu (斗) để đong đo nguyên Liệu (料).",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "牛肉",
-    "word": "牛肉",
-    "kana": "ぎゅうにく",
-    "hiragana": "ぎゅうにく",
-    "meaning": "Thịt bò",
-    "shortMeaning": "Thịt bò",
-    "hv": "NGƯU NHỤC",
+    "char": "牛",
+    "hv": "Ngưu",
+    "meaning": "Bò",
+    "strokes": 4,
+    "on": "ギュウ",
+    "kun": "うし",
+    "examples": [
+      {
+        "word": "牛肉",
+        "reading": "ぎゅうにく",
+        "vi": "Thịt bò"
+      },
+      {
+        "word": "牛乳",
+        "reading": "ぎゅうにゅう",
+        "vi": "Sữa bò"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hình ảnh đầu con bò với hai cái sừng cong vểnh lên (Ngưu).",
     "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 10,
-    "formula": "牛 (Con bò) ＋ 肉 (Thịt)",
-    "mnemonic": "Thịt (肉) của con bò (牛) - nguyên liệu quen thuộc trong ẩm thực.",
-    "kun": "ぎゅうにく",
-    "on": "—",
+    "lessonName": "Bài 3"
+  },
+  {
+    "char": "肉",
+    "hv": "Nhục",
+    "meaning": "Thịt",
+    "strokes": 6,
+    "on": "ニク",
+    "kun": "しし",
     "examples": [
       {
         "word": "牛肉",
         "reading": "ぎゅうにく",
         "vi": "Thịt bò"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hình miếng thịt với các đường thớ gân mỡ đan chéo bên trong (Nhục).",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "牛乳",
-    "word": "牛乳",
-    "kana": "ぎゅうにゅう",
-    "hiragana": "ぎゅうにゅう",
-    "meaning": "Sữa bò",
-    "shortMeaning": "Sữa bò",
-    "hv": "NGƯU NHŨ",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 12,
-    "formula": "牛 (Con bò) ＋ 乳 (Sữa mẹ, vú)",
-    "mnemonic": "Dòng sữa tươi mát (乳) lấy từ con bò cái (牛).",
-    "kun": "ぎゅうにゅう",
-    "on": "—",
+    "char": "乳",
+    "hv": "Nhũ",
+    "meaning": "Sữa",
+    "strokes": 8,
+    "on": "ニュウ",
+    "kun": "ちち、ち",
     "examples": [
       {
         "word": "牛乳",
         "reading": "ぎゅうにゅう",
         "vi": "Sữa bò"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "冷たい",
-    "word": "冷たい",
-    "kana": "つめたい",
-    "hiragana": "つめたい",
-    "meaning": "Lạnh (cảm giác)",
-    "shortMeaning": "Lạnh (cảm giác)",
-    "hv": "LÃNH",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
+    "char": "冷",
+    "hv": "Lãnh",
+    "meaning": "Lạnh, làm lạnh",
     "strokes": 7,
-    "formula": "冫 (Băng giá) ＋ 令 (Hiệu lệnh)",
-    "mnemonic": "Những giọt nước đóng băng (冫) lạnh buốt khi chạm vào.",
-    "kun": "つめたい",
-    "on": "—",
+    "on": "レイ",
+    "kun": "つめ.たい、ひ.える、ひ.や、ひ.ややか、ひ.やす、ひ.やかす、さ.める、さ.ます",
     "examples": [
       {
         "word": "冷たい",
         "reading": "つめたい",
         "vi": "Lạnh (cảm giác)"
-      }
-    ]
-  },
-  {
-    "char": "冷える",
-    "word": "冷える",
-    "kana": "ひえる",
-    "hiragana": "ひえる",
-    "meaning": "Lạnh, cóng",
-    "shortMeaning": "Lạnh",
-    "hv": "LÃNH",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 7,
-    "formula": "冷 (Lạnh) ＋ える",
-    "mnemonic": "Tự bản thân thời tiết hoặc đồ vật nguội đi, lạnh cóng.",
-    "kun": "ひえる",
-    "on": "—",
-    "examples": [
+      },
       {
         "word": "冷える",
         "reading": "ひえる",
         "vi": "Lạnh, cóng"
-      }
-    ]
-  },
-  {
-    "char": "冷やす",
-    "word": "冷やす",
-    "kana": "ひやす",
-    "hiragana": "ひやす",
-    "meaning": "Làm lạnh",
-    "shortMeaning": "Làm lạnh",
-    "hv": "LÃNH",
-    "lesson": "L3",
-    "lessonName": "Bài 3",
-    "strokes": 7,
-    "formula": "冷 (Lạnh) ＋ やす",
-    "mnemonic": "Hành động chủ động làm lạnh đồ ăn, thức uống (bỏ vào tủ lạnh).",
-    "kun": "ひやす",
-    "on": "—",
-    "examples": [
+      },
       {
         "word": "冷やす",
         "reading": "ひやす",
         "vi": "Làm lạnh"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hai giọt băng giá (冫) rơi xuống theo hiệu lệnh (令) tạo nên cảm giác Lạnh giá.",
+    "lesson": "L3",
+    "lessonName": "Bài 3"
   },
   {
-    "char": "ご飯",
-    "word": "ご飯",
-    "kana": "ごはん",
-    "hiragana": "ごはん",
-    "meaning": "Cơm, bữa cơm",
-    "shortMeaning": "Cơm",
-    "hv": "PHẠN",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
+    "char": "飯",
+    "hv": "Phạn",
+    "meaning": "Cơm, bữa ăn",
     "strokes": 12,
-    "formula": "ご ＋ 飯 (Thực 食 + Phản 反)",
-    "mnemonic": "Bữa cơm (飯) thơm ngon luôn là nguồn năng lượng mỗi ngày.",
-    "kun": "ごはん",
-    "on": "—",
+    "on": "ハン",
+    "kun": "めし",
     "examples": [
       {
         "word": "ご飯",
         "reading": "ごはん",
         "vi": "Cơm, bữa cơm"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
     "char": "塩",
-    "word": "塩",
-    "kana": "しお",
-    "hiragana": "しお",
+    "hv": "Diêm",
     "meaning": "Muối",
-    "shortMeaning": "Muối",
-    "hv": "DIÊM",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
     "strokes": 13,
-    "formula": "土 (Đất) ＋ 鹵 (Muối mỏ) ＋ 皿 (Cái đĩa)",
-    "mnemonic": "Những hạt muối trắng (塩) khai thác từ biển được bày trên đĩa.",
+    "on": "エン",
     "kun": "しお",
-    "on": "—",
     "examples": [
       {
         "word": "塩",
         "reading": "しお",
         "vi": "Muối"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "全て",
-    "word": "全て",
-    "kana": "すべて",
-    "hiragana": "すべて",
-    "meaning": "Tất cả (lịch sự)",
-    "shortMeaning": "Tất cả (lịch sự)",
-    "hv": "TOÀN",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
+    "char": "全",
+    "hv": "Toàn",
+    "meaning": "Toàn bộ",
     "strokes": 6,
-    "formula": "全 (Toàn bộ) ＋ て",
-    "mnemonic": "Dưới một mái vương (王), gom góp toàn bộ tất cả mọi thứ.",
-    "kun": "すべて",
-    "on": "—",
+    "on": "ゼン",
+    "kun": "まった.く、すべ.て",
     "examples": [
       {
         "word": "全て",
         "reading": "すべて",
         "vi": "Tất cả (lịch sự)"
+      },
+      {
+        "word": "全然",
+        "reading": "ぜんぜん",
+        "vi": "Hoàn toàn (không)"
+      },
+      {
+        "word": "全部",
+        "reading": "ぜんぶ",
+        "vi": "Tất cả, toàn bộ"
+      },
+      {
+        "word": "安全",
+        "reading": "あんぜん",
+        "vi": "An toàn"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "全然",
-    "word": "全然",
-    "kana": "ぜんぜん",
-    "hiragana": "ぜんぜん",
-    "meaning": "Hoàn toàn (không)",
-    "shortMeaning": "Hoàn toàn (không)",
-    "hv": "TOÀN NHIÊN",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
-    "strokes": 18,
-    "formula": "全 (Toàn bộ) ＋ 然 (Tự nhiên, vậy)",
-    "mnemonic": "Hoàn toàn, tuyệt nhiên (thường đi với thể phủ định).",
-    "kun": "ぜんぜん",
-    "on": "—",
+    "char": "然",
+    "hv": "Nhiên",
+    "meaning": "Như vậy, tự nhiên",
+    "strokes": 12,
+    "on": "ゼン、ネン",
+    "kun": "しか、しか.り、しか.し、さ",
     "examples": [
       {
         "word": "全然",
         "reading": "ぜんぜん",
         "vi": "Hoàn toàn (không)"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Thịt thú (⺼) đem nướng trên than lửa (灬) chín tự nhiên như bản chất vốn có (Nhiên).",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "全部",
-    "word": "全部",
-    "kana": "ぜんぶ",
-    "hiragana": "ぜんぶ",
-    "meaning": "Tất cả, toàn bộ",
-    "shortMeaning": "Tất cả",
-    "hv": "TOÀN BỘ",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
-    "strokes": 17,
-    "formula": "全 (Toàn bộ) ＋ 部 (Bộ phận)",
-    "mnemonic": "Gom góp tất cả các bộ phận lại thành một chỉnh thể toàn bộ.",
-    "kun": "ぜんぶ",
-    "on": "—",
+    "char": "部",
+    "hv": "Bộ",
+    "meaning": "Bộ phận",
+    "strokes": 11,
+    "on": "ブ",
+    "kun": "-べ",
     "examples": [
       {
         "word": "全部",
         "reading": "ぜんぶ",
         "vi": "Tất cả, toàn bộ"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Đứng (立) nói (口) tại ấp (阝) phân chia thành từng BỘ phận / căn phòng.",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "安全",
-    "word": "安全",
-    "kana": "あんぜん",
-    "hiragana": "あんぜん",
-    "meaning": "An toàn",
-    "shortMeaning": "An toàn",
-    "hv": "AN TOÀN",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
-    "strokes": 12,
-    "formula": "安 (An bình) ＋ 全 (Toàn vẹn)",
-    "mnemonic": "Mọi việc yên ổn (安) và toàn vẹn (全) không gặp nguy hiểm.",
-    "kun": "あんぜん",
-    "on": "—",
+    "char": "安",
+    "hv": "An",
+    "meaning": "Yên ổn, rẻ",
+    "strokes": 6,
+    "on": "アン",
+    "kun": "やす.い、やす.まる、やす、やす.らか",
     "examples": [
       {
         "word": "安全",
         "reading": "あんぜん",
         "vi": "An toàn"
       }
-    ]
+    ],
+    "formula": "宀 (Mái nhà) ＋ 女 (Phụ nữ)",
+    "strokeGuide": "Trên trước dưới sau: Bộ Miên (宀 - 3 nét) ở trên ➔ bộ Nữ (女 - 3 nét) ở dưới.",
+    "mnemonic": "Người phụ nữ (女) dưới mái nhà (宀) luôn bình an.",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "熱い",
-    "word": "熱い",
-    "kana": "あつい",
-    "hiragana": "あつい",
-    "meaning": "Nóng",
-    "shortMeaning": "Nóng",
-    "hv": "NHIỆT",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
+    "char": "熱",
+    "hv": "Nhiệt",
+    "meaning": "Nóng, nhiệt",
     "strokes": 15,
-    "formula": "埶 (Trồng trọt) ＋ 灬 (Lửa nóng)",
-    "mnemonic": "Ngọn lửa đỏ rực phía dưới (灬) tỏa ra hơi nóng bừng bừng.",
-    "kun": "あつい",
-    "on": "—",
+    "on": "ネツ",
+    "kun": "あつ.い",
     "examples": [
       {
         "word": "熱い",
         "reading": "あつい",
         "vi": "Nóng"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "苦い",
-    "word": "苦い",
-    "kana": "にがい",
-    "hiragana": "にがい",
-    "meaning": "Đắng",
-    "shortMeaning": "Đắng",
-    "hv": "KHỔ",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
+    "char": "苦",
+    "hv": "Khổ",
+    "meaning": "Đắng, khổ sở",
     "strokes": 8,
-    "formula": "艹 (Cỏ cây) ＋ 古 (Cũ kỹ)",
-    "mnemonic": "Cây cỏ dại (艹) lâu năm (古) thường có vị đắng ngắt.",
-    "kun": "にがい",
-    "on": "—",
+    "on": "ク",
+    "kun": "くる.しい、-ぐる.しい、くる.しむ、くる.しめる、にが.い、にが.る",
     "examples": [
       {
         "word": "苦い",
         "reading": "にがい",
         "vi": "Đắng"
-      }
-    ]
-  },
-  {
-    "char": "苦しい",
-    "word": "苦しい",
-    "kana": "くるしい",
-    "hiragana": "くるしい",
-    "meaning": "Đau khổ, khó khăn",
-    "shortMeaning": "Đau khổ",
-    "hv": "KHỔ",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
-    "strokes": 8,
-    "formula": "苦 (Đắng cay) ＋ しい",
-    "mnemonic": "Cảm giác đau đớn, khó thở hoặc khốn khổ trong cuộc sống.",
-    "kun": "くるしい",
-    "on": "—",
-    "examples": [
+      },
       {
         "word": "苦しい",
         "reading": "くるしい",
         "vi": "Đau khổ, khó khăn"
+      },
+      {
+        "word": "苦手",
+        "reading": "にがて",
+        "vi": "Kém, yếu, không hợp, sợ"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Cây cỏ (艹) xưa cũ (古) tích tụ lâu ngày sắc thuốc uống rất Đắng (Khổ).",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "苦手",
-    "word": "苦手",
-    "kana": "にがて",
-    "hiragana": "にがて",
-    "meaning": "Kém, yếu, không hợp, sợ",
-    "shortMeaning": "Kém",
-    "hv": "KHỔ THỦ",
-    "lesson": "L4",
-    "lessonName": "Bài 4",
-    "strokes": 12,
-    "formula": "苦 (Đau khổ) ＋ 手 (Bàn tay)",
-    "mnemonic": "Bàn tay (手) thấy khổ sở (苦) khi phải làm việc mình yếu kém, không giỏi.",
-    "kun": "にがて",
-    "on": "—",
+    "char": "手",
+    "hv": "Thủ",
+    "meaning": "Tay",
+    "strokes": 4,
+    "on": "シュ、ズ",
+    "kun": "て、て-、-て、た-",
     "examples": [
       {
         "word": "苦手",
         "reading": "にがて",
         "vi": "Kém, yếu, không hợp, sợ"
       }
-    ]
+    ],
+    "formula": "Nét phẩy ＋ 2 nét ngang ＋ sổ cong móc",
+    "strokeGuide": "Phẩy ngắn trên ➔ ngang ngắn ➔ ngang dài ➔ sổ cong móc giữa.",
+    "mnemonic": "Hình bàn tay xòe ra năm ngón làm nên cơ nghiệp Thủ (手).",
+    "lesson": "L4",
+    "lessonName": "Bài 4"
   },
   {
-    "char": "紹介",
-    "word": "紹介",
-    "kana": "しょうかい",
-    "hiragana": "しょうかい",
-    "meaning": "Giới thiệu",
-    "shortMeaning": "Giới thiệu",
-    "hv": "THIỆU GIỚI",
-    "lesson": "SUPPLEMENT",
-    "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 15,
-    "formula": "紹 (Tơ 糸 + Triệu 召) ＋ 介 (Người đứng giữa)",
-    "mnemonic": "Sợi tơ (糸) kết nối lời mời (召), có người đứng giữa (介) làm cầu nối giới thiệu.",
-    "kun": "しょうかい",
-    "on": "—",
+    "char": "紹",
+    "hv": "Thiệu",
+    "meaning": "Giới thiệu, nối tiếp",
+    "strokes": 11,
+    "on": "ショウ",
+    "kun": "—",
     "examples": [
       {
         "word": "紹介",
         "reading": "しょうかい",
         "vi": "Giới thiệu"
       }
-    ]
-  },
-  {
-    "char": "一番目",
-    "word": "一番目",
-    "kana": "いちばんめ",
-    "hiragana": "いちばんめ",
-    "meaning": "Thứ nhất",
-    "shortMeaning": "Thứ nhất",
-    "hv": "NHẤT PHIÊN MỤC",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dùng sợi tơ (糸) kết nối và chiêu (召) mời người mới đến làm quen (Thiệu).",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 18,
-    "formula": "一 (Một) ＋ 番 (Thứ tự) ＋ 目 (Mục)",
-    "mnemonic": "Mục đầu tiên (一) trong thứ tự (番) được đánh dấu là vị trí thứ nhất (目).",
-    "kun": "いちばんめ",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "介",
+    "hv": "Giới",
+    "meaning": "Ở giữa, làm trung gian",
+    "strokes": 4,
+    "on": "カイ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "紹介",
+        "reading": "しょうかい",
+        "vi": "Giới thiệu"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hình người (人) đứng ở giữa làm cầu nối hai bên (Giới).",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "一",
+    "hv": "Nhất",
+    "meaning": "Một",
+    "strokes": 1,
+    "on": "イチ、イツ",
+    "kun": "ひと-、ひと.つ",
+    "examples": [
+      {
+        "word": "一番目",
+        "reading": "いちばんめ",
+        "vi": "Thứ nhất"
+      },
+      {
+        "word": "一番",
+        "reading": "いちばん",
+        "vi": "Nhất, số một"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "番",
+    "hv": "Phiên",
+    "meaning": "Lượt, số thứ tự",
+    "strokes": 12,
+    "on": "バン",
+    "kun": "つが.い",
+    "examples": [
+      {
+        "word": "一番目",
+        "reading": "いちばんめ",
+        "vi": "Thứ nhất"
+      },
+      {
+        "word": "一番",
+        "reading": "いちばん",
+        "vi": "Nhất, số một"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Phân chia (釆) từng thửa ruộng (田) theo số thứ tự (Phiên).",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "目",
+    "hv": "Mục",
+    "meaning": "Mắt, thứ tự",
+    "strokes": 5,
+    "on": "モク、ボク",
+    "kun": "め、-め、ま-",
     "examples": [
       {
         "word": "一番目",
         "reading": "いちばんめ",
         "vi": "Thứ nhất"
       }
-    ]
-  },
-  {
-    "char": "住所",
-    "word": "住所",
-    "kana": "じゅうしょ",
-    "hiragana": "じゅうしょ",
-    "meaning": "Địa chỉ",
-    "shortMeaning": "Địa chỉ",
-    "hv": "TRÚ SỞ",
+    ],
+    "formula": "Khung hình chữ nhật ＋ 2 nét ngang trong",
+    "strokeGuide": "Sổ trái ➔ gập ngang sổ xuống ➔ 2 nét ngang trong ➔ đóng đáy ngang.",
+    "mnemonic": "Hình vẽ tròng mắt có con ngươi tinh anh sáng Mục (目).",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 15,
-    "formula": "住 (Người 亻 + Chủ 主) ＋ 所 (Cửa 戶 + Rìu 斤)",
-    "mnemonic": "Nơi chốn (所) một người (亻) cư trú (住) chính là địa chỉ.",
-    "kun": "じゅうしょ",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "住",
+    "hv": "Trú",
+    "meaning": "Cư trú, sinh sống",
+    "strokes": 7,
+    "on": "ジュウ、ヂュウ、チュウ",
+    "kun": "す.む、す.まう、-ず.まい",
     "examples": [
       {
         "word": "住所",
         "reading": "じゅうしょ",
         "vi": "Địa chỉ"
       }
-    ]
-  },
-  {
-    "char": "姉妹",
-    "word": "姉妹",
-    "kana": "しまい",
-    "hiragana": "しまい",
-    "meaning": "Chị em",
-    "shortMeaning": "Chị em",
-    "hv": "TỶ MUỘI",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người (亻) làm chủ (主) nơi mình SINH SỐNG (Trú).",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 16,
-    "formula": "姉 (Chị gái) ＋ 妹 (Em gái)",
-    "mnemonic": "Hai chữ chỉ người nữ (女) ghép thành cặp chị gái và em gái.",
-    "kun": "しまい",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "所",
+    "hv": "Sở",
+    "meaning": "Nơi, chỗ",
+    "strokes": 8,
+    "on": "ショ",
+    "kun": "ところ、-ところ、どころ、とこ",
+    "examples": [
+      {
+        "word": "住所",
+        "reading": "じゅうしょ",
+        "vi": "Địa chỉ"
+      },
+      {
+        "word": "近所",
+        "reading": "きんじょ",
+        "vi": "Hàng xóm, lân cận"
+      }
+    ],
+    "formula": "戸 (Cánh cửa) ＋ 斤 (Cái rìu)",
+    "strokeGuide": "Bộ Hộ (戸 - 4 nét) bên trái ➔ bộ Cân (斤 - 4 nét cái rìu) bên phải.",
+    "mnemonic": "Cầm rìu (斤) đẽo cánh cửa (戸) dựng lên Nơi ở (所).",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "姉",
+    "hv": "Tỷ",
+    "meaning": "Chị gái",
+    "strokes": 8,
+    "on": "シ",
+    "kun": "あね、はは",
     "examples": [
       {
         "word": "姉妹",
         "reading": "しまい",
         "vi": "Chị em"
       }
-    ]
-  },
-  {
-    "char": "水族館",
-    "word": "水族館",
-    "kana": "すいぞくかん",
-    "hiragana": "すいぞくかん",
-    "meaning": "Thủy cung",
-    "shortMeaning": "Thủy cung",
-    "hv": "THỦY TỘC QUÁN",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người phụ nữ (女) quản lý việc chợ búa thành thị (市) là Chị gái.",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 31,
-    "formula": "水 (Nước) ＋ 族 (Tộc) ＋ 館 (Tòa nhà)",
-    "mnemonic": "Tòa nhà (館) nuôi các loài sinh vật (族) sống dưới nước (水) là thủy cung.",
-    "kun": "すいぞくかん",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "妹",
+    "hv": "Muội",
+    "meaning": "Em gái",
+    "strokes": 8,
+    "on": "マイ",
+    "kun": "いもうと",
+    "examples": [
+      {
+        "word": "姉妹",
+        "reading": "しまい",
+        "vi": "Chị em"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người con gái (女) còn non nớt chưa trưởng thành (未 - vị) là Em gái.",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "水",
+    "hv": "Thủy",
+    "meaning": "Nước",
+    "strokes": 4,
+    "on": "スイ",
+    "kun": "みず、みず-",
     "examples": [
       {
         "word": "水族館",
         "reading": "すいぞくかん",
         "vi": "Thủy cung"
       }
-    ]
-  },
-  {
-    "char": "成長",
-    "word": "成長",
-    "kana": "せいちょう",
-    "hiragana": "せいちょう",
-    "meaning": "Trưởng thành, phát triển",
-    "shortMeaning": "Trưởng thành",
-    "hv": "THÀNH TRƯỜNG",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dòng nước chảy róc rách uốn lượn qua các khe đá (Thủy).",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 14,
-    "formula": "成 (Thành) ＋ 長 (Dài, trưởng)",
-    "mnemonic": "Quá trình lớn lên và đạt đến trạng thái trưởng thành.",
-    "kun": "せいちょう",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "族",
+    "hv": "Tộc",
+    "meaning": "Gia tộc, nhóm",
+    "strokes": 11,
+    "on": "ゾク",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "水族館",
+        "reading": "すいぞくかん",
+        "vi": "Thủy cung"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dưới lá cờ (方) tập hợp những người cầm mũi tên (矢) cùng chung một Gia tộc.",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "館",
+    "hv": "Quán",
+    "meaning": "Tòa nhà, quán",
+    "strokes": 16,
+    "on": "カン",
+    "kun": "やかた、たて",
+    "examples": [
+      {
+        "word": "水族館",
+        "reading": "すいぞくかん",
+        "vi": "Thủy cung"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Nơi người ta ăn uống (飠 - thực) và nghỉ ngơi tại quan phủ (官) là Hội quán.",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "成",
+    "hv": "Thành",
+    "meaning": "Thành, trở nên",
+    "strokes": 6,
+    "on": "セイ、ジョウ",
+    "kun": "な.る、な.す、-な.す",
     "examples": [
       {
         "word": "成長",
         "reading": "せいちょう",
         "vi": "Trưởng thành, phát triển"
       }
-    ]
-  },
-  {
-    "char": "近所",
-    "word": "近所",
-    "kana": "きんじょ",
-    "hiragana": "きんじょ",
-    "meaning": "Hàng xóm, lân cận",
-    "shortMeaning": "Hàng xóm",
-    "hv": "CẬN SỞ",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dùng vũ khí (qua) rèn giũa để Hoàn thành việc lớn (Thành).",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 15,
-    "formula": "近 (Gần) ＋ 所 (Nơi chốn)",
-    "mnemonic": "Những nơi chốn (所) ở gần (近) nhà mình là khu lân cận.",
-    "kun": "きんじょ",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "長",
+    "hv": "Trường",
+    "meaning": "Dài, trưởng",
+    "strokes": 8,
+    "on": "チョウ",
+    "kun": "なが.い、おさ",
+    "examples": [
+      {
+        "word": "成長",
+        "reading": "せいちょう",
+        "vi": "Trưởng thành, phát triển"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Hình ảnh mái tóc dài phủ xuống và chiếc gậy chống của người lớn tuổi (Trường).",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "近",
+    "hv": "Cận",
+    "meaning": "Gần",
+    "strokes": 7,
+    "on": "キン、コン",
+    "kun": "ちか.い",
     "examples": [
       {
         "word": "近所",
         "reading": "きんじょ",
         "vi": "Hàng xóm, lân cận"
+      },
+      {
+        "word": "近い",
+        "reading": "ちかい",
+        "vi": "Gần"
+      },
+      {
+        "word": "最近",
+        "reading": "さいきん",
+        "vi": "Gần đây"
       }
-    ]
-  },
-  {
-    "char": "兄弟",
-    "word": "兄弟",
-    "kana": "きょうだい",
-    "hiragana": "きょうだい",
-    "meaning": "Anh em",
-    "shortMeaning": "Anh em",
-    "hv": "HUYNH ĐỆ",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Chiếc rìu (斤) đang đi (辶) tới rất GẦN (Cận).",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 12,
-    "formula": "兄 (Anh trai) ＋ 弟 (Em trai)",
-    "mnemonic": "Hai chữ chỉ người anh và người em, ghép lại thành anh em.",
-    "kun": "きょうだい",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "兄",
+    "hv": "Huynh",
+    "meaning": "Anh trai",
+    "strokes": 5,
+    "on": "ケイ、キョウ",
+    "kun": "あに",
     "examples": [
       {
         "word": "兄弟",
         "reading": "きょうだい",
         "vi": "Anh em"
       }
-    ]
-  },
-  {
-    "char": "近い",
-    "word": "近い",
-    "kana": "ちかい",
-    "hiragana": "ちかい",
-    "meaning": "Gần",
-    "shortMeaning": "Gần",
-    "hv": "CẬN",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Đứa trẻ có cái miệng to (口) biết nói điều hay và đôi chân (儿) vững chãi là người Anh.",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "弟",
+    "hv": "Đệ",
+    "meaning": "Em trai",
     "strokes": 7,
-    "formula": "斤 (Rìu) ＋ 辶 (Bước đi)",
-    "mnemonic": "Đi một quãng ngắn là đến nơi gần.",
-    "kun": "ちかい",
-    "on": "—",
+    "on": "テイ、ダイ、デ",
+    "kun": "おとうと",
     "examples": [
       {
-        "word": "近い",
-        "reading": "ちかい",
-        "vi": "Gần"
+        "word": "兄弟",
+        "reading": "きょうだい",
+        "vi": "Anh em"
       }
-    ]
-  },
-  {
-    "char": "一番",
-    "word": "一番",
-    "kana": "いちばん",
-    "hiragana": "いちばん",
-    "meaning": "Nhất, số một",
-    "shortMeaning": "Nhất",
-    "hv": "NHẤT PHIÊN",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dây quấn quanh cây cung (弓) của người Em trai.",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 13,
-    "formula": "一 (Một) ＋ 番 (Thứ tự)",
-    "mnemonic": "Vị trí số một trong thứ tự là đứng đầu, cao nhất.",
-    "kun": "いちばん",
-    "on": "—",
-    "examples": [
-      {
-        "word": "一番",
-        "reading": "いちばん",
-        "vi": "Nhất, số một"
-      }
-    ]
+    "sourceScope": "worksheet"
   },
   {
-    "char": "最近",
-    "word": "最近",
-    "kana": "さいきん",
-    "hiragana": "さいきん",
-    "meaning": "Gần đây",
-    "shortMeaning": "Gần đây",
-    "hv": "TỐI CẬN",
-    "lesson": "SUPPLEMENT",
-    "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 19,
-    "formula": "最 (Nhất, tối) ＋ 近 (Gần)",
-    "mnemonic": "Khoảng thời gian gần nhất với hiện tại là gần đây.",
-    "kun": "さいきん",
-    "on": "—",
+    "char": "最",
+    "hv": "Tối",
+    "meaning": "Nhất",
+    "strokes": 12,
+    "on": "サイ、シュ",
+    "kun": "もっと.も、つま",
     "examples": [
       {
         "word": "最近",
         "reading": "さいきん",
         "vi": "Gần đây"
       }
-    ]
-  },
-  {
-    "char": "部屋",
-    "word": "部屋",
-    "kana": "へや",
-    "hiragana": "へや",
-    "meaning": "Căn phòng",
-    "shortMeaning": "Căn phòng",
-    "hv": "BỘ ỐC",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Mặt trời (日) cầm giữ (取) lấy vị trí CAO NHẤT (Tối).",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 20,
-    "formula": "部 (Bộ phận) ＋ 屋 (Nhà)",
-    "mnemonic": "Một phần không gian được ngăn trong nhà là căn phòng.",
-    "kun": "へや",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "部",
+    "hv": "Bộ",
+    "meaning": "Bộ phận",
+    "strokes": 11,
+    "on": "ブ",
+    "kun": "-べ",
     "examples": [
       {
         "word": "部屋",
         "reading": "へや",
         "vi": "Căn phòng"
       }
-    ]
-  },
-  {
-    "char": "歌手",
-    "word": "歌手",
-    "kana": "かしゅ",
-    "hiragana": "かしゅ",
-    "meaning": "Ca sĩ",
-    "shortMeaning": "Ca sĩ",
-    "hv": "CA THỦ",
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Đứng (立) nói (口) tại ấp (阝) phân chia thành từng BỘ phận / căn phòng.",
     "lesson": "SUPPLEMENT",
     "lessonName": "Bổ sung • Phiếu",
-    "sourceScope": "worksheet",
-    "strokes": 18,
-    "formula": "歌 (Bài hát) ＋ 手 (Người thực hiện)",
-    "mnemonic": "Người (手) thể hiện bài hát (歌) là ca sĩ.",
-    "kun": "かしゅ",
-    "on": "—",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "屋",
+    "hv": "Ốc",
+    "meaning": "Nhà, cửa hàng",
+    "strokes": 9,
+    "on": "オク",
+    "kun": "や",
+    "examples": [
+      {
+        "word": "部屋",
+        "reading": "へや",
+        "vi": "Căn phòng"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Ngôi nhà có mái che (尸) nơi người ta đến (至) để ở hoặc buôn bán (Ốc).",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "歌",
+    "hv": "Ca",
+    "meaning": "Bài hát, hát",
+    "strokes": 14,
+    "on": "カ",
+    "kun": "うた、うた.う",
     "examples": [
       {
         "word": "歌手",
         "reading": "かしゅ",
         "vi": "Ca sĩ"
       }
-    ]
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người ta mở miệng liên hồi (哥) thở ra hơi (欠) để cất tiếng Hát (Ca).",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
+  },
+  {
+    "char": "手",
+    "hv": "Thủ",
+    "meaning": "Tay",
+    "strokes": 4,
+    "on": "シュ、ズ",
+    "kun": "て、て-、-て、た-",
+    "examples": [
+      {
+        "word": "歌手",
+        "reading": "かしゅ",
+        "vi": "Ca sĩ"
+      }
+    ],
+    "formula": "Nét phẩy ＋ 2 nét ngang ＋ sổ cong móc",
+    "strokeGuide": "Phẩy ngắn trên ➔ ngang ngắn ➔ ngang dài ➔ sổ cong móc giữa.",
+    "mnemonic": "Hình bàn tay xòe ra năm ngón làm nên cơ nghiệp Thủ (手).",
+    "lesson": "SUPPLEMENT",
+    "lessonName": "Bổ sung • Phiếu",
+    "sourceScope": "worksheet"
   }
 ],
     part1Data: [

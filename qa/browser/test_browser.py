@@ -1246,7 +1246,10 @@ class StudyFlows(unittest.TestCase):
 
     def test_a2_2_review_canonical_content_supplements_and_restore(self):
         self.go('tests/On_Tap_Mini_Test_A2_2_1_4.html')
-        self.assertEqual(self.page.evaluate('rawKanji.length'), 62)
+        self.assertEqual(self.page.evaluate('rawKanji.length'), 77)
+        self.assertTrue(self.page.evaluate(r"""() => rawKanji.every(item =>
+            /^[\u3400-\u4dbf\u4e00-\u9fff]$/u.test(item.char))
+            && new Set(rawKanji.map(item => `${item.lesson}:${item.char}`)).size === rawKanji.length"""))
         self.assertEqual(self.page.evaluate('rawVocab.length'), 81)
         self.page.locator('button[onclick*="tab-theory"]').click()
         self.assertEqual(self.page.locator('.review-grammar-section').count(), 15)
@@ -1257,8 +1260,13 @@ class StudyFlows(unittest.TestCase):
         self.page.locator('#vocabContainer .sound-btn').first.click()
         self.assertTrue(self.page.evaluate("__spoken.at(-1).length > 0"))
         self.page.evaluate("switchTab('tab-kanji')")
-        self.page.locator('#kanjiFilterGroup button[onclick*="SUPPLEMENT"]').click()
-        self.assertEqual(self.page.locator('#kanjiContainer .kanji-card').count(), 13)
+        for scope, count in [('ALL', 77), ('L1', 15), ('L2', 12), ('L3', 19), ('L4', 9), ('SUPPLEMENT', 22)]:
+            self.page.locator(f'#kanjiFilterGroup button[onclick*="\'{scope}\'"]').click()
+            self.assertEqual(self.page.locator('#kanjiContainer .kanji-card').count(), count)
+            expected_chars = self.page.evaluate("""scope => rawKanji
+                .filter(item => scope === 'ALL' || item.lesson === scope).map(item => item.char)""", scope)
+            self.assertEqual(self.page.locator('#kanjiContainer .kanji-char-box').all_text_contents(), expected_chars)
+            self.assertEqual(self.page.locator('#quizletKanjiCount').inner_text(), str(count))
         self.assertIn('紹介', self.page.locator('#kanjiContainer').inner_text())
         self.assertIn('歌手', self.page.locator('#kanjiContainer').inner_text())
         self.page.evaluate("""() => {
@@ -1269,7 +1277,10 @@ class StudyFlows(unittest.TestCase):
             });
             copyKanjiQuizletTabFormat();
         }""")
-        self.assertEqual(len(self.page.evaluate('__copied.trim().split("\\n")')), 13)
+        copied_lines = self.page.evaluate('__copied.trim().split("\\n")')
+        self.assertEqual(len(copied_lines), 22)
+        self.assertEqual([line.split('\t')[0] for line in copied_lines], expected_chars)
+        self.assertTrue(all('On:' in line and 'Kun:' in line and 'Ví dụ:' in line for line in copied_lines))
 
         for tab in ['tab-theory', 'tab-vocab', 'tab-kanji', 'tab-quiz', 'tab-kana', 'tab-cheat']:
             self.page.evaluate(f"switchTab('{tab}')")
@@ -1540,8 +1551,8 @@ class StudyFlows(unittest.TestCase):
         self.assertEqual(self.page.evaluate('typeof gradeKanaLesson'), 'undefined')
         for selector in [
             'link[href$="kana-review-practice.css?v=5"]',
-            'script[src$="mini-test-a2-2-1-4.js?v=6"]',
-            'script[src$="mini_a2_2_1_4_data.js?v=4"]',
+            'script[src$="mini-test-a2-2-1-4.js?v=7"]',
+            'script[src$="mini_a2_2_1_4_data.js?v=5"]',
         ]:
             self.assertEqual(self.page.locator(selector).count(), 1)
         self.assertEqual(self.page.locator('.kana-review-title').inner_text(), 'Luyện viết câu tiếng Nhật')
@@ -2618,7 +2629,7 @@ class StudyFlows(unittest.TestCase):
         self.assertEqual(self.page.url, self.base + 'the_y_chi.html')
         self.go('Tong_Hop_Ngu_Phap_Marugoto_A1_A2.html')
         self.page.locator('#btnTabVerbLab').click()
-        self.assertEqual(self.page.locator('.morph-grid > .morph-cell').count(), 8)
+        self.assertEqual(self.page.locator('.morph-grid > .morph-cell').count(), 9)
         self.assertEqual(self.page.locator('.morph-grid #mVolitional').count(), 1)
         self.page.evaluate('() => {window.__spoken=[];window.speakText=text=>__spoken.push(String(text));}')
         pills = self.page.locator('#verbPickerRow .verb-select-pill')
@@ -2653,6 +2664,41 @@ class StudyFlows(unittest.TestCase):
         self.page.locator('#tabVerbLabView a[href="the_y_chi.html"]').click()
         self.page.clock.run_for(400)
         self.assertEqual(self.page.url, self.base + 'the_y_chi.html')
+
+    def test_potential_navigation_search_and_shared_verb_lab(self):
+        self.go('index.html')
+        self.page.locator('#hubSearchInput').fill('the kha nang')
+        self.page.clock.run_for(200)
+        card = self.page.locator('.hub-card:visible')
+        self.assertEqual(card.count(), 1)
+        card.locator('a[href="the_kha_nang.html"]').click()
+        self.page.clock.run_for(400)
+        self.assertEqual(self.page.url, self.base + 'the_kha_nang.html')
+        self.assertIn('active-hub', self.page.locator('#hubBtnForms').get_attribute('class').split())
+        self.page.locator('#hubBtnForms').click()
+        self.assertEqual(self.page.locator('#formsDropdownMenu a.active[href$="the_kha_nang.html"]').count(), 1)
+        self.go('Tong_Hop_Ngu_Phap_Marugoto_A1_A2.html')
+        self.page.locator('#btnTabVerbLab').click()
+        self.page.evaluate('() => {window.__spoken=[];window.speakText=text=>__spoken.push(text);}')
+        expected = [
+            ('食べられる', 'たべられる'), ('飲める', 'のめる'), ('行ける', 'いける'),
+            ('来られる (こられる)', 'こられる'), ('できる', 'できる'), ('買える', 'かえる'),
+            ('待てる', 'まてる'), ('読める', 'よめる'), ('話せる', 'はなせる'),
+            ('見られる', 'みられる'), ('帰れる', 'かえれる'), ('会える', 'あえる'),
+            ('作れる', 'つくれる'), ('寝られる', 'ねられる'), ('起きられる', 'おきられる'),
+        ]
+        pills = self.page.locator('#verbPickerRow .verb-select-pill')
+        self.assertEqual(pills.count(), len(expected))
+        for index, (kanji, kana) in enumerate(expected):
+            with self.subTest(verb=index):
+                pills.nth(index).click()
+                self.assertEqual(self.page.locator('#mPotential').inner_text(), kanji)
+                self.assertEqual(self.page.locator('#mPotential').get_attribute('data-kana'), kana)
+                self.page.get_by_role('button', name='Nghe thể khả năng', exact=True).click()
+                self.assertEqual(self.page.evaluate('__spoken.at(-1)'), kana)
+        self.page.locator('#tabVerbLabView a[href="the_kha_nang.html"]').click()
+        self.page.clock.run_for(400)
+        self.assertEqual(self.page.url, self.base + 'the_kha_nang.html')
 
 
 if __name__ == "__main__":

@@ -7,11 +7,13 @@ The checked-in snapshot makes ordinary builds independent of the network.
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from functools import lru_cache
+from importlib import import_module
 import json
 from pathlib import Path
 import re
 from urllib.parse import quote
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
 CHARACTER = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
@@ -229,6 +231,21 @@ def glossary():
             for char, hv, meaning in (line.split("|") for line in GLOSSES.strip().splitlines())}
 
 
+@lru_cache(maxsize=1)
+def writing_notes():
+    notes = {}
+    existing = json.loads((ROOT / "data/source/kanji_extracted.json").read_text(encoding="utf-8"))
+    for item in existing:
+        notes.setdefault(item["char"], {key: item.get(key, "") for key in ("formula", "strokeGuide", "mnemonic")})
+    for topic in range(1, 10):
+        module = import_module(f"scripts.a2_2.topic_{topic:02}")
+        for name in vars(module):
+            if name.endswith("_KANJI_CARDS"):
+                for item in getattr(module, name):
+                    notes.setdefault(item["char"], {key: item.get(key, "") for key in ("formula", "strokeGuide", "mnemonic")})
+    return notes
+
+
 def cards_for_words(words, root=None):
     root = Path(root) if root else ROOT
     snapshot = json.loads((root / SNAPSHOT).read_text(encoding="utf-8"))["characters"]
@@ -246,6 +263,7 @@ def cards_for_words(words, root=None):
                     "on": "、".join(reference["on_readings"]) or "—",
                     "kun": "、".join(reference["kun_readings"]) or "—",
                     "examples": [], "formula": "", "strokeGuide": "", "mnemonic": "",
+                    **writing_notes().get(char, {}),
                 }
             example = {"word": word["word"], "reading": word["kana"], "vi": word["mean"]}
             if example not in cards[char]["examples"]:
@@ -265,7 +283,8 @@ def refresh_snapshot():
         raise ValueError(f"Missing Vietnamese character glosses: {''.join(sorted(missing))}")
 
     def fetch(char):
-        with urlopen("https://kanjiapi.dev/v1/kanji/" + quote(char), timeout=30) as response:
+        request = Request("https://kanjiapi.dev/v1/kanji/" + quote(char), headers={"User-Agent": "Mozilla/5.0"})
+        with urlopen(request, timeout=30) as response:
             item = json.load(response)
         if item.get("kanji") != char or not isinstance(item.get("stroke_count"), int):
             raise ValueError(f"Invalid dictionary response: {char}")

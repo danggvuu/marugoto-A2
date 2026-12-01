@@ -1,0 +1,23 @@
+/* Reuse the existing verb-form page layout. */
+.potential-page .vol-container select {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--vol-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--vol-ink);
+    font: inherit;
+}
+.potential-page #potVerbSelect { display: block; width: 100%; margin: 8px 0 18px; }
+.potential-page .pot-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.potential-page .pot-result-grid > div { min-width: 0; padding: 12px 16px; border: 1px solid var(--vol-border); border-radius: 10px; }
+.potential-page .pot-result-grid h4 { margin: 0; color: var(--vol-muted); font-size: .86rem; }
+.potential-page .pot-result-grid p { margin: 8px 0 0; }
+.potential-page .vol-card { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+    .potential-page .pot-result-grid { grid-template-columns: minmax(0, 1fr); }
+    .potential-page .vol-practice-toolbar label { width: 100%; }
+    .potential-page .vol-practice-toolbar select { flex: 1 1 160px; min-width: 0; }
+}

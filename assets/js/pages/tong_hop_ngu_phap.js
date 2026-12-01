@@ -382,6 +382,12 @@ function updateVerbLabDisplay(idx) {
     document.getElementById('mVolitional').dataset.kana = v.id === 'kuru' ? 'こよう'
         : v.id === 'suru' ? 'しよう'
         : v.kana.slice(0, -1) + (v.group.startsWith('Nhóm 2') ? 'よう' : volitionalEndings[v.kana.slice(-1)]);
+    const potentialEndings = { 'う': 'える', 'く': 'ける', 'ぐ': 'げる', 'す': 'せる', 'つ': 'てる', 'ぬ': 'ねる', 'ぶ': 'べる', 'む': 'める', 'る': 'れる' };
+    const potentialSuffix = v.group.startsWith('Nhóm 2') ? 'られる' : potentialEndings[v.kana.slice(-1)];
+    document.getElementById('mPotential').textContent = v.id === 'kuru' ? '来られる (こられる)'
+        : v.id === 'suru' ? 'できる' : v.kanji.slice(0, -1) + potentialSuffix;
+    document.getElementById('mPotential').dataset.kana = v.id === 'kuru' ? 'こられる'
+        : v.id === 'suru' ? 'できる' : v.kana.slice(0, -1) + potentialSuffix;
 
     document.getElementById('mExJp').innerHTML = v.exRuby || v.ex;
     document.getElementById('mExVi').textContent = v.exVi;

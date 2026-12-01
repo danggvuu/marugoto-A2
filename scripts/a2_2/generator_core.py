@@ -238,25 +238,22 @@ def build_lesson_html(
 
     kanji_cards_html = []
     for k in kanji_cards:
-        if "word" in k:
-            long_class = " char-long" if len(k["word"]) >= 4 else ""
-            kanji_cards_html.append(f'''        <div class="kanji-detail-card">
-            <div class="kanji-big-char{long_class}" lang="ja">{k["word"]}</div>
+        if len(k.get("char", "")) != 1:
+            raise ValueError("Kanji study cards must contain exactly one character")
+        examples = "".join(
+            f'<li><span lang="ja">{escape(ex["word"])} ({escape(ex["reading"])})</span>: {escape(ex["vi"])}</li>'
+            for ex in k["examples"]
+        )
+        kanji_cards_html.append(f'''        <div class="kanji-detail-card" data-kanji="{k["char"]}">
+            <div class="kanji-big-char" lang="ja">{k["char"]}</div>
             <div class="kanji-info">
-                <div class="kanji-hv-title" lang="ja">{k["kana"]}</div>
-                <div class="kanji-readings">{k["mean"]}</div>
+                <div class="kanji-hv-title">{escape(k["hv"])} <span class="kanji-strokes-badge">{k["strokes"]} nét</span></div>
+                <p>{escape(k["meaning"])}</p>
+                <div class="kanji-readings"><strong>On (âm Hán):</strong> <span lang="ja">{escape(k["on"])}</span><br>
+                    <strong>Kun (âm Nhật):</strong> <span lang="ja">{escape(k["kun"])}</span></div>
+                <strong>Từ ví dụ trong bài:</strong><ul>{examples}</ul>
             </div>
         </div>''')
-        else:
-            kanji_cards_html.append(f'''        <div class="kanji-detail-card">
-                <div class="kanji-big-char">{k["char"]}</div>
-                <div class="kanji-info">
-                    <div class="kanji-hv-title">{k["hv"]} <span class="kanji-strokes-badge">{k["strokes"]} nét</span></div>
-                    <div class="kanji-readings"><strong>Kun:</strong> {k["kun"]}<br>
-                        <strong>On:</strong> {k["on"]}<br><strong>Từ ví dụ:</strong> {k["ex"]}</div>
-                    <div class="kanji-mnemonic">💡 Mẹo nhớ: {k["mnemonic"]}</div>
-                </div>
-            </div>''')
     kanji_html = "\n".join(kanji_cards_html)
 
     if section_links:
@@ -339,7 +336,7 @@ def build_lesson_html(
             </div>
             <div class="stat-card">
                 <div class="stat-number">{kanji_count}</div>
-                <div class="stat-label">Từ Kanji trong bài</div>
+                <div class="stat-label">Chữ Kanji riêng lẻ</div>
             </div>
             <div class="stat-card">
                 <div class="stat-number">{quiz_count}</div>
@@ -407,9 +404,11 @@ def build_lesson_html(
 {sentence_section}    <!-- Kanji Section -->
     <section class="content-section" id="sec-kanji">
         <div class="section-header">
-            <h2 class="section-title"><span>⛩️</span> Từ Kanji trong Rikai Bài {lesson_num} ({kanji_count} mục)</h2>
-            <span class="section-tag">Danh sách Japan Foundation</span>
+            <h2 class="section-title"><span>⛩️</span> Từng chữ Kanji trong Rikai Bài {lesson_num} ({kanji_count} chữ)</h2>
+            <span class="section-tag">Chữ đơn · On / Kun</span>
         </div>
+        <p>Học từng chữ trước, sau đó đọc từ ví dụ. On thường viết bằng katakana, Kun bằng hiragana; dấu chấm phân cách phần đuôi kana (ví dụ あつ.い → 暑い). Dấu — nghĩa là từ điển không liệt kê âm đó. Cách đọc của cả từ có thể có biến âm hoặc cách đọc đặc biệt; không ghép âm máy móc.</p>
+        <p class="kanji-source">Từ ví dụ: Japan Foundation. Âm đọc và số nét: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
         <div class="kanji-grid">
 {kanji_html}
         </div>

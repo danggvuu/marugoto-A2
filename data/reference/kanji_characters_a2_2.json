@@ -1,0 +1,2226 @@
+{
+  "source": "KANJIDIC, Electronic Dictionary Research and Development Group, via kanjiapi.dev",
+  "sourceUrl": "https://kanjiapi.dev/v1/kanji/{character}",
+  "licenseUrl": "https://www.edrdg.org/edrdg/licence.html",
+  "license": "CC BY-SA 4.0 (dictionary readings and stroke counts)",
+  "checkedAt": "2026-12-01",
+  "characters": {
+    "一": {
+      "stroke_count": 1,
+      "on_readings": [
+        "イチ",
+        "イツ"
+      ],
+      "kun_readings": [
+        "ひと-",
+        "ひと.つ"
+      ]
+    },
+    "上": {
+      "stroke_count": 3,
+      "on_readings": [
+        "ジョウ",
+        "ショウ",
+        "シャン"
+      ],
+      "kun_readings": [
+        "うえ",
+        "-うえ",
+        "うわ-",
+        "かみ",
+        "あ.げる",
+        "-あ.げる",
+        "あ.がる",
+        "-あ.がる",
+        "あ.がり",
+        "-あ.がり",
+        "のぼ.る",
+        "のぼ.り",
+        "のぼ.せる",
+        "のぼ.す",
+        "たてまつ.る"
+      ]
+    },
+    "不": {
+      "stroke_count": 4,
+      "on_readings": [
+        "フ",
+        "ブ"
+      ],
+      "kun_readings": []
+    },
+    "世": {
+      "stroke_count": 5,
+      "on_readings": [
+        "セイ",
+        "セ",
+        "ソウ"
+      ],
+      "kun_readings": [
+        "よ"
+      ]
+    },
+    "両": {
+      "stroke_count": 6,
+      "on_readings": [
+        "リョウ"
+      ],
+      "kun_readings": [
+        "てる",
+        "ふたつ"
+      ]
+    },
+    "中": {
+      "stroke_count": 4,
+      "on_readings": [
+        "チュウ"
+      ],
+      "kun_readings": [
+        "なか",
+        "うち",
+        "あた.る"
+      ]
+    },
+    "乳": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ニュウ"
+      ],
+      "kun_readings": [
+        "ちち",
+        "ち"
+      ]
+    },
+    "予": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ヨ",
+        "シャ"
+      ],
+      "kun_readings": [
+        "あらかじ.め"
+      ]
+    },
+    "事": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ジ",
+        "ズ"
+      ],
+      "kun_readings": [
+        "こと",
+        "つか.う",
+        "つか.える"
+      ]
+    },
+    "京": {
+      "stroke_count": 8,
+      "on_readings": [
+        "キョウ",
+        "ケイ",
+        "キン"
+      ],
+      "kun_readings": [
+        "みやこ"
+      ]
+    },
+    "人": {
+      "stroke_count": 2,
+      "on_readings": [
+        "ジン",
+        "ニン"
+      ],
+      "kun_readings": [
+        "ひと",
+        "-り",
+        "-と"
+      ]
+    },
+    "介": {
+      "stroke_count": 4,
+      "on_readings": [
+        "カイ"
+      ],
+      "kun_readings": []
+    },
+    "仏": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ブツ",
+        "フツ"
+      ],
+      "kun_readings": [
+        "ほとけ"
+      ]
+    },
+    "付": {
+      "stroke_count": 5,
+      "on_readings": [
+        "フ"
+      ],
+      "kun_readings": [
+        "つ.ける",
+        "-つ.ける",
+        "-づ.ける",
+        "つ.け",
+        "つ.け-",
+        "-つ.け",
+        "-づ.け",
+        "-づけ",
+        "つ.く",
+        "-づ.く",
+        "つ.き",
+        "-つ.き",
+        "-つき",
+        "-づ.き",
+        "-づき"
+      ]
+    },
+    "会": {
+      "stroke_count": 6,
+      "on_readings": [
+        "カイ",
+        "エ"
+      ],
+      "kun_readings": [
+        "あ.う",
+        "あ.わせる",
+        "あつ.まる"
+      ]
+    },
+    "低": {
+      "stroke_count": 7,
+      "on_readings": [
+        "テイ"
+      ],
+      "kun_readings": [
+        "ひく.い",
+        "ひく.める",
+        "ひく.まる"
+      ]
+    },
+    "住": {
+      "stroke_count": 7,
+      "on_readings": [
+        "ジュウ",
+        "ヂュウ",
+        "チュウ"
+      ],
+      "kun_readings": [
+        "す.む",
+        "す.まう",
+        "-ず.まい"
+      ]
+    },
+    "作": {
+      "stroke_count": 7,
+      "on_readings": [
+        "サク",
+        "サ"
+      ],
+      "kun_readings": [
+        "つく.る",
+        "つく.り",
+        "-づく.り"
+      ]
+    },
+    "便": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ベン",
+        "ビン"
+      ],
+      "kun_readings": [
+        "たよ.り"
+      ]
+    },
+    "働": {
+      "stroke_count": 13,
+      "on_readings": [
+        "ドウ"
+      ],
+      "kun_readings": [
+        "はたら.く"
+      ]
+    },
+    "兄": {
+      "stroke_count": 5,
+      "on_readings": [
+        "ケイ",
+        "キョウ"
+      ],
+      "kun_readings": [
+        "あに"
+      ]
+    },
+    "光": {
+      "stroke_count": 6,
+      "on_readings": [
+        "コウ"
+      ],
+      "kun_readings": [
+        "ひか.る",
+        "ひかり"
+      ]
+    },
+    "入": {
+      "stroke_count": 2,
+      "on_readings": [
+        "ニュウ",
+        "ジュ"
+      ],
+      "kun_readings": [
+        "い.る",
+        "-い.る",
+        "-い.り",
+        "い.れる",
+        "-い.れ",
+        "はい.る"
+      ]
+    },
+    "全": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ゼン"
+      ],
+      "kun_readings": [
+        "まった.く",
+        "すべ.て"
+      ]
+    },
+    "具": {
+      "stroke_count": 8,
+      "on_readings": [
+        "グ"
+      ],
+      "kun_readings": [
+        "そな.える",
+        "つぶさ.に"
+      ]
+    },
+    "冷": {
+      "stroke_count": 7,
+      "on_readings": [
+        "レイ"
+      ],
+      "kun_readings": [
+        "つめ.たい",
+        "ひ.える",
+        "ひ.や",
+        "ひ.ややか",
+        "ひ.やす",
+        "ひ.やかす",
+        "さ.める",
+        "さ.ます"
+      ]
+    },
+    "出": {
+      "stroke_count": 5,
+      "on_readings": [
+        "シュツ",
+        "スイ"
+      ],
+      "kun_readings": [
+        "で.る",
+        "-で",
+        "だ.す",
+        "-だ.す",
+        "い.でる",
+        "い.だす"
+      ]
+    },
+    "別": {
+      "stroke_count": 7,
+      "on_readings": [
+        "ベツ"
+      ],
+      "kun_readings": [
+        "わか.れる",
+        "わ.ける"
+      ]
+    },
+    "利": {
+      "stroke_count": 7,
+      "on_readings": [
+        "リ"
+      ],
+      "kun_readings": [
+        "き.く"
+      ]
+    },
+    "前": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ゼン"
+      ],
+      "kun_readings": [
+        "まえ",
+        "-まえ"
+      ]
+    },
+    "加": {
+      "stroke_count": 5,
+      "on_readings": [
+        "カ"
+      ],
+      "kun_readings": [
+        "くわ.える",
+        "くわ.わる"
+      ]
+    },
+    "動": {
+      "stroke_count": 11,
+      "on_readings": [
+        "ドウ"
+      ],
+      "kun_readings": [
+        "うご.く",
+        "うご.かす"
+      ]
+    },
+    "卒": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ソツ",
+        "シュツ"
+      ],
+      "kun_readings": [
+        "そっ.する",
+        "お.える",
+        "お.わる",
+        "ついに",
+        "にわか"
+      ]
+    },
+    "博": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ハク",
+        "バク"
+      ],
+      "kun_readings": []
+    },
+    "参": {
+      "stroke_count": 8,
+      "on_readings": [
+        "サン",
+        "シン"
+      ],
+      "kun_readings": [
+        "まい.る",
+        "まい-",
+        "まじわる",
+        "みつ"
+      ]
+    },
+    "受": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ジュ"
+      ],
+      "kun_readings": [
+        "う.ける",
+        "-う.け",
+        "う.かる"
+      ]
+    },
+    "史": {
+      "stroke_count": 5,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": []
+    },
+    "合": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ゴウ",
+        "ガッ",
+        "カッ"
+      ],
+      "kun_readings": [
+        "あ.う",
+        "-あ.う",
+        "あ.い",
+        "あい-",
+        "-あ.い",
+        "-あい",
+        "あ.わす",
+        "あ.わせる",
+        "-あ.わせる"
+      ]
+    },
+    "同": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ドウ"
+      ],
+      "kun_readings": [
+        "おな.じ"
+      ]
+    },
+    "名": {
+      "stroke_count": 6,
+      "on_readings": [
+        "メイ",
+        "ミョウ"
+      ],
+      "kun_readings": [
+        "な",
+        "-な"
+      ]
+    },
+    "味": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ミ"
+      ],
+      "kun_readings": [
+        "あじ",
+        "あじ.わう"
+      ]
+    },
+    "和": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ワ",
+        "オ",
+        "カ"
+      ],
+      "kun_readings": [
+        "やわ.らぐ",
+        "やわ.らげる",
+        "なご.む",
+        "なご.やか",
+        "あ.える"
+      ]
+    },
+    "品": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ヒン",
+        "ホン"
+      ],
+      "kun_readings": [
+        "しな"
+      ]
+    },
+    "員": {
+      "stroke_count": 10,
+      "on_readings": [
+        "イン"
+      ],
+      "kun_readings": []
+    },
+    "商": {
+      "stroke_count": 11,
+      "on_readings": [
+        "ショウ"
+      ],
+      "kun_readings": [
+        "あきな.う"
+      ]
+    },
+    "問": {
+      "stroke_count": 11,
+      "on_readings": [
+        "モン"
+      ],
+      "kun_readings": [
+        "と.う",
+        "と.い",
+        "とん"
+      ]
+    },
+    "喜": {
+      "stroke_count": 12,
+      "on_readings": [
+        "キ"
+      ],
+      "kun_readings": [
+        "よろこ.ぶ",
+        "よろこ.ばす"
+      ]
+    },
+    "国": {
+      "stroke_count": 8,
+      "on_readings": [
+        "コク"
+      ],
+      "kun_readings": [
+        "くに"
+      ]
+    },
+    "地": {
+      "stroke_count": 6,
+      "on_readings": [
+        "チ",
+        "ジ"
+      ],
+      "kun_readings": []
+    },
+    "場": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ジョウ",
+        "チョウ"
+      ],
+      "kun_readings": [
+        "ば"
+      ]
+    },
+    "塩": {
+      "stroke_count": 13,
+      "on_readings": [
+        "エン"
+      ],
+      "kun_readings": [
+        "しお"
+      ]
+    },
+    "売": {
+      "stroke_count": 7,
+      "on_readings": [
+        "バイ"
+      ],
+      "kun_readings": [
+        "う.る",
+        "う.れる"
+      ]
+    },
+    "変": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ヘン"
+      ],
+      "kun_readings": [
+        "か.わる",
+        "か.わり",
+        "か.える"
+      ]
+    },
+    "大": {
+      "stroke_count": 3,
+      "on_readings": [
+        "ダイ",
+        "タイ"
+      ],
+      "kun_readings": [
+        "おお-",
+        "おお.きい",
+        "-おお.いに"
+      ]
+    },
+    "夫": {
+      "stroke_count": 4,
+      "on_readings": [
+        "フ",
+        "フウ",
+        "ブ"
+      ],
+      "kun_readings": [
+        "おっと",
+        "それ"
+      ]
+    },
+    "女": {
+      "stroke_count": 3,
+      "on_readings": [
+        "ジョ",
+        "ニョ",
+        "ニョウ"
+      ],
+      "kun_readings": [
+        "おんな",
+        "め"
+      ]
+    },
+    "妹": {
+      "stroke_count": 8,
+      "on_readings": [
+        "マイ"
+      ],
+      "kun_readings": [
+        "いもうと"
+      ]
+    },
+    "妻": {
+      "stroke_count": 8,
+      "on_readings": [
+        "サイ"
+      ],
+      "kun_readings": [
+        "つま"
+      ]
+    },
+    "姉": {
+      "stroke_count": 8,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "あね",
+        "はは"
+      ]
+    },
+    "始": {
+      "stroke_count": 8,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "はじ.める",
+        "-はじ.める",
+        "はじ.まる"
+      ]
+    },
+    "子": {
+      "stroke_count": 3,
+      "on_readings": [
+        "シ",
+        "ス",
+        "ツ"
+      ],
+      "kun_readings": [
+        "こ",
+        "-こ",
+        "ね"
+      ]
+    },
+    "学": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ガク"
+      ],
+      "kun_readings": [
+        "まな.ぶ"
+      ]
+    },
+    "安": {
+      "stroke_count": 6,
+      "on_readings": [
+        "アン"
+      ],
+      "kun_readings": [
+        "やす.い",
+        "やす.まる",
+        "やす",
+        "やす.らか"
+      ]
+    },
+    "客": {
+      "stroke_count": 9,
+      "on_readings": [
+        "キャク",
+        "カク"
+      ],
+      "kun_readings": []
+    },
+    "室": {
+      "stroke_count": 9,
+      "on_readings": [
+        "シツ"
+      ],
+      "kun_readings": [
+        "むろ"
+      ]
+    },
+    "家": {
+      "stroke_count": 10,
+      "on_readings": [
+        "カ",
+        "ケ"
+      ],
+      "kun_readings": [
+        "いえ",
+        "や",
+        "うち"
+      ]
+    },
+    "寒": {
+      "stroke_count": 12,
+      "on_readings": [
+        "カン"
+      ],
+      "kun_readings": [
+        "さむ.い"
+      ]
+    },
+    "寝": {
+      "stroke_count": 13,
+      "on_readings": [
+        "シン"
+      ],
+      "kun_readings": [
+        "ね.る",
+        "ね.かす",
+        "い.ぬ",
+        "みたまや",
+        "や.める"
+      ]
+    },
+    "寺": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ジ"
+      ],
+      "kun_readings": [
+        "てら"
+      ]
+    },
+    "屋": {
+      "stroke_count": 9,
+      "on_readings": [
+        "オク"
+      ],
+      "kun_readings": [
+        "や"
+      ]
+    },
+    "島": {
+      "stroke_count": 10,
+      "on_readings": [
+        "トウ"
+      ],
+      "kun_readings": [
+        "しま"
+      ]
+    },
+    "己": {
+      "stroke_count": 3,
+      "on_readings": [
+        "コ",
+        "キ"
+      ],
+      "kun_readings": [
+        "おのれ",
+        "つちのと",
+        "な"
+      ]
+    },
+    "市": {
+      "stroke_count": 5,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "いち"
+      ]
+    },
+    "帰": {
+      "stroke_count": 10,
+      "on_readings": [
+        "キ"
+      ],
+      "kun_readings": [
+        "かえ.る",
+        "かえ.す",
+        "おく.る",
+        "とつ.ぐ"
+      ]
+    },
+    "年": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ネン"
+      ],
+      "kun_readings": [
+        "とし"
+      ]
+    },
+    "幸": {
+      "stroke_count": 8,
+      "on_readings": [
+        "コウ"
+      ],
+      "kun_readings": [
+        "さいわ.い",
+        "さち",
+        "しあわ.せ"
+      ]
+    },
+    "広": {
+      "stroke_count": 5,
+      "on_readings": [
+        "コウ"
+      ],
+      "kun_readings": [
+        "ひろ.い",
+        "ひろ.まる",
+        "ひろ.める",
+        "ひろ.がる",
+        "ひろ.げる"
+      ]
+    },
+    "店": {
+      "stroke_count": 8,
+      "on_readings": [
+        "テン"
+      ],
+      "kun_readings": [
+        "みせ",
+        "たな"
+      ]
+    },
+    "度": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ド",
+        "ト",
+        "タク"
+      ],
+      "kun_readings": [
+        "たび",
+        "-た.い"
+      ]
+    },
+    "式": {
+      "stroke_count": 6,
+      "on_readings": [
+        "シキ"
+      ],
+      "kun_readings": []
+    },
+    "弟": {
+      "stroke_count": 7,
+      "on_readings": [
+        "テイ",
+        "ダイ",
+        "デ"
+      ],
+      "kun_readings": [
+        "おとうと"
+      ]
+    },
+    "心": {
+      "stroke_count": 4,
+      "on_readings": [
+        "シン"
+      ],
+      "kun_readings": [
+        "こころ",
+        "-ごころ"
+      ]
+    },
+    "必": {
+      "stroke_count": 5,
+      "on_readings": [
+        "ヒツ"
+      ],
+      "kun_readings": [
+        "かなら.ず"
+      ]
+    },
+    "忙": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ボウ",
+        "モウ"
+      ],
+      "kun_readings": [
+        "いそが.しい",
+        "せわ.しい",
+        "おそ.れる",
+        "うれえるさま"
+      ]
+    },
+    "思": {
+      "stroke_count": 9,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "おも.う",
+        "おもえら.く",
+        "おぼ.す"
+      ]
+    },
+    "急": {
+      "stroke_count": 9,
+      "on_readings": [
+        "キュウ"
+      ],
+      "kun_readings": [
+        "いそ.ぐ",
+        "いそ.ぎ",
+        "せ.く"
+      ]
+    },
+    "性": {
+      "stroke_count": 8,
+      "on_readings": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun_readings": [
+        "さが"
+      ]
+    },
+    "悪": {
+      "stroke_count": 11,
+      "on_readings": [
+        "アク",
+        "オ"
+      ],
+      "kun_readings": [
+        "わる.い",
+        "わる-",
+        "あ.し",
+        "にく.い",
+        "-にく.い",
+        "ああ",
+        "いずくに",
+        "いずくんぞ",
+        "にく.む"
+      ]
+    },
+    "意": {
+      "stroke_count": 13,
+      "on_readings": [
+        "イ"
+      ],
+      "kun_readings": []
+    },
+    "成": {
+      "stroke_count": 6,
+      "on_readings": [
+        "セイ",
+        "ジョウ"
+      ],
+      "kun_readings": [
+        "な.る",
+        "な.す",
+        "-な.す"
+      ]
+    },
+    "所": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ショ"
+      ],
+      "kun_readings": [
+        "ところ",
+        "-ところ",
+        "どころ",
+        "とこ"
+      ]
+    },
+    "手": {
+      "stroke_count": 4,
+      "on_readings": [
+        "シュ",
+        "ズ"
+      ],
+      "kun_readings": [
+        "て",
+        "て-",
+        "-て",
+        "た-"
+      ]
+    },
+    "教": {
+      "stroke_count": 11,
+      "on_readings": [
+        "キョウ"
+      ],
+      "kun_readings": [
+        "おし.える",
+        "おそ.わる"
+      ]
+    },
+    "文": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ブン",
+        "モン"
+      ],
+      "kun_readings": [
+        "ふみ",
+        "あや"
+      ]
+    },
+    "料": {
+      "stroke_count": 10,
+      "on_readings": [
+        "リョウ"
+      ],
+      "kun_readings": []
+    },
+    "方": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ホウ"
+      ],
+      "kun_readings": [
+        "かた",
+        "-かた",
+        "-がた"
+      ]
+    },
+    "旅": {
+      "stroke_count": 10,
+      "on_readings": [
+        "リョ"
+      ],
+      "kun_readings": [
+        "たび"
+      ]
+    },
+    "族": {
+      "stroke_count": 11,
+      "on_readings": [
+        "ゾク"
+      ],
+      "kun_readings": []
+    },
+    "日": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ニチ",
+        "ジツ"
+      ],
+      "kun_readings": [
+        "ひ",
+        "-び",
+        "-か"
+      ]
+    },
+    "早": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ソウ",
+        "サッ"
+      ],
+      "kun_readings": [
+        "はや.い",
+        "はや",
+        "はや-",
+        "はや.まる",
+        "はや.める",
+        "さ-"
+      ]
+    },
+    "明": {
+      "stroke_count": 8,
+      "on_readings": [
+        "メイ",
+        "ミョウ",
+        "ミン"
+      ],
+      "kun_readings": [
+        "あ.かり",
+        "あか.るい",
+        "あか.るむ",
+        "あか.らむ",
+        "あき.らか",
+        "あ.ける",
+        "-あ.け",
+        "あ.く",
+        "あ.くる",
+        "あ.かす"
+      ]
+    },
+    "映": {
+      "stroke_count": 9,
+      "on_readings": [
+        "エイ"
+      ],
+      "kun_readings": [
+        "うつ.る",
+        "うつ.す",
+        "は.える",
+        "-ば.え"
+      ]
+    },
+    "暑": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ショ"
+      ],
+      "kun_readings": [
+        "あつ.い"
+      ]
+    },
+    "最": {
+      "stroke_count": 12,
+      "on_readings": [
+        "サイ",
+        "シュ"
+      ],
+      "kun_readings": [
+        "もっと.も",
+        "つま"
+      ]
+    },
+    "月": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ゲツ",
+        "ガツ"
+      ],
+      "kun_readings": [
+        "つき"
+      ]
+    },
+    "有": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ユウ",
+        "ウ"
+      ],
+      "kun_readings": [
+        "あ.る"
+      ]
+    },
+    "服": {
+      "stroke_count": 8,
+      "on_readings": [
+        "フク"
+      ],
+      "kun_readings": []
+    },
+    "木": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ボク",
+        "モク"
+      ],
+      "kun_readings": [
+        "き",
+        "こ-"
+      ]
+    },
+    "末": {
+      "stroke_count": 5,
+      "on_readings": [
+        "マツ",
+        "バツ"
+      ],
+      "kun_readings": [
+        "すえ",
+        "うら",
+        "うれ"
+      ]
+    },
+    "本": {
+      "stroke_count": 5,
+      "on_readings": [
+        "ホン"
+      ],
+      "kun_readings": [
+        "もと"
+      ]
+    },
+    "格": {
+      "stroke_count": 10,
+      "on_readings": [
+        "カク",
+        "コウ",
+        "キャク",
+        "ゴウ"
+      ],
+      "kun_readings": []
+    },
+    "森": {
+      "stroke_count": 12,
+      "on_readings": [
+        "シン"
+      ],
+      "kun_readings": [
+        "もり"
+      ]
+    },
+    "業": {
+      "stroke_count": 13,
+      "on_readings": [
+        "ギョウ",
+        "ゴウ"
+      ],
+      "kun_readings": [
+        "わざ"
+      ]
+    },
+    "機": {
+      "stroke_count": 16,
+      "on_readings": [
+        "キ"
+      ],
+      "kun_readings": [
+        "はた"
+      ]
+    },
+    "歌": {
+      "stroke_count": 14,
+      "on_readings": [
+        "カ"
+      ],
+      "kun_readings": [
+        "うた",
+        "うた.う"
+      ]
+    },
+    "止": {
+      "stroke_count": 4,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "と.まる",
+        "-ど.まり",
+        "と.める",
+        "-と.める",
+        "-ど.め",
+        "とど.める",
+        "とど.め",
+        "とど.まる",
+        "や.める",
+        "や.む",
+        "-や.む",
+        "よ.す",
+        "-さ.す",
+        "-さ.し"
+      ]
+    },
+    "正": {
+      "stroke_count": 5,
+      "on_readings": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun_readings": [
+        "ただ.しい",
+        "ただ.す",
+        "まさ",
+        "まさ.に"
+      ]
+    },
+    "歴": {
+      "stroke_count": 14,
+      "on_readings": [
+        "レキ",
+        "レッキ"
+      ],
+      "kun_readings": []
+    },
+    "気": {
+      "stroke_count": 6,
+      "on_readings": [
+        "キ",
+        "ケ"
+      ],
+      "kun_readings": [
+        "いき",
+        "き"
+      ]
+    },
+    "水": {
+      "stroke_count": 4,
+      "on_readings": [
+        "スイ"
+      ],
+      "kun_readings": [
+        "みず",
+        "みず-"
+      ]
+    },
+    "決": {
+      "stroke_count": 7,
+      "on_readings": [
+        "ケツ"
+      ],
+      "kun_readings": [
+        "き.める",
+        "-ぎ.め",
+        "き.まる",
+        "さ.く"
+      ]
+    },
+    "油": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ユ",
+        "ユウ"
+      ],
+      "kun_readings": [
+        "あぶら"
+      ]
+    },
+    "法": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ホウ",
+        "ハッ",
+        "ホッ",
+        "フラン"
+      ],
+      "kun_readings": [
+        "のり"
+      ]
+    },
+    "注": {
+      "stroke_count": 8,
+      "on_readings": [
+        "チュウ"
+      ],
+      "kun_readings": [
+        "そそ.ぐ",
+        "さ.す",
+        "つ.ぐ"
+      ]
+    },
+    "洋": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ヨウ"
+      ],
+      "kun_readings": []
+    },
+    "洗": {
+      "stroke_count": 9,
+      "on_readings": [
+        "セン"
+      ],
+      "kun_readings": [
+        "あら.う"
+      ]
+    },
+    "活": {
+      "stroke_count": 9,
+      "on_readings": [
+        "カツ"
+      ],
+      "kun_readings": [
+        "い.きる",
+        "い.かす",
+        "い.ける"
+      ]
+    },
+    "温": {
+      "stroke_count": 12,
+      "on_readings": [
+        "オン"
+      ],
+      "kun_readings": [
+        "あたた.か",
+        "あたた.かい",
+        "あたた.まる",
+        "あたた.める",
+        "ぬく"
+      ]
+    },
+    "満": {
+      "stroke_count": 12,
+      "on_readings": [
+        "マン",
+        "バン"
+      ],
+      "kun_readings": [
+        "み.ちる",
+        "み.つ",
+        "み.たす"
+      ]
+    },
+    "点": {
+      "stroke_count": 9,
+      "on_readings": [
+        "テン"
+      ],
+      "kun_readings": [
+        "つ.ける",
+        "つ.く",
+        "た.てる",
+        "さ.す",
+        "とぼ.す",
+        "とも.す",
+        "ぼち"
+      ]
+    },
+    "無": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ム",
+        "ブ"
+      ],
+      "kun_readings": [
+        "な.い"
+      ]
+    },
+    "然": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ゼン",
+        "ネン"
+      ],
+      "kun_readings": [
+        "しか",
+        "しか.り",
+        "しか.し",
+        "さ"
+      ]
+    },
+    "熱": {
+      "stroke_count": 15,
+      "on_readings": [
+        "ネツ"
+      ],
+      "kun_readings": [
+        "あつ.い"
+      ]
+    },
+    "牛": {
+      "stroke_count": 4,
+      "on_readings": [
+        "ギュウ"
+      ],
+      "kun_readings": [
+        "うし"
+      ]
+    },
+    "物": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ブツ",
+        "モツ"
+      ],
+      "kun_readings": [
+        "もの",
+        "もの-"
+      ]
+    },
+    "特": {
+      "stroke_count": 10,
+      "on_readings": [
+        "トク"
+      ],
+      "kun_readings": []
+    },
+    "生": {
+      "stroke_count": 5,
+      "on_readings": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun_readings": [
+        "い.きる",
+        "い.かす",
+        "い.ける",
+        "う.まれる",
+        "うま.れる",
+        "う.まれ",
+        "うまれ",
+        "う.む",
+        "お.う",
+        "は.える",
+        "は.やす",
+        "き",
+        "なま",
+        "なま-",
+        "な.る",
+        "な.す",
+        "む.す",
+        "-う"
+      ]
+    },
+    "用": {
+      "stroke_count": 5,
+      "on_readings": [
+        "ヨウ"
+      ],
+      "kun_readings": [
+        "もち.いる"
+      ]
+    },
+    "男": {
+      "stroke_count": 7,
+      "on_readings": [
+        "ダン",
+        "ナン"
+      ],
+      "kun_readings": [
+        "おとこ",
+        "お"
+      ]
+    },
+    "画": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ガ",
+        "カク",
+        "エ",
+        "カイ"
+      ],
+      "kun_readings": [
+        "えが.く",
+        "かく.する",
+        "かぎ.る",
+        "はかりごと",
+        "はか.る"
+      ]
+    },
+    "界": {
+      "stroke_count": 9,
+      "on_readings": [
+        "カイ"
+      ],
+      "kun_readings": []
+    },
+    "番": {
+      "stroke_count": 12,
+      "on_readings": [
+        "バン"
+      ],
+      "kun_readings": [
+        "つが.い"
+      ]
+    },
+    "病": {
+      "stroke_count": 10,
+      "on_readings": [
+        "ビョウ",
+        "ヘイ"
+      ],
+      "kun_readings": [
+        "や.む",
+        "-や.み",
+        "やまい"
+      ]
+    },
+    "的": {
+      "stroke_count": 8,
+      "on_readings": [
+        "テキ"
+      ],
+      "kun_readings": [
+        "まと"
+      ]
+    },
+    "目": {
+      "stroke_count": 5,
+      "on_readings": [
+        "モク",
+        "ボク"
+      ],
+      "kun_readings": [
+        "め",
+        "-め",
+        "ま-"
+      ]
+    },
+    "省": {
+      "stroke_count": 9,
+      "on_readings": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun_readings": [
+        "かえり.みる",
+        "はぶ.く"
+      ]
+    },
+    "知": {
+      "stroke_count": 8,
+      "on_readings": [
+        "チ"
+      ],
+      "kun_readings": [
+        "し.る",
+        "し.らせる"
+      ]
+    },
+    "短": {
+      "stroke_count": 12,
+      "on_readings": [
+        "タン"
+      ],
+      "kun_readings": [
+        "みじか.い"
+      ]
+    },
+    "社": {
+      "stroke_count": 7,
+      "on_readings": [
+        "シャ"
+      ],
+      "kun_readings": [
+        "やしろ"
+      ]
+    },
+    "神": {
+      "stroke_count": 9,
+      "on_readings": [
+        "シン",
+        "ジン"
+      ],
+      "kun_readings": [
+        "かみ",
+        "かん-",
+        "こう-"
+      ]
+    },
+    "祭": {
+      "stroke_count": 11,
+      "on_readings": [
+        "サイ"
+      ],
+      "kun_readings": [
+        "まつ.る",
+        "まつ.り",
+        "まつり"
+      ]
+    },
+    "禁": {
+      "stroke_count": 13,
+      "on_readings": [
+        "キン"
+      ],
+      "kun_readings": []
+    },
+    "空": {
+      "stroke_count": 8,
+      "on_readings": [
+        "クウ"
+      ],
+      "kun_readings": [
+        "そら",
+        "あ.く",
+        "あ.き",
+        "あ.ける",
+        "から",
+        "す.く",
+        "す.かす",
+        "むな.しい"
+      ]
+    },
+    "紀": {
+      "stroke_count": 9,
+      "on_readings": [
+        "キ"
+      ],
+      "kun_readings": []
+    },
+    "約": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ヤク"
+      ],
+      "kun_readings": [
+        "つづ.まる",
+        "つづ.める",
+        "つづま.やか"
+      ]
+    },
+    "紙": {
+      "stroke_count": 10,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "かみ"
+      ]
+    },
+    "紹": {
+      "stroke_count": 11,
+      "on_readings": [
+        "ショウ"
+      ],
+      "kun_readings": []
+    },
+    "終": {
+      "stroke_count": 11,
+      "on_readings": [
+        "シュウ"
+      ],
+      "kun_readings": [
+        "お.わる",
+        "-お.わる",
+        "おわ.る",
+        "お.える",
+        "つい",
+        "つい.に"
+      ]
+    },
+    "考": {
+      "stroke_count": 6,
+      "on_readings": [
+        "コウ"
+      ],
+      "kun_readings": [
+        "かんが.える",
+        "かんが.え"
+      ]
+    },
+    "者": {
+      "stroke_count": 8,
+      "on_readings": [
+        "シャ"
+      ],
+      "kun_readings": [
+        "もの"
+      ]
+    },
+    "肉": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ニク"
+      ],
+      "kun_readings": [
+        "しし"
+      ]
+    },
+    "能": {
+      "stroke_count": 10,
+      "on_readings": [
+        "ノウ"
+      ],
+      "kun_readings": [
+        "よ.く",
+        "あた.う"
+      ]
+    },
+    "自": {
+      "stroke_count": 6,
+      "on_readings": [
+        "ジ",
+        "シ"
+      ],
+      "kun_readings": [
+        "みずか.ら",
+        "おの.ずから",
+        "おの.ずと"
+      ]
+    },
+    "船": {
+      "stroke_count": 11,
+      "on_readings": [
+        "セン"
+      ],
+      "kun_readings": [
+        "ふね",
+        "ふな-"
+      ]
+    },
+    "若": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ジャク",
+        "ニャク",
+        "ニャ"
+      ],
+      "kun_readings": [
+        "わか.い",
+        "わか-",
+        "も.しくわ",
+        "も.し",
+        "も.しくは",
+        "ごと.し"
+      ]
+    },
+    "苦": {
+      "stroke_count": 8,
+      "on_readings": [
+        "ク"
+      ],
+      "kun_readings": [
+        "くる.しい",
+        "-ぐる.しい",
+        "くる.しむ",
+        "くる.しめる",
+        "にが.い",
+        "にが.る"
+      ]
+    },
+    "行": {
+      "stroke_count": 6,
+      "on_readings": [
+        "コウ",
+        "ギョウ",
+        "アン"
+      ],
+      "kun_readings": [
+        "い.く",
+        "ゆ.く",
+        "-ゆ.き",
+        "-ゆき",
+        "-い.き",
+        "-いき",
+        "おこな.う",
+        "おこ.なう"
+      ]
+    },
+    "製": {
+      "stroke_count": 14,
+      "on_readings": [
+        "セイ"
+      ],
+      "kun_readings": []
+    },
+    "要": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ヨウ"
+      ],
+      "kun_readings": [
+        "い.る",
+        "かなめ"
+      ]
+    },
+    "親": {
+      "stroke_count": 16,
+      "on_readings": [
+        "シン"
+      ],
+      "kun_readings": [
+        "おや",
+        "おや-",
+        "した.しい",
+        "した.しむ"
+      ]
+    },
+    "観": {
+      "stroke_count": 18,
+      "on_readings": [
+        "カン"
+      ],
+      "kun_readings": [
+        "み.る",
+        "しめ.す"
+      ]
+    },
+    "試": {
+      "stroke_count": 13,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "こころ.みる",
+        "ため.す"
+      ]
+    },
+    "説": {
+      "stroke_count": 14,
+      "on_readings": [
+        "セツ",
+        "ゼイ"
+      ],
+      "kun_readings": [
+        "と.く"
+      ]
+    },
+    "調": {
+      "stroke_count": 15,
+      "on_readings": [
+        "チョウ"
+      ],
+      "kun_readings": [
+        "しら.べる",
+        "しら.べ",
+        "ととの.う",
+        "ととの.える"
+      ]
+    },
+    "議": {
+      "stroke_count": 20,
+      "on_readings": [
+        "ギ"
+      ],
+      "kun_readings": []
+    },
+    "貸": {
+      "stroke_count": 12,
+      "on_readings": [
+        "タイ"
+      ],
+      "kun_readings": [
+        "か.す",
+        "か.し-",
+        "かし-"
+      ]
+    },
+    "足": {
+      "stroke_count": 7,
+      "on_readings": [
+        "ソク"
+      ],
+      "kun_readings": [
+        "あし",
+        "た.りる",
+        "た.る",
+        "た.す"
+      ]
+    },
+    "車": {
+      "stroke_count": 7,
+      "on_readings": [
+        "シャ"
+      ],
+      "kun_readings": [
+        "くるま"
+      ]
+    },
+    "転": {
+      "stroke_count": 11,
+      "on_readings": [
+        "テン"
+      ],
+      "kun_readings": [
+        "ころ.がる",
+        "ころ.げる",
+        "ころ.がす",
+        "ころ.ぶ",
+        "まろ.ぶ",
+        "うたた",
+        "うつ.る",
+        "くる.めく"
+      ]
+    },
+    "軽": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ケイ",
+        "キョウ",
+        "キン"
+      ],
+      "kun_readings": [
+        "かる.い",
+        "かろ.やか",
+        "かろ.んじる"
+      ]
+    },
+    "近": {
+      "stroke_count": 7,
+      "on_readings": [
+        "キン",
+        "コン"
+      ],
+      "kun_readings": [
+        "ちか.い"
+      ]
+    },
+    "返": {
+      "stroke_count": 7,
+      "on_readings": [
+        "ヘン"
+      ],
+      "kun_readings": [
+        "かえ.す",
+        "-かえ.す",
+        "かえ.る",
+        "-かえ.る"
+      ]
+    },
+    "運": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ウン"
+      ],
+      "kun_readings": [
+        "はこ.ぶ"
+      ]
+    },
+    "道": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ドウ",
+        "トウ"
+      ],
+      "kun_readings": [
+        "みち",
+        "いう"
+      ]
+    },
+    "選": {
+      "stroke_count": 15,
+      "on_readings": [
+        "セン"
+      ],
+      "kun_readings": [
+        "えら.ぶ",
+        "え.る",
+        "よ.る"
+      ]
+    },
+    "部": {
+      "stroke_count": 11,
+      "on_readings": [
+        "ブ"
+      ],
+      "kun_readings": [
+        "-べ"
+      ]
+    },
+    "都": {
+      "stroke_count": 11,
+      "on_readings": [
+        "ト",
+        "ツ"
+      ],
+      "kun_readings": [
+        "みやこ"
+      ]
+    },
+    "重": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ジュウ",
+        "チョウ"
+      ],
+      "kun_readings": [
+        "え",
+        "おも.い",
+        "おも.り",
+        "おも.なう",
+        "かさ.ねる",
+        "かさ.なる",
+        "おも"
+      ]
+    },
+    "金": {
+      "stroke_count": 8,
+      "on_readings": [
+        "キン",
+        "コン",
+        "ゴン"
+      ],
+      "kun_readings": [
+        "かね",
+        "かな-",
+        "-がね"
+      ]
+    },
+    "長": {
+      "stroke_count": 8,
+      "on_readings": [
+        "チョウ"
+      ],
+      "kun_readings": [
+        "なが.い",
+        "おさ"
+      ]
+    },
+    "階": {
+      "stroke_count": 12,
+      "on_readings": [
+        "カイ"
+      ],
+      "kun_readings": [
+        "きざはし"
+      ]
+    },
+    "集": {
+      "stroke_count": 12,
+      "on_readings": [
+        "シュウ"
+      ],
+      "kun_readings": [
+        "あつ.まる",
+        "あつ.める",
+        "つど.う"
+      ]
+    },
+    "電": {
+      "stroke_count": 13,
+      "on_readings": [
+        "デン"
+      ],
+      "kun_readings": []
+    },
+    "静": {
+      "stroke_count": 14,
+      "on_readings": [
+        "セイ",
+        "ジョウ"
+      ],
+      "kun_readings": [
+        "しず-",
+        "しず.か",
+        "しず.まる",
+        "しず.める"
+      ]
+    },
+    "音": {
+      "stroke_count": 9,
+      "on_readings": [
+        "オン",
+        "イン",
+        "-ノン"
+      ],
+      "kun_readings": [
+        "おと",
+        "ね"
+      ]
+    },
+    "題": {
+      "stroke_count": 18,
+      "on_readings": [
+        "ダイ"
+      ],
+      "kun_readings": []
+    },
+    "願": {
+      "stroke_count": 19,
+      "on_readings": [
+        "ガン"
+      ],
+      "kun_readings": [
+        "ねが.う",
+        "-ねがい"
+      ]
+    },
+    "食": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ショク",
+        "ジキ"
+      ],
+      "kun_readings": [
+        "く.う",
+        "く.らう",
+        "た.べる",
+        "は.む"
+      ]
+    },
+    "飯": {
+      "stroke_count": 12,
+      "on_readings": [
+        "ハン"
+      ],
+      "kun_readings": [
+        "めし"
+      ]
+    },
+    "飲": {
+      "stroke_count": 12,
+      "on_readings": [
+        "イン",
+        "オン"
+      ],
+      "kun_readings": [
+        "の.む",
+        "-の.み"
+      ]
+    },
+    "館": {
+      "stroke_count": 16,
+      "on_readings": [
+        "カン"
+      ],
+      "kun_readings": [
+        "やかた",
+        "たて"
+      ]
+    },
+    "験": {
+      "stroke_count": 18,
+      "on_readings": [
+        "ケン",
+        "ゲン"
+      ],
+      "kun_readings": [
+        "あかし",
+        "しるし",
+        "ため.す",
+        "ためし"
+      ]
+    }
+  }
+}

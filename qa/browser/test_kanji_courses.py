@@ -171,6 +171,22 @@ class KanjiCourses(unittest.TestCase):
         card.locator('[id^="btn-draw-"]').click()
         expect(card.locator('.practice-canvas')).to_have_class('practice-canvas active')
 
+    def test_lesson_five_teaches_separate_characters_with_word_examples(self):
+        self.go('lessons/Marugoto_A2_2_Lesson_5.html')
+        cards = self.page.locator('#sec-kanji .kanji-detail-card')
+        self.assertEqual(cards.count(), 15)
+        self.assertEqual(cards.locator('.kanji-big-char').all_text_contents(), list('木森島自然船暑帰予約運転中旅行'))
+        for char in ['自', '然']:
+            card = self.page.locator(f'#sec-kanji [data-kanji="{char}"]')
+            self.assertIn('自然 (しぜん)', card.inner_text())
+            self.assertIn('On (âm Hán):', card.inner_text())
+            self.assertIn('Kun (âm Nhật):', card.inner_text())
+        for width in [360, 390, 768, 1440]:
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 900})
+                self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+                self.assertTrue(cards.evaluate_all('els => els.every(el => el.scrollWidth <= el.clientWidth)'))
+
 
 if __name__ == '__main__':
     unittest.main()

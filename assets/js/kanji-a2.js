@@ -799,21 +799,21 @@ function renderCards(data, preserveScroll = false) {
                     </div>
 
                     <div class="guides-wrapper">
-                        <div class="stroke-guide-note">
+                        ${item.strokeGuide ? `<div class="stroke-guide-note">
                             🖌️ <strong>Cách viết (${item.strokes} nét):</strong> ${item.strokeGuide}
-                        </div>
-                        <div class="mnemonic-note">
+                        </div>` : ''}
+                        ${item.mnemonic ? `<div class="mnemonic-note">
                             💡 <strong>Mẹo nhớ:</strong> ${item.mnemonic}
-                        </div>
+                        </div>` : ''}
                     </div>
                 </div>
 
                 <!-- Right Column: Formula & Stroke Order Animator & Interactive Canvas -->
                 <div class="visual-column">
-                    <div class="mnemonic-visual-box">
+                    ${item.formula ? `<div class="mnemonic-visual-box">
                         <div class="radical-formula">${item.formula}</div>
                         <div style="font-size: 0.78rem; color: #888;">Chiết tự bộ thủ</div>
-                    </div>
+                    </div>` : ''}
 
                     <div class="anim-status-bar" id="anim-status-${globalIndex}">
                         <span>Nét: <strong id="stroke-curr-${globalIndex}">${item.strokes}</strong> / ${item.strokes}</span>

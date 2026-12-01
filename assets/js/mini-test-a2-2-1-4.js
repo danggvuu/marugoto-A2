@@ -1208,15 +1208,11 @@ function renderKanji(list) {
                 <div class="kanji-reading-item">
                     <strong>Âm Kun:</strong> <span class="jp-text" lang="ja">${item.kun || '—'}</span>
                 </div>
-                <div class="kanji-reading-item">
-                    <strong>Chiết tự:</strong> <span>${item.formula || '—'}</span>
-                </div>
+                ${item.formula ? `<div class="kanji-reading-item"><strong>Chiết tự:</strong> <span>${item.formula}</span></div>` : ''}
                 ${item.strokeGuide ? `<div class="kanji-reading-item"><strong>Hướng dẫn viết:</strong> <span>${item.strokeGuide}</span></div>` : ''}
             </div>
 
-            <div class="kanji-mnemonic">
-                💡 <strong>Mẹo nhớ:</strong> ${item.mnemonic || '—'}
-            </div>
+            ${item.mnemonic ? `<div class="kanji-mnemonic">💡 <strong>Mẹo nhớ:</strong> ${item.mnemonic}</div>` : ''}
 
             <div class="kanji-reading-item"><strong>Từ ví dụ:</strong></div>
             <ul class="kanji-words">

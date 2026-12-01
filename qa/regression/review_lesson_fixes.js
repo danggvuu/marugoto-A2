@@ -43,7 +43,7 @@ with contextlib.redirect_stdout(io.StringIO()):
             lesson_num=number, lesson_title=cfg["title"], quote=cfg["quote"],
             subtitle=cfg["subtitle"], vocab_count=len(cfg["vocab"]),
             grammar_count=len(cfg["grammar"]), verb_count=len(cfg["verbs"]),
-            kanji_count=len(cfg["kanji_list"]), grammar_blocks=cfg["grammar"],
+            kanji_count=len(cfg["kanji_cards"]), grammar_blocks=cfg["grammar"],
             kanji_cards=cfg["kanji_cards"], js_filename=f"lesson_a2_2_{number:02}.js",
             section_links=cfg["section_links"], morph_labels=cfg["morph_labels"],
             quiz_count=len(cfg["quiz"]), sentence_practice_count=len(cfg.get("typing_data", [])))
