@@ -50,6 +50,12 @@
         negative: 'Ví dụ: いけない',
         past: 'Ví dụ: いけた'
     };
+    const formHints = {
+        plain: 'Dạng ngắn: dùng trực tiếp thể khả năng.',
+        polite: 'Dạng lịch sự: bỏ る ở cuối thể khả năng, thêm ます.',
+        negative: 'Dạng phủ định: bỏ る ở cuối thể khả năng, thêm ない.',
+        past: 'Dạng quá khứ: bỏ る ở cuối thể khả năng, thêm た.'
+    };
     const g1Kana = { 'う': 'え', 'く': 'け', 'ぐ': 'げ', 'す': 'せ', 'つ': 'て', 'ぬ': 'ね', 'ぶ': 'べ', 'む': 'め', 'る': 'れ' };
     const g1Suffix = { 'う': 'える', 'く': 'ける', 'ぐ': 'げる', 'す': 'せる', 'つ': 'てる', 'ぬ': 'ねる', 'ぶ': 'べる', 'む': 'める', 'る': 'れる' };
     const state = {
@@ -215,14 +221,11 @@
         if (el('volExplanation')) el('volExplanation').hidden = !answer.revealed;
         if (el('volExpected')) el('volExpected').textContent = `${verb.kanji} → ${formatForm(expected)}`;
         if (el('volRuleHint')) {
-            el('volRuleHint').textContent = verb.group === 1
+            const rule = verb.group === 1
                 ? `Nhóm 1: ${verb.ru.slice(-1)} → ${g1Suffix[verb.ru.slice(-1)]}. Sau đó dùng như động từ nhóm 2.`
                 : verb.group === 2 ? 'Nhóm 2: bỏ る, thêm られる; các dạng sau dùng thân khả năng.'
                     : verb.ru.endsWith('する') ? 'Nhóm 3: する → できる; giữ nguyên phần đứng trước する.' : 'Nhóm 3: くる → こられる; 来られる đọc là こられる.';
-            if (state.form !== 'plain') {
-                const suffix = { polite: 'ます', negative: 'ない', past: 'た' }[state.form];
-                el('volRuleHint').textContent += ` Từ dạng khả năng ngắn, bỏ る và thêm ${suffix}.`;
-            }
+            el('volRuleHint').textContent = `${rule} ${formHints[state.form]}`;
         }
         const checked = list.filter(item => {
             const itemAnswer = answerFor(item);
