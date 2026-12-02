@@ -191,6 +191,43 @@ body {
     color: #475569;
 }
 
+.lookup-char {
+    display: block;
+    font-size: 2.4rem;
+    color: #1e293b;
+}
+
+.lookup-readings {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+}
+
+.lookup-examples {
+    padding-left: 1.2em;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.lookup-examples li + li { margin-top: 8px; }
+
+.lookup-examples .btn-sound-small,
+.btn-lookup-writing {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font: inherit;
+    cursor: pointer;
+}
+
+.btn-lookup-writing:focus-visible,
+.lookup-examples .btn-sound-small:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
 /* Primary Toolbar Row (Search + Presets + Actions) */
 .toolbar-primary-row {
     display: flex;

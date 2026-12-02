@@ -1,5 +1,12 @@
 /* Interactive Kanji A2 Explorer, Stroke Player, Practice & Checkpoint Engine */
-let current121Filtered = [...VOCAB_121_DATA];
+const KANJI_LOOKUP_DATA = [
+    ...VOCAB_121_DATA.filter(item => !String(item.lesson).startsWith('A2-2')),
+    ...(window.A2_2_KANJI_DATA || []).map(item => ({
+        ...item, kanji: item.char, vi: item.meaning,
+        kana: `On: ${item.on} · Kun: ${item.kun}`
+    }))
+];
+let current121Filtered = [...KANJI_LOOKUP_DATA];
 let current121Lesson = 'ALL';
 
 function render121Table() {
@@ -8,12 +15,32 @@ function render121Table() {
     tbody.innerHTML = '';
 
     if (current121Filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--gray); padding: 30px;">Không tìm thấy từ vựng nào phù hợp!</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--gray); padding: 30px;">Không tìm thấy chữ hoặc từ phù hợp!</td></tr>`;
         return;
     }
 
     current121Filtered.forEach((item, idx) => {
         const tr = document.createElement('tr');
+        if (item.char) {
+            tr.className = 'kanji-lookup-row';
+            tr.dataset.kanji = item.char;
+            tr.innerHTML = `
+                <td class="col-ex-stt">#${idx + 1}</td>
+                <td>${item.lessonName}</td>
+                <td><strong class="lookup-char" lang="ja">${item.char}</strong><span>${item.strokes} nét</span></td>
+                <td class="lookup-readings"><div><strong>On:</strong> <span lang="ja">${item.on}</span></div><div><strong>Kun:</strong> <span lang="ja">${item.kun}</span></div></td>
+                <td><strong>${item.meaning}</strong><ul class="lookup-examples">${item.examples.map((ex, i) =>
+                    `<li><span lang="ja">${ex.word}（${ex.reading}）</span>: ${ex.vi} <button type="button" class="btn-sound-small" data-example="${i}" aria-label="Nghe ${ex.word}">Nghe</button></li>`
+                ).join('')}</ul></td>
+                <td>${item.hv}</td>
+                <td><button type="button" class="btn-lookup-writing">Xem nét & tập viết</button></td>`;
+            tr.querySelector('.btn-lookup-writing').addEventListener('click', () => openKanjiCharacter(item.lesson, item.char));
+            tr.querySelectorAll('[data-example]').forEach(button => {
+                button.addEventListener('click', () => speakText(item.examples[Number(button.dataset.example)].reading));
+            });
+            tbody.appendChild(tr);
+            return;
+        }
         tr.innerHTML = `
             <td style="text-align: center; font-weight: 700; color: var(--gray);">#${idx + 1}</td>
             <td style="text-align: center;"><span style="background: #e0e7ff; color: #4338ca; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 0.82rem;">Bài ${item.lesson}</span></td>
@@ -42,7 +69,7 @@ function onSearch121Change() {
 
 function apply121Filter(opts) {
     const q = (document.getElementById('search121Input')?.value || '').trim().toLowerCase();
-    current121Filtered = VOCAB_121_DATA.filter(item => {
+    current121Filtered = KANJI_LOOKUP_DATA.filter(item => {
         let matchLesson = false;
         if (current121Lesson === 'ALL') {
             matchLesson = true;
@@ -53,7 +80,9 @@ function apply121Filter(opts) {
         } else {
             matchLesson = (item.lesson == current121Lesson);
         }
-        const matchQuery = !q || item.kanji.toLowerCase().includes(q) || item.kana.toLowerCase().includes(q) || item.vi.toLowerCase().includes(q);
+        const searchable = [item.kanji, item.kana, item.vi, item.hv,
+            ...(item.examples || []).flatMap(ex => [ex.word, ex.reading, ex.vi])].join(' ').toLowerCase();
+        const matchQuery = !q || searchable.includes(q);
         return matchLesson && matchQuery;
     });
     render121Table();
@@ -252,6 +281,28 @@ function setKanjiCourse(courseId) {
     updatePresetPillsState();
     updateChipsUI();
     applyLessonFilter(true);
+}
+
+function openKanjiCharacter(lesson, char) {
+    const courseId = String(lesson).startsWith('A2-2') ? 'A2_2' : 'A2_1';
+    if (!KANJI_COURSES[courseId].data.some(item => item.lesson === lesson && item.char === char)) return false;
+    clearTimeout(kanjiSearchDebounceTimer);
+    kanjiCourseStates[currentKanjiCourse] = captureKanjiCourseState();
+    configureKanjiCourse(courseId);
+    applyKanjiCourseState(kanjiCourseStates[courseId]);
+    selectedLessons = new Set([lesson]);
+    document.getElementById('searchInput').value = char;
+    document.getElementById('searchClearBtn').style.display = 'block';
+    kanjiViewMode = 'cards';
+    document.getElementById('btnViewCards').classList.add('active');
+    document.getElementById('btnViewGrid').classList.remove('active');
+    initKanjiLessonChips();
+    updatePresetPillsState();
+    updateChipsUI();
+    applyLessonFilter();
+    switchTab('tab-cards');
+    document.getElementById('cardsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
 }
 
 // Toast notification
@@ -895,6 +946,12 @@ const kanjiPlayers = {};
 
 async function fetchKanjiSvg(char) {
     if (svgCache.has(char)) return svgCache.get(char);
+    const local = window.A2_2_KANJI_STROKES?.[char];
+    if (local) {
+        const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 109">${local.paths.map(d => `<path d="${d}"/>`).join('')}<g id="StrokeNumbers">${local.numbers.map(number => `<text transform="${number.transform}">${number.text}</text>`).join('')}</g></svg>`;
+        svgCache.set(char, text);
+        return text;
+    }
     const hex = char.codePointAt(0).toString(16).padStart(5, '0');
     const urls = [
         `https://cdn.jsdelivr.net/gh/KanjiVG/kanjivg/kanji/${hex}.svg`,
@@ -1662,6 +1719,14 @@ window.addEventListener('DOMContentLoaded', () => {
         isRestoringKanji = true;
         applyLessonFilter();
         isRestoringKanji = false;
+    }
+    apply121Filter({ skipSave: true });
+    const params = new URLSearchParams(window.location.search);
+    const lesson = `${params.get('course') === 'A2_2' ? 'A2-2 ' : ''}L${params.get('lesson')}`;
+    if (params.has('char') && openKanjiCharacter(lesson, params.get('char'))) {
+        history.replaceState(null, '', `${location.pathname}#tab-cards`);
+    } else if (location.hash === '#tab-vocab-11-18') {
+        switchTab('tab-vocab-11-18');
     }
 });
 

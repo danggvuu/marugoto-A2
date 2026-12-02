@@ -10,7 +10,7 @@
     <script src="assets/js/animate-ui.js" defer></script>
     <script src="assets/js/audio-engine.js?v=2"></script>
     <link rel="stylesheet" href="assets/css/site-theme.css?v=11">
-    <link rel="stylesheet" href="assets/css/kanji-a2.css?v=3">
+    <link rel="stylesheet" href="assets/css/kanji-a2.css?v=4">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
         <button class="mode-tab-btn active" onclick="switchTab('tab-cards')">🎴 Thẻ Học & Luyện Viết (<span id="tabCountCards">144</span>)</button>
         <button class="mode-tab-btn" onclick="switchTab('tab-exercises')">✍️ Bài Tập Từ Vựng Kanji</button>
         <button class="mode-tab-btn" onclick="switchTab('tab-rules')">📏 8 Quy Tắc Bút Thuận</button>
-        <button class="mode-tab-btn" onclick="switchTab('tab-vocab-11-18')">🎴 Từ Ghép Kanji · A2-1 &amp; A2-2</button>
+        <button class="mode-tab-btn" onclick="switchTab('tab-vocab-11-18')">Tra cứu Kanji &amp; từ ví dụ · A2.1 / A2.2</button>
     </div>
 
     <!-- High-Efficiency Compact Toolbar & Filter Card -->
@@ -101,6 +101,7 @@
             <summary>Cách học âm On / Kun</summary>
             <p>Mỗi thẻ là một chữ. On là âm Hán, Kun là âm Nhật. Dấu chấm tách phần đuôi kana: あつ.い là 暑い (あつい). Dấu gạch nối chỉ cách đọc dùng khi ghép, dấu — là không có âm được liệt kê. Học cách đọc cả từ qua ví dụ vì có biến âm và cách đọc đặc biệt.</p>
             <p>Âm đọc và số nét A2.2: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
+            <p>Nét vẽ: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Dữ liệu nét A2.2 được lưu trong dự án để xem và tập viết khi không có mạng.</p>
         </details>
 
         <!-- View Mode Switcher & Top Pagination -->
@@ -222,8 +223,8 @@
         <div class="rules-card" style="margin-bottom: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
                 <div>
-                    <h2 style="color: var(--primary); font-size: 1.45rem; margin-bottom: 4px;">🎴 302 Mục Từ Kanji · A2-1 &amp; A2-2</h2>
-                    <p style="color: var(--gray); font-size: 0.95rem; margin: 0;">121 mục A2-1 bài 11–18 và 181 mục Kanji A2-2 bài 1–18. Chọn bộ lọc bên dưới để học đúng phạm vi.</p>
+                    <h2 style="color: var(--primary); font-size: 1.45rem; margin-bottom: 4px;">374 Mục Tra Cứu Kanji · A2-1 &amp; A2-2</h2>
+                    <p style="color: var(--gray); font-size: 0.95rem; margin: 0;">121 từ A2-1 bài 11–18 và 253 thẻ chữ Hán A2-2 bài 1–18. Mỗi hàng A2.2 là một chữ, có On/Kun và từ ví dụ; bấm “Xem nét &amp; tập viết” để xem từng bước vẽ.</p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                     <a href="tests/On_Tap_Mini_Test_A2_15_18.html#kanji-typing" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; font-weight: 700;">⌨️ Phòng Luyện Gõ 121 Kanji (Chấm Điểm Theo Bài) ➔</a>
@@ -235,9 +236,9 @@
 
             <!-- Filter by Lesson Bar -->
             <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <button type="button" class="filter-121-btn active" onclick="filter121Vocab('ALL', this)">🌟 Tất Cả (302)</button>
+                <button type="button" class="filter-121-btn active" onclick="filter121Vocab('ALL', this)">Tất Cả (374)</button>
                 <button type="button" class="filter-121-btn" style="background: #eef2ff; color: #4338ca; border-color: #818cf8; font-weight: 700;" onclick="filter121Vocab('A2_1', this)">⚡ Trọng Tâm A2-1 (121)</button>
-                <button type="button" class="filter-121-btn" style="background: #fdf2f8; color: #be185d; border-color: #f472b6; font-weight: 700;" onclick="filter121Vocab('A2_2', this)">🌸 Trọn Bộ A2-2 (181)</button>
+                <button type="button" class="filter-121-btn" style="background: #fdf2f8; color: #be185d; border-color: #f472b6; font-weight: 700;" onclick="filter121Vocab('A2_2', this)">Trọn Bộ A2-2 (253 chữ)</button>
                 <button type="button" class="filter-121-btn" onclick="filter121Vocab(11, this)">L11 (15)</button>
                 <button type="button" class="filter-121-btn" onclick="filter121Vocab(12, this)">L12 (18)</button>
                 <button type="button" class="filter-121-btn" onclick="filter121Vocab(13, this)">L13 (22)</button>
@@ -272,7 +273,7 @@
 
             <!-- Search box -->
             <div style="margin-bottom: 18px;">
-                <input type="text" id="search121Input" placeholder="🔍 Tìm kiếm từ ghép Kanji, cách đọc Hiragana, hoặc nghĩa tiếng Việt..." style="width: 100%; padding: 10px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem;" oninput="onSearch121Change()">
+                <input type="search" id="search121Input" aria-label="Tìm chữ Hán, On/Kun hoặc từ ví dụ" placeholder="Tìm chữ Hán, âm On/Kun, từ ví dụ hoặc nghĩa..." style="width: 100%; padding: 10px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem;" oninput="onSearch121Change()">
             </div>
 
             <!-- Table of 121 Kanji Compound Words -->
@@ -282,11 +283,11 @@
                         <tr>
                             <th style="width: 60px; text-align: center;">STT</th>
                             <th style="width: 80px; text-align: center;">Bài</th>
-                            <th style="width: 220px;">Từ Ghép Kanji</th>
-                            <th style="width: 200px;">Cách Đọc (Hiragana)</th>
-                            <th>Ý Nghĩa Tiếng Việt</th>
-                            <th style="width: 130px; text-align: center;">Chủ Đề</th>
-                            <th style="width: 90px; text-align: center;">Thao Tác</th>
+                            <th style="width: 110px;">Chữ Hán / Từ</th>
+                            <th style="width: 210px;">On / Kun · Cách đọc</th>
+                            <th>Nghĩa &amp; từ ví dụ</th>
+                            <th style="width: 110px; text-align: center;">Hán Việt / Chủ đề</th>
+                            <th style="width: 130px; text-align: center;">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody id="table121Body">
@@ -303,7 +304,8 @@
 </div>
     <script src="assets/data/kanji_a2_data.js?v=1"></script>
     <script src="assets/data/kanji_a2_2_data.js?v=1"></script>
-    <script src="assets/js/kanji-a2.js?v=2"></script>
+    <script src="assets/data/kanjivg_a2_2_data.js?v=1"></script>
+    <script src="assets/js/kanji-a2.js?v=3"></script>
 
 <div class="toast-msg" id="toastMsg"></div>
 
