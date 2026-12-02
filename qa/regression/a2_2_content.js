@@ -9,9 +9,20 @@ const source = JSON.parse(read('data/generated/kanji_vocab_a2_2.json'));
 const officialKanji = JSON.parse(read('data/reference/kanji_vocab_a2_2_official.json'));
 const characterReference = JSON.parse(read('data/reference/kanji_characters_a2_2.json')).characters;
 const characterSource = JSON.parse(read('data/generated/kanji_characters_a2_2.json'));
+const strokeReference = JSON.parse(read('data/reference/kanji_strokes_a2_2.json')).characters;
 const context = { window: {} };
 vm.runInNewContext(read('assets/data/kanji_a2_data.js'), context);
 vm.runInNewContext(read('assets/data/kanji_a2_2_data.js'), context);
+vm.runInNewContext(read('assets/data/kanjivg_a2_2_data.js'), context);
+assert.deepStrictEqual(JSON.parse(JSON.stringify(context.window.A2_2_KANJI_STROKES)), strokeReference,
+    'Offline stroke player data must match the checked-in KanjiVG snapshot');
+assert.deepStrictEqual(Object.keys(strokeReference).sort(), Object.keys(characterReference).sort(),
+    'KanjiVG snapshot must cover every A2.2 dictionary character');
+for (const [char, item] of Object.entries(strokeReference)) {
+    assert.strictEqual(item.paths.length, characterReference[char].stroke_count, `${char}: KanjiVG stroke count mismatch`);
+    assert(item.paths.every(d => /^M/i.test(d) && !/[<>]/.test(d)), `${char}: invalid SVG path data`);
+    assert.strictEqual(item.numbers.length, item.paths.length, `${char}: missing stroke numbers`);
+}
 assert.deepStrictEqual(JSON.parse(JSON.stringify(context.window.A2_2_KANJI_DATA)), characterSource,
     'Runtime A2.2 character cards must exactly match the generated array');
 assert.strictEqual(Object.keys(characterReference).length, 202, 'Dictionary snapshot must cover 202 characters');

@@ -301,6 +301,7 @@ function openKanjiCharacter(lesson, char) {
     updateChipsUI();
     applyLessonFilter();
     switchTab('tab-cards');
+    history.replaceState(null, '', `${location.pathname}#tab-cards`);
     document.getElementById('cardsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
     return true;
 }
@@ -1723,8 +1724,8 @@ window.addEventListener('DOMContentLoaded', () => {
     apply121Filter({ skipSave: true });
     const params = new URLSearchParams(window.location.search);
     const lesson = `${params.get('course') === 'A2_2' ? 'A2-2 ' : ''}L${params.get('lesson')}`;
-    if (params.has('char') && openKanjiCharacter(lesson, params.get('char'))) {
-        history.replaceState(null, '', `${location.pathname}#tab-cards`);
+    if (params.has('char')) {
+        openKanjiCharacter(lesson, params.get('char'));
     } else if (location.hash === '#tab-vocab-11-18') {
         switchTab('tab-vocab-11-18');
     }
