@@ -236,10 +236,10 @@ class KanjiCourses(unittest.TestCase):
     def test_a22_all_strokes_are_local_and_match_dictionary_counts(self):
         self.go('kanji_a2.html')
         results = self.page.evaluate('''async () => {
-            const characters = [...new Map(A2_2_KANJI_DATA.map(item => [item.char, item])).values()];
-            return Promise.all(characters.map(async item => {
-                const svg = new DOMParser().parseFromString(await fetchKanjiSvg(item.char), 'image/svg+xml');
-                return {char:item.char, expected:item.strokes, actual:svg.querySelectorAll('path').length,
+            const reference = await (await fetch('data/reference/kanji_characters_a2_2.json')).json();
+            return Promise.all(Object.entries(reference.characters).map(async ([char, item]) => {
+                const svg = new DOMParser().parseFromString(await fetchKanjiSvg(char), 'image/svg+xml');
+                return {char, expected:item.stroke_count, actual:svg.querySelectorAll('path').length,
                     numbers:svg.querySelectorAll('text').length};
             }));
         }''')
