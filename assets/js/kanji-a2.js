@@ -1683,7 +1683,7 @@ function restoreKanjiCheckpoint() {
                 const oc = btn.getAttribute('onclick') || '';
                 const isMatch = current121Lesson === 'ALL'
                     ? oc.includes("'ALL'")
-                    : new RegExp(`filter121Vocab\\(['"]?${current121Lesson}['"]?`).test(oc);
+                    : new RegExp(`filter121Vocab\\(['"]?${current121Lesson}['"]?\\s*,`).test(oc);
                 btn.classList.toggle('active', isMatch);
             });
         }
