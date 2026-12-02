@@ -537,9 +537,10 @@ def _verb_form2_label(value: str) -> str:
 
 
 def apply_official_curriculum(lessons: list[dict], root: Path) -> None:
-    from scripts.a2_2.kanji_characters import cards_for_words
+    from scripts.a2_2.kanji_characters import cards_for_words, study_words
 
     official_kanji = json.loads((root / "data/reference/kanji_vocab_a2_2_official.json").read_text(encoding="utf-8"))
+    worksheet = json.loads((root / "data/reference/kanji_vocab_a2_2_supplement.json").read_text(encoding="utf-8"))
     supplemental_source = {1: L1_KANJI_LIST, 2: L2_KANJI_LIST}
     for cfg in lessons:
         number = cfg["num"]
@@ -559,7 +560,9 @@ def apply_official_curriculum(lessons: list[dict], root: Path) -> None:
             f'<a href="#sec-grammar{i}" class="sec-link">{i}. {html.escape(label)}</a>'
             for i, label in enumerate(content["links"], 1)
         ]
-        cfg["kanji_list"] = official_kanji[f"lesson_{number}"]
+        official_rows = official_kanji[f"lesson_{number}"]
+        cfg["kanji_list"] = study_words(number, root)
+        cfg["kanji_supplement"] = worksheet.get(f"lesson_{number}", [])
         cfg["kanji_cards"] = cards_for_words(cfg["kanji_list"], root)
         # Some lessons mix advice, requests, ability and past forms in this cell.
         # Keep their authored values; change the label with the selected verb.
@@ -581,9 +584,9 @@ def apply_official_curriculum(lessons: list[dict], root: Path) -> None:
                 if (number, question["id"]) in GRAMMAR_OVERRIDE_IDS:
                     question["category"] = "Ngữ pháp"
             if question["category"] == "Chữ Hán":
-                scope_word = cfg["kanji_list"][kanji_question_index % len(cfg["kanji_list"])]["word"]
+                scope_word = official_rows[kanji_question_index % len(official_rows)]["word"]
                 question["q"], question["options"], question["explain"] = _official_kanji_question(
-                    question["id"], cfg["kanji_list"], kanji_question_index
+                    question["id"], official_rows, kanji_question_index
                 )
                 question["correct"] = 0
                 question["scopeKanji"] = scope_word

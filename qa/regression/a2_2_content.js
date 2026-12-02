@@ -7,6 +7,13 @@ const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const source = JSON.parse(read('data/generated/kanji_vocab_a2_2.json'));
 const officialKanji = JSON.parse(read('data/reference/kanji_vocab_a2_2_official.json'));
+const worksheetKanji = JSON.parse(read('data/reference/kanji_vocab_a2_2_supplement.json'));
+const studyKanji = Object.fromEntries(Array.from({length:18}, (_, i) => {
+    const key = `lesson_${i + 1}`;
+    return [key, [...new Map([...officialKanji[key], ...(worksheetKanji[key] || [])].map(item => [item.word, item])).values()]];
+}));
+assert.deepStrictEqual([5,6,7,8,9,10].map(n => worksheetKanji[`lesson_${n}`].length), [15,19,28,14,17,18],
+    'All 111 learner-supplied words must remain in their respective lessons');
 const characterReference = JSON.parse(read('data/reference/kanji_characters_a2_2.json')).characters;
 const characterSource = JSON.parse(read('data/generated/kanji_characters_a2_2.json'));
 const strokeReference = JSON.parse(read('data/reference/kanji_strokes_a2_2.json')).characters;
@@ -25,7 +32,7 @@ for (const [char, item] of Object.entries(strokeReference)) {
 }
 assert.deepStrictEqual(JSON.parse(JSON.stringify(context.window.A2_2_KANJI_DATA)), characterSource,
     'Runtime A2.2 character cards must exactly match the generated array');
-assert.strictEqual(Object.keys(characterReference).length, 202, 'Dictionary snapshot must cover 202 characters');
+assert.strictEqual(Object.keys(characterReference).length, 221, 'Dictionary snapshot must cover every original and supplemental character');
 
 const characters = word => word.match(/[\u3400-\u4dbf\u4e00-\u9fff]/gu) || [];
 const orderedCharacters = words => [...new Set(words.flatMap(item => characters(item.word)))];
@@ -48,7 +55,7 @@ function assertCharacterCards(cards, words, scope) {
         assert(Number.isInteger(item.strokes) && item.strokes > 0 && item.hv && item.meaning,
             `${scope}:${item.char} character metadata is incomplete`);
         const examples = words.filter(word => characters(word.word).includes(item.char))
-            .map(word => ({ word: word.word, reading: word.kana, vi: word.mean }));
+            .map(word => ({ word: word.word, reading: word.kana, vi: word.mean, ...(word.note ? {note:word.note} : {}) }));
         const uniqueExamples = [...new Map(examples.map(example => [JSON.stringify(example), example])).values()];
         assert(uniqueExamples.every(example => example.word && example.reading && example.vi),
             `${scope}:${item.char} source examples need their word, reading and Vietnamese meaning`);
@@ -57,9 +64,9 @@ function assertCharacterCards(cards, words, scope) {
     });
 }
 
-const characterCounts = [15, 12, 19, 9, 15, 19, 13, 13, 12, 14, 15, 14, 17, 14, 12, 11, 15, 14];
+const characterCounts = [15, 12, 19, 9, 22, 28, 25, 20, 19, 22, 15, 14, 17, 14, 12, 11, 15, 14];
 assert.deepStrictEqual(characterSource.map(item => [item.lesson, item.char]),
-    characterCounts.flatMap((_, index) => orderedCharacters(officialKanji[`lesson_${index + 1}`])
+    characterCounts.flatMap((_, index) => orderedCharacters(studyKanji[`lesson_${index + 1}`])
         .map(char => [`A2-2 L${index + 1}`, char])),
     'Generated character cards must retain all 18 lessons and their character order');
 
@@ -148,7 +155,7 @@ for (let lesson = 1; lesson <= 18; lesson++) {
     const officialRows = officialKanji[`lesson_${lesson}`];
     assert(officialRows, `Missing official Kanji list for Lesson ${lesson}`);
     const characterCards = characterSource.filter(item => item.lesson === `A2-2 L${lesson}`);
-    assertCharacterCards(characterCards, officialRows, `Lesson ${lesson}`);
+    assertCharacterCards(characterCards, studyKanji[`lesson_${lesson}`], `Lesson ${lesson}`);
     assert.strictEqual(characterCards.length, characterCounts[lesson - 1], `Lesson ${lesson} character count mismatch`);
     assert(characterCards.every(item => item.lessonName === `A2.2 Bài ${lesson}`));
     const kanjiSection = html.match(/<section class="content-section" id="sec-kanji">([\s\S]*?)<\/section>/)?.[1];
@@ -173,7 +180,8 @@ for (let lesson = 1; lesson <= 18; lesson++) {
         const examples = [...cardHtml.matchAll(/<li><span lang="ja">([^<]*)<\/span>: ([\s\S]*?)<\/li>/g)]
             .map(match => [match[1], match[2]]);
         assert.deepStrictEqual(examples, item.examples.map(example =>
-            [`${escapeHtml(example.word)} (${escapeHtml(example.reading)})`, escapeHtml(example.vi)]),
+            [`${escapeHtml(example.word)} (${escapeHtml(example.reading)})`, escapeHtml(example.vi) +
+                (example.note ? `<small class="kanji-example-note">${escapeHtml(example.note)}</small>` : '')]),
             `Lesson ${lesson}:${char} HTML must retain every example's word, reading and Vietnamese meaning`);
         assert.strictEqual((cardHtml.match(/<svg viewBox="0 0 109 109" role="img"/g) || []).length, item.strokes,
             `Lesson ${lesson}:${char} must show every stroke as a drawing`);
@@ -182,13 +190,23 @@ for (let lesson = 1; lesson <= 18; lesson++) {
     });
     const officialWords = new Set(officialRows.map(item => item.word));
     assert.deepStrictEqual(
-        officialRows.map(item => [item.word, item.kana]),
-        source[`lesson_${lesson}`].map(item => [item.word, item.kana]),
-        `Generated Kanji source differs from official list in Lesson ${lesson}`
+        studyKanji[`lesson_${lesson}`],
+        source[`lesson_${lesson}`],
+        `Generated Kanji source must merge the complete official and supplied lists in Lesson ${lesson}`
     );
     officialRows.forEach(item => {
         assert(html.includes(item.word), `Official Kanji word ${item.word} missing from Lesson ${lesson} HTML`);
         assert(html.includes(item.kana), `Official Kanji reading ${item.kana} missing from Lesson ${lesson} HTML`);
+    });
+    const supplied = worksheetKanji[`lesson_${lesson}`] || [];
+    supplied.forEach((item, index) => {
+        assert(kanjiSection.includes(`data-word="${escapeHtml(item.word)}"><td>${index + 1}</td><td lang="ja">${escapeHtml(item.word)}</td><td lang="ja">${escapeHtml(item.kana)}</td><td>${escapeHtml(item.mean)}`),
+            `Lesson ${lesson}: supplied word ${item.word} must retain its order, reading and meaning in the table`);
+        for (const char of new Set(characters(item.word))) {
+            const card = characterCards.find(card => card.char === char);
+            assert(card?.examples.some(ex => ex.word === item.word && ex.reading === item.kana && ex.vi === item.mean),
+                `Lesson ${lesson}: ${item.word} must be an example of ${char}`);
+        }
     });
 
     const rows = context.VOCAB_121_DATA.filter(item => item.lesson === `A2-2 L${lesson}`);
@@ -231,7 +249,9 @@ for (let lesson = 1; lesson <= 18; lesson++) {
 
 assert.strictEqual(totalVocab, 439, 'Official A2-2 vocabulary should contain 439 entries');
 assert.strictEqual(totalQuiz, 290, 'A2-2 should have 290 quiz items after the four lesson expansions');
-assert.strictEqual(totalKanji, 181, 'Official A2-2 Kanji word list should contain 181 entries');
+assert.strictEqual(totalKanji, 253, 'Merged A2-2 Kanji word list must contain 253 entries');
+assert.strictEqual(Array.from({length:18}, (_, i) => officialKanji[`lesson_${i + 1}`].length).reduce((a,b) => a+b), 181,
+    'Original official reference must retain its 181 words');
 
 const reviewContext = { window: {} };
 vm.runInNewContext(read('assets/data/mini_a2_2_1_4_data.js'), reviewContext);
@@ -389,4 +409,4 @@ for (const name of ['QUIZ_OVERRIDES', 'GRAMMAR_OVERRIDE_IDS']) {
     assert.strictEqual(new Set(keys).size, keys.length, `${name} contains duplicate lesson/question keys`);
 }
 
-console.log(`✅ A2-2 curriculum checked: ${totalVocab} vocabulary cards, ${totalQuiz} quiz questions and ${totalKanji} official Kanji words across all 18 lessons; ${characterSource.length} lesson character cards, ${reviewData.rawKanji.length} review cards (55 official + 22 worksheet), 202 dictionary characters.`);
+console.log(`✅ A2-2 curriculum checked: ${totalVocab} vocabulary cards, ${totalQuiz} quiz questions and ${totalKanji} Kanji words across all 18 lessons (all 181 official words and all 111 supplied words retained); ${characterSource.length} lesson character cards, ${reviewData.rawKanji.length} review cards (55 official + 22 worksheet), ${Object.keys(characterReference).length} dictionary characters.`);

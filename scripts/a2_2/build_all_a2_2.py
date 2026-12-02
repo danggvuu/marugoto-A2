@@ -489,7 +489,8 @@ def main():
             section_links=cfg.get("section_links"),
             morph_labels=cfg.get("morph_labels"),
             quiz_count=len(cfg["quiz"]),
-            sentence_practice_count=len(cfg.get("typing_data", []))
+            sentence_practice_count=len(cfg.get("typing_data", [])),
+            kanji_supplement=cfg.get("kanji_supplement")
         )
 
     # 3. Update master data and nav

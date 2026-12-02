@@ -3,7 +3,7 @@
   "sourceUrl": "https://kanjiapi.dev/v1/kanji/{character}",
   "licenseUrl": "https://www.edrdg.org/edrdg/licence.html",
   "license": "CC BY-SA 4.0 (dictionary readings and stroke counts)",
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-02",
   "characters": {
     "一": {
       "stroke_count": 1,
@@ -151,6 +151,16 @@
       ],
       "kun_readings": [
         "ほとけ"
+      ]
+    },
+    "仕": {
+      "stroke_count": 5,
+      "on_readings": [
+        "シ",
+        "ジ"
+      ],
+      "kun_readings": [
+        "つか.える"
       ]
     },
     "付": {
@@ -329,6 +339,25 @@
         "い.だす"
       ]
     },
+    "切": {
+      "stroke_count": 4,
+      "on_readings": [
+        "セツ",
+        "サイ"
+      ],
+      "kun_readings": [
+        "き.る",
+        "-き.る",
+        "き.り",
+        "-き.り",
+        "-ぎ.り",
+        "き.れる",
+        "-き.れる",
+        "き.れ",
+        "-き.れ",
+        "-ぎ.れ"
+      ]
+    },
     "別": {
       "stroke_count": 7,
       "on_readings": [
@@ -356,6 +385,16 @@
       "kun_readings": [
         "まえ",
         "-まえ"
+      ]
+    },
+    "功": {
+      "stroke_count": 5,
+      "on_readings": [
+        "コウ",
+        "ク"
+      ],
+      "kun_readings": [
+        "いさお"
       ]
     },
     "加": {
@@ -468,6 +507,15 @@
       "kun_readings": [
         "な",
         "-な"
+      ]
+    },
+    "告": {
+      "stroke_count": 7,
+      "on_readings": [
+        "コク"
+      ],
+      "kun_readings": [
+        "つ.げる"
       ]
     },
     "味": {
@@ -708,6 +756,18 @@
         "やす.らか"
       ]
     },
+    "定": {
+      "stroke_count": 8,
+      "on_readings": [
+        "テイ",
+        "ジョウ"
+      ],
+      "kun_readings": [
+        "さだ.める",
+        "さだ.まる",
+        "さだ.か"
+      ]
+    },
     "客": {
       "stroke_count": 9,
       "on_readings": [
@@ -735,6 +795,17 @@
         "いえ",
         "や",
         "うち"
+      ]
+    },
+    "宿": {
+      "stroke_count": 11,
+      "on_readings": [
+        "シュク"
+      ],
+      "kun_readings": [
+        "やど",
+        "やど.る",
+        "やど.す"
       ]
     },
     "寒": {
@@ -786,6 +857,15 @@
         "しま"
       ]
     },
+    "工": {
+      "stroke_count": 3,
+      "on_readings": [
+        "コウ",
+        "ク",
+        "グ"
+      ],
+      "kun_readings": []
+    },
     "己": {
       "stroke_count": 3,
       "on_readings": [
@@ -805,6 +885,15 @@
       ],
       "kun_readings": [
         "いち"
+      ]
+    },
+    "師": {
+      "stroke_count": 10,
+      "on_readings": [
+        "シ"
+      ],
+      "kun_readings": [
+        "いくさ"
       ]
     },
     "帰": {
@@ -890,6 +979,16 @@
       ],
       "kun_readings": [
         "おとうと"
+      ]
+    },
+    "待": {
+      "stroke_count": 9,
+      "on_readings": [
+        "タイ"
+      ],
+      "kun_readings": [
+        "ま.つ",
+        "-ま.ち"
       ]
     },
     "心": {
@@ -1211,6 +1310,18 @@
         "もと"
       ]
     },
+    "束": {
+      "stroke_count": 7,
+      "on_readings": [
+        "ソク"
+      ],
+      "kun_readings": [
+        "たば",
+        "たば.ねる",
+        "つか",
+        "つか.ねる"
+      ]
+    },
     "格": {
       "stroke_count": 10,
       "on_readings": [
@@ -1238,6 +1349,19 @@
       ],
       "kun_readings": [
         "わざ"
+      ]
+    },
+    "楽": {
+      "stroke_count": 13,
+      "on_readings": [
+        "ガク",
+        "ラク",
+        "ゴウ"
+      ],
+      "kun_readings": [
+        "たの.しい",
+        "たの.しむ",
+        "この.む"
       ]
     },
     "機": {
@@ -1301,6 +1425,16 @@
         "レッキ"
       ],
       "kun_readings": []
+    },
+    "母": {
+      "stroke_count": 5,
+      "on_readings": [
+        "ボ"
+      ],
+      "kun_readings": [
+        "はは",
+        "も"
+      ]
     },
     "気": {
       "stroke_count": 6,
@@ -1465,6 +1599,15 @@
       ],
       "kun_readings": [
         "あつ.い"
+      ]
+    },
+    "父": {
+      "stroke_count": 4,
+      "on_readings": [
+        "フ"
+      ],
+      "kun_readings": [
+        "ちち"
       ]
     },
     "牛": {
@@ -1636,6 +1779,15 @@
         "みじか.い"
       ]
     },
+    "研": {
+      "stroke_count": 9,
+      "on_readings": [
+        "ケン"
+      ],
+      "kun_readings": [
+        "と.ぐ"
+      ]
+    },
     "社": {
       "stroke_count": 7,
       "on_readings": [
@@ -1674,6 +1826,16 @@
         "キン"
       ],
       "kun_readings": []
+    },
+    "究": {
+      "stroke_count": 7,
+      "on_readings": [
+        "キュウ",
+        "ク"
+      ],
+      "kun_readings": [
+        "きわ.める"
+      ]
     },
     "空": {
       "stroke_count": 8,
@@ -1737,6 +1899,21 @@
         "お.える",
         "つい",
         "つい.に"
+      ]
+    },
+    "経": {
+      "stroke_count": 11,
+      "on_readings": [
+        "ケイ",
+        "キョウ",
+        "キン"
+      ],
+      "kun_readings": [
+        "へ.る",
+        "た.つ",
+        "たていと",
+        "はか.る",
+        "のり"
       ]
     },
     "考": {
@@ -1918,6 +2095,16 @@
         "ととの.える"
       ]
     },
+    "識": {
+      "stroke_count": 19,
+      "on_readings": [
+        "シキ"
+      ],
+      "kun_readings": [
+        "し.る",
+        "しる.す"
+      ]
+    },
     "議": {
       "stroke_count": 20,
       "on_readings": [
@@ -1934,6 +2121,20 @@
         "か.す",
         "か.し-",
         "かし-"
+      ]
+    },
+    "質": {
+      "stroke_count": 15,
+      "on_readings": [
+        "シツ",
+        "シチ",
+        "チ"
+      ],
+      "kun_readings": [
+        "たち",
+        "ただ.す",
+        "もと",
+        "わりふ"
       ]
     },
     "足": {
@@ -2007,6 +2208,13 @@
         "かえ.る",
         "-かえ.る"
       ]
+    },
+    "週": {
+      "stroke_count": 11,
+      "on_readings": [
+        "シュウ"
+      ],
+      "kun_readings": []
     },
     "運": {
       "stroke_count": 12,

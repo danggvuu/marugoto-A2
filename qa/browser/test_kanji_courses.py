@@ -1,4 +1,6 @@
 """Focused course-switching regressions. Run: python3 qa/browser/test_kanji_courses.py"""
+import json
+from pathlib import Path
 import unittest
 
 from playwright.sync_api import expect
@@ -17,6 +19,31 @@ class KanjiCourses(unittest.TestCase):
     go = harness.StudyFlows.go
     reload = harness.StudyFlows.reload
 
+    def test_all_supplied_words_are_listed_by_lesson_and_new_characters_can_be_written(self):
+        reference = json.loads((Path(__file__).resolve().parents[2] / 'data/reference/kanji_vocab_a2_2_supplement.json').read_text(encoding='utf-8'))
+        for number, count in [(5,15), (6,19), (7,28), (8,14), (9,17), (10,18)]:
+            with self.subTest(lesson=number):
+                self.go(f'lessons/Marugoto_A2_2_Lesson_{number}.html')
+                rows = self.page.locator('#sec-kanji .kanji-word-table tbody tr')
+                self.assertEqual(rows.count(), count)
+                actual = rows.evaluate_all('els => els.map(tr => [...tr.cells].slice(1).map(td => td.firstChild.textContent))')
+                self.assertEqual(actual, [[item['word'],item['kana'],item['mean']] for item in reference[f'lesson_{number}']])
+                for width in [390,1440]:
+                    self.page.set_viewport_size({'width':width,'height':1000})
+                    self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+                    self.assertTrue(self.page.locator('#sec-kanji .kanji-detail-card').evaluate_all('els => els.every(el => el.scrollWidth <= el.clientWidth)'))
+        self.go('lessons/Marugoto_A2_2_Lesson_8.html')
+        card = self.page.locator('#sec-kanji [data-kanji="研"]')
+        self.assertIn('研究者 (けんきゅうしゃ)', card.inner_text())
+        expect(card.locator('.kanji-stroke-diagrams li')).to_have_count(9)
+        card.locator('.kanji-writing-link').click()
+        expect(self.page.locator('.kanji-badge')).to_have_text('研')
+        expect(self.page.locator('#stroke-steps-0 .stroke-step-box')).to_have_count(9)
+        self.page.locator('#btn-draw-0').click()
+        expect(self.page.locator('#canvas-0')).to_have_class('practice-canvas active')
+        self.page.locator('[onclick="switchTab(\'tab-exercises\')"]').click()
+        self.assertTrue(self.page.evaluate('currentVocabExercises.some(item => item.word === "研究者" && item.reading === "けんきゅうしゃ")'))
+
     def test_a22_lists_lessons_individually_with_group_headings(self):
         self.go('kanji_a2.html')
         expect(self.page.locator('#kanjiLessonIndex')).to_be_hidden()
@@ -33,7 +60,10 @@ class KanjiCourses(unittest.TestCase):
             expect(button).to_have_attribute('aria-pressed', 'true')
             self.assertEqual(self.page.locator('#kanjiLessonButtons .active').count(), 1)
             expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text(f'A2.2 Bài {number}')
-            self.assertEqual(self.page.locator('#cardsContainer .k-tile-char').all_text_contents(), [item['char'] for item in expected])
+            self.assertEqual(self.page.locator('#cardsContainer .k-tile-char').all_text_contents(), [item['char'] for item in expected[:24]])
+            if len(expected) > 24:
+                self.page.locator('#kanjiPaginationTop').get_by_role('button', name='Tiếp →').click()
+                self.assertEqual(self.page.locator('#cardsContainer .k-tile-char').all_text_contents(), [item['char'] for item in expected[24:]])
         self.reload()
         expect(self.page.locator('#lesson-index-A2-2-L18')).to_have_attribute('aria-pressed', 'true')
         expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text('A2.2 Bài 18')
@@ -52,7 +82,7 @@ class KanjiCourses(unittest.TestCase):
         expect(self.page.locator('#kanjiLessonIndex')).to_be_hidden()
         self.page.locator('[onclick="filter121Vocab(\'A2_2\', this)"]').click()
         self.assertEqual(self.page.locator('#table121Body .lookup-lesson-heading').all_text_contents(), [f'A2.2 Bài {number}' for number in range(1, 19)])
-        self.assertEqual(self.page.locator('#table121Body .kanji-lookup-row').count(), 253)
+        self.assertEqual(self.page.locator('#table121Body .kanji-lookup-row').count(), 303)
 
     def test_course_counts_pagination_filters_and_readings(self):
         self.go('kanji_a2.html')
@@ -211,8 +241,8 @@ class KanjiCourses(unittest.TestCase):
     def test_lesson_five_teaches_separate_characters_with_word_examples(self):
         self.go('lessons/Marugoto_A2_2_Lesson_5.html')
         cards = self.page.locator('#sec-kanji .kanji-detail-card')
-        self.assertEqual(cards.count(), 15)
-        self.assertEqual(cards.locator('.kanji-big-char').all_text_contents(), list('木森島自然船暑帰予約運転中旅行'))
+        self.assertEqual(cards.count(), 22)
+        self.assertEqual(cards.locator('.kanji-big-char').all_text_contents(), list('木森島自然船暑帰予約運転中旅行全国定束動手車'))
         for char in ['自', '然']:
             card = self.page.locator(f'#sec-kanji [data-kanji="{char}"]')
             self.assertIn('自然 (しぜん)', card.inner_text())
@@ -228,8 +258,8 @@ class KanjiCourses(unittest.TestCase):
         self.go('kanji_a2.html#tab-vocab-11-18')
         self.page.locator('[onclick="filter121Vocab(\'A2-2 L6\', this)"]').click()
         rows = self.page.locator('#table121Body .kanji-lookup-row')
-        self.assertEqual(rows.locator('.lookup-char').all_text_contents(), list('観光地女性男動物空気料金無明便利中一年'))
-        self.assertEqual(rows.count(), 19)
+        self.assertEqual(rows.locator('.lookup-char').all_text_contents(), list('観光地女性男動物空気料金無明便利中一年運会活入場日説不用'))
+        self.assertEqual(rows.count(), 28)
         for char in ['観', '光', '地']:
             row = self.page.locator(f'#table121Body [data-kanji="{char}"]')
             self.assertIn('観光地（かんこうち）', row.inner_text())
@@ -280,7 +310,7 @@ class KanjiCourses(unittest.TestCase):
                     numbers:svg.querySelectorAll('text').length};
             }));
         }''')
-        self.assertEqual(len(results), 202)
+        self.assertEqual(len(results), 221)
         self.assertTrue(all(item['actual'] == item['expected'] == item['numbers'] for item in results), results)
 
     def test_a22_lesson_diagrams_and_link_open_exact_character(self):

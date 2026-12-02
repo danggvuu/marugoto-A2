@@ -46,7 +46,8 @@ with contextlib.redirect_stdout(io.StringIO()):
             kanji_count=len(cfg["kanji_cards"]), grammar_blocks=cfg["grammar"],
             kanji_cards=cfg["kanji_cards"], js_filename=f"lesson_a2_2_{number:02}.js",
             section_links=cfg["section_links"], morph_labels=cfg["morph_labels"],
-            quiz_count=len(cfg["quiz"]), sentence_practice_count=len(cfg.get("typing_data", [])))
+            quiz_count=len(cfg["quiz"]), sentence_practice_count=len(cfg.get("typing_data", [])),
+            kanji_supplement=cfg.get("kanji_supplement"))
         result["lessons"].append({"number": number, "code": js.text, "html": html.text})
 
 runtime = (root / "assets/data/kanji_a2_data.js").read_text(encoding="utf-8")

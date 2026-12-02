@@ -286,7 +286,7 @@
     {
       "word": "帰ります",
       "kana": "かえります",
-      "mean": "Trở về"
+      "mean": "Về"
     },
     {
       "word": "予約します",
@@ -307,18 +307,64 @@
       "word": "旅行中",
       "kana": "りょこうちゅう",
       "mean": "Trong chuyến du lịch"
+    },
+    {
+      "word": "全然",
+      "kana": "ぜんぜん",
+      "mean": "Hoàn toàn không",
+      "note": "Trong cách dùng cơ bản, đi với phủ định: 全然わかりません (hoàn toàn không hiểu)."
+    },
+    {
+      "word": "帰国",
+      "kana": "きこく",
+      "mean": "Về nước"
+    },
+    {
+      "word": "予定",
+      "kana": "よてい",
+      "mean": "Dự định, kế hoạch"
+    },
+    {
+      "word": "予約",
+      "kana": "よやく",
+      "mean": "Đặt trước"
+    },
+    {
+      "word": "約束",
+      "kana": "やくそく",
+      "mean": "Lời hứa, cuộc hẹn"
+    },
+    {
+      "word": "運動",
+      "kana": "うんどう",
+      "mean": "Vận động"
+    },
+    {
+      "word": "運転",
+      "kana": "うんてん",
+      "mean": "Lái xe"
+    },
+    {
+      "word": "運転手",
+      "kana": "うんてんしゅ",
+      "mean": "Tài xế"
+    },
+    {
+      "word": "自転車",
+      "kana": "じてんしゃ",
+      "mean": "Xe đạp"
     }
   ],
   "lesson_6": [
     {
       "word": "観光地",
       "kana": "かんこうち",
-      "mean": "Địa điểm du lịch"
+      "mean": "Địa điểm tham quan, du lịch"
     },
     {
       "word": "女性",
       "kana": "じょせい",
-      "mean": "Phụ nữ"
+      "mean": "Nữ giới"
     },
     {
       "word": "男性",
@@ -338,7 +384,7 @@
     {
       "word": "料金",
       "kana": "りょうきん",
-      "mean": "Giá, phí"
+      "mean": "Tiền phí"
     },
     {
       "word": "無料",
@@ -348,7 +394,7 @@
     {
       "word": "明るい",
       "kana": "あかるい",
-      "mean": "Sáng"
+      "mean": "Sáng sủa"
     },
     {
       "word": "便利",
@@ -364,13 +410,70 @@
       "word": "一年中",
       "kana": "いちねんじゅう",
       "mean": "Quanh năm"
+    },
+    {
+      "word": "光",
+      "kana": "ひかり",
+      "mean": "Ánh sáng"
+    },
+    {
+      "word": "観光",
+      "kana": "かんこう",
+      "mean": "Tham quan, du lịch"
+    },
+    {
+      "word": "動きます",
+      "kana": "うごきます",
+      "mean": "Chuyển động, cử động"
+    },
+    {
+      "word": "運動会",
+      "kana": "うんどうかい",
+      "mean": "Hội thao"
+    },
+    {
+      "word": "活動",
+      "kana": "かつどう",
+      "mean": "Hoạt động"
+    },
+    {
+      "word": "入場料",
+      "kana": "にゅうじょうりょう",
+      "mean": "Phí vào cửa"
+    },
+    {
+      "word": "無い",
+      "kana": "ない",
+      "mean": "Không có",
+      "note": "Cách viết thường gặp trong câu là hiragana ない; 無い là cách viết có Kanji."
+    },
+    {
+      "word": "明日",
+      "kana": "あした",
+      "mean": "Ngày mai",
+      "note": "Ở đây học cách đọc あした của cả từ; không tách thành âm đọc độc lập của 明 và 日."
+    },
+    {
+      "word": "説明",
+      "kana": "せつめい",
+      "mean": "Giải thích"
+    },
+    {
+      "word": "不便",
+      "kana": "ふべん",
+      "mean": "Bất tiện"
+    },
+    {
+      "word": "利用",
+      "kana": "りよう",
+      "mean": "Tận dụng"
     }
   ],
   "lesson_7": [
     {
       "word": "受付",
       "kana": "うけつけ",
-      "mean": "Quầy lễ tân, tiếp tân"
+      "mean": "Lễ tân"
     },
     {
       "word": "広場",
@@ -380,22 +483,24 @@
     {
       "word": "問題",
       "kana": "もんだい",
-      "mean": "Vấn đề"
+      "mean": "Vấn đề, bài tập"
     },
     {
       "word": "同じ",
       "kana": "おなじ",
-      "mean": "Giống nhau"
+      "mean": "Giống nhau",
+      "note": "Khi bổ nghĩa danh từ dùng 同じ + danh từ: 同じ学校 (cùng trường)."
     },
     {
       "word": "集まります",
       "kana": "あつまります",
-      "mean": "Tập trung, tụ họp"
+      "mean": "Tụ họp, tập trung"
     },
     {
       "word": "始まります",
       "kana": "はじまります",
-      "mean": "Bắt đầu"
+      "mean": "Được bắt đầu",
+      "note": "Tự động từ: sự việc bắt đầu; đối chiếu 始めます là bắt đầu một việc."
     },
     {
       "word": "終わります",
@@ -410,7 +515,109 @@
     {
       "word": "教えます",
       "kana": "おしえます",
-      "mean": "Dạy, chỉ cho biết"
+      "mean": "Dạy, chỉ cho"
+    },
+    {
+      "word": "受けます",
+      "kana": "うけます",
+      "mean": "Tiếp nhận, dự thi"
+    },
+    {
+      "word": "受かります",
+      "kana": "うかります",
+      "mean": "Đỗ, đậu"
+    },
+    {
+      "word": "広い",
+      "kana": "ひろい",
+      "mean": "Rộng"
+    },
+    {
+      "word": "広告",
+      "kana": "こうこく",
+      "mean": "Quảng cáo"
+    },
+    {
+      "word": "会場",
+      "kana": "かいじょう",
+      "mean": "Hội trường, địa điểm tổ chức"
+    },
+    {
+      "word": "入場料",
+      "kana": "にゅうじょうりょう",
+      "mean": "Phí vào cửa"
+    },
+    {
+      "word": "工場",
+      "kana": "こうじょう",
+      "mean": "Nhà máy"
+    },
+    {
+      "word": "場所",
+      "kana": "ばしょ",
+      "mean": "Địa điểm"
+    },
+    {
+      "word": "質問",
+      "kana": "しつもん",
+      "mean": "Câu hỏi"
+    },
+    {
+      "word": "宿題",
+      "kana": "しゅくだい",
+      "mean": "Bài tập về nhà"
+    },
+    {
+      "word": "同意",
+      "kana": "どうい",
+      "mean": "Đồng ý"
+    },
+    {
+      "word": "集めます",
+      "kana": "あつめます",
+      "mean": "Thu thập, sưu tầm"
+    },
+    {
+      "word": "集中",
+      "kana": "しゅうちゅう",
+      "mean": "Tập trung"
+    },
+    {
+      "word": "始めます",
+      "kana": "はじめます",
+      "mean": "Bắt đầu"
+    },
+    {
+      "word": "止めます",
+      "kana": "とめます",
+      "mean": "Dừng lại",
+      "note": "Tha động từ: dừng một vật hoặc hoạt động, như 車を止めます (dừng xe)."
+    },
+    {
+      "word": "止まります",
+      "kana": "とまります",
+      "mean": "Được dừng lại, không hoạt động",
+      "note": "Tự động từ, không phải thể bị động: xe dừng, máy ngừng chạy; ví dụ 車が止まります."
+    },
+    {
+      "word": "中止",
+      "kana": "ちゅうし",
+      "mean": "Hủy, dừng"
+    },
+    {
+      "word": "禁止",
+      "kana": "きんし",
+      "mean": "Cấm"
+    },
+    {
+      "word": "教師",
+      "kana": "きょうし",
+      "mean": "Giáo viên"
+    },
+    {
+      "word": "教室",
+      "kana": "きょうしつ",
+      "mean": "Phòng học"
     }
   ],
   "lesson_8": [
@@ -453,13 +660,64 @@
       "word": "知ります",
       "kana": "しります",
       "mean": "Biết"
+    },
+    {
+      "word": "祭り",
+      "kana": "まつり",
+      "mean": "Lễ hội"
+    },
+    {
+      "word": "音楽祭",
+      "kana": "おんがくさい",
+      "mean": "Lễ hội âm nhạc"
+    },
+    {
+      "word": "参加",
+      "kana": "さんか",
+      "mean": "Tham gia"
+    },
+    {
+      "word": "若者",
+      "kana": "わかもの",
+      "mean": "Người trẻ tuổi"
+    },
+    {
+      "word": "研究者",
+      "kana": "けんきゅうしゃ",
+      "mean": "Nhà nghiên cứu"
+    },
+    {
+      "word": "急に",
+      "kana": "きゅうに",
+      "mean": "Đột nhiên"
+    },
+    {
+      "word": "決まります",
+      "kana": "きまります",
+      "mean": "Được quyết định",
+      "note": "Tự động từ: lịch hoặc sự việc được chốt; đối chiếu 決めます là chủ động quyết định."
+    },
+    {
+      "word": "お知らせ",
+      "kana": "おしらせ",
+      "mean": "Thông báo"
+    },
+    {
+      "word": "知識",
+      "kana": "ちしき",
+      "mean": "Kiến thức"
+    },
+    {
+      "word": "知り合い",
+      "kana": "しりあい",
+      "mean": "Người quen"
     }
   ],
   "lesson_9": [
     {
       "word": "正月",
       "kana": "しょうがつ",
-      "mean": "Tết, dịp đầu năm mới"
+      "mean": "Tết"
     },
     {
       "word": "年末",
@@ -474,7 +732,7 @@
     {
       "word": "親",
       "kana": "おや",
-      "mean": "Cha mẹ"
+      "mean": "Bố mẹ (gần gũi hơn)"
     },
     {
       "word": "忙しい",
@@ -494,7 +752,57 @@
     {
       "word": "喜びます",
       "kana": "よろこびます",
-      "mean": "Vui mừng"
+      "mean": "Hạnh phúc, vui mừng"
+    },
+    {
+      "word": "正社員",
+      "kana": "せいしゃいん",
+      "mean": "Nhân viên chính thức"
+    },
+    {
+      "word": "正しい",
+      "kana": "ただしい",
+      "mean": "Đúng, chính xác"
+    },
+    {
+      "word": "週末",
+      "kana": "しゅうまつ",
+      "mean": "Cuối tuần"
+    },
+    {
+      "word": "両親",
+      "kana": "りょうしん",
+      "mean": "Bố mẹ (lịch sự hơn)"
+    },
+    {
+      "word": "父親",
+      "kana": "ちちおや",
+      "mean": "Bố"
+    },
+    {
+      "word": "母親",
+      "kana": "ははおや",
+      "mean": "Mẹ"
+    },
+    {
+      "word": "親切",
+      "kana": "しんせつ",
+      "mean": "Thân thiện, tốt bụng"
+    },
+    {
+      "word": "親しい",
+      "kana": "したしい",
+      "mean": "Thân thiết"
+    },
+    {
+      "word": "特に",
+      "kana": "とくに",
+      "mean": "Đặc biệt là…"
+    },
+    {
+      "word": "別れます",
+      "kana": "わかれます",
+      "mean": "Chia tay"
     }
   ],
   "lesson_10": [
@@ -506,12 +814,12 @@
     {
       "word": "成長",
       "kana": "せいちょう",
-      "mean": "Sự trưởng thành, phát triển"
+      "mean": "Phát triển, tăng trưởng"
     },
     {
       "word": "長生き",
       "kana": "ながいき",
-      "mean": "Sống lâu"
+      "mean": "Sống thọ"
     },
     {
       "word": "願い事",
@@ -521,7 +829,7 @@
     {
       "word": "合格",
       "kana": "ごうかく",
-      "mean": "Thi đỗ"
+      "mean": "Đỗ đạt"
     },
     {
       "word": "試験",
@@ -542,6 +850,67 @@
       "word": "～市（さいたま市）",
       "kana": "～し（さいたまし）",
       "mean": "Thành phố ～ (thành phố Saitama)"
+    },
+    {
+      "word": "成人",
+      "kana": "せいじん",
+      "mean": "Người trưởng thành"
+    },
+    {
+      "word": "成功",
+      "kana": "せいこう",
+      "mean": "Thành công"
+    },
+    {
+      "word": "仕事",
+      "kana": "しごと",
+      "mean": "Công việc"
+    },
+    {
+      "word": "合う",
+      "kana": "あう",
+      "mean": "Hợp, cùng làm"
+    },
+    {
+      "word": "待ち合わせ",
+      "kana": "まちあわせ",
+      "mean": "Cuộc hẹn"
+    },
+    {
+      "word": "試合",
+      "kana": "しあい",
+      "mean": "Trận đấu"
+    },
+    {
+      "word": "経験",
+      "kana": "けいけん",
+      "mean": "Kinh nghiệm"
+    },
+    {
+      "word": "成人式",
+      "kana": "せいじんしき",
+      "mean": "Lễ thành nhân"
+    },
+    {
+      "word": "卒業式",
+      "kana": "そつぎょうしき",
+      "mean": "Lễ tốt nghiệp"
+    },
+    {
+      "word": "～市",
+      "kana": "～し",
+      "mean": "Thành phố ..."
+    },
+    {
+      "word": "都市",
+      "kana": "とし",
+      "mean": "Thành phố lớn, đô thị"
+    },
+    {
+      "word": "市場",
+      "kana": "いちば",
+      "mean": "Chợ",
+      "note": "Trong mục này đọc いちば (chợ); cách đọc しじょう thường dùng khi nói thị trường."
     }
   ],
   "lesson_11": [

@@ -1272,6 +1272,11 @@ window.A2_2_KANJI_DATA = [
         "word": "自然",
         "reading": "しぜん",
         "vi": "Thiên nhiên"
+      },
+      {
+        "word": "自転車",
+        "reading": "じてんしゃ",
+        "vi": "Xe đạp"
       }
     ],
     "formula": "丿 ＋ 目 (Mục)",
@@ -1292,6 +1297,12 @@ window.A2_2_KANJI_DATA = [
         "word": "自然",
         "reading": "しぜん",
         "vi": "Thiên nhiên"
+      },
+      {
+        "word": "全然",
+        "reading": "ぜんぜん",
+        "vi": "Hoàn toàn không",
+        "note": "Trong cách dùng cơ bản, đi với phủ định: 全然わかりません (hoàn toàn không hiểu)."
       }
     ],
     "formula": "",
@@ -1351,7 +1362,12 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "帰ります",
         "reading": "かえります",
-        "vi": "Trở về"
+        "vi": "Về"
+      },
+      {
+        "word": "帰国",
+        "reading": "きこく",
+        "vi": "Về nước"
       }
     ],
     "formula": "",
@@ -1371,6 +1387,16 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "予約します",
         "reading": "よやくします",
+        "vi": "Đặt trước"
+      },
+      {
+        "word": "予定",
+        "reading": "よてい",
+        "vi": "Dự định, kế hoạch"
+      },
+      {
+        "word": "予約",
+        "reading": "よやく",
         "vi": "Đặt trước"
       }
     ],
@@ -1392,6 +1418,16 @@ window.A2_2_KANJI_DATA = [
         "word": "予約します",
         "reading": "よやくします",
         "vi": "Đặt trước"
+      },
+      {
+        "word": "予約",
+        "reading": "よやく",
+        "vi": "Đặt trước"
+      },
+      {
+        "word": "約束",
+        "reading": "やくそく",
+        "vi": "Lời hứa, cuộc hẹn"
       }
     ],
     "formula": "",
@@ -1412,6 +1448,21 @@ window.A2_2_KANJI_DATA = [
         "word": "運転します",
         "reading": "うんてんします",
         "vi": "Lái xe"
+      },
+      {
+        "word": "運動",
+        "reading": "うんどう",
+        "vi": "Vận động"
+      },
+      {
+        "word": "運転",
+        "reading": "うんてん",
+        "vi": "Lái xe"
+      },
+      {
+        "word": "運転手",
+        "reading": "うんてんしゅ",
+        "vi": "Tài xế"
       }
     ],
     "formula": "",
@@ -1432,6 +1483,21 @@ window.A2_2_KANJI_DATA = [
         "word": "運転します",
         "reading": "うんてんします",
         "vi": "Lái xe"
+      },
+      {
+        "word": "運転",
+        "reading": "うんてん",
+        "vi": "Lái xe"
+      },
+      {
+        "word": "運転手",
+        "reading": "うんてんしゅ",
+        "vi": "Tài xế"
+      },
+      {
+        "word": "自転車",
+        "reading": "じてんしゃ",
+        "vi": "Xe đạp"
       }
     ],
     "formula": "",
@@ -1506,6 +1572,147 @@ window.A2_2_KANJI_DATA = [
     "lessonName": "A2.2 Bài 5"
   },
   {
+    "char": "全",
+    "hv": "Toàn",
+    "meaning": "Toàn bộ",
+    "strokes": 6,
+    "on": "ゼン",
+    "kun": "まった.く、すべ.て",
+    "examples": [
+      {
+        "word": "全然",
+        "reading": "ぜんぜん",
+        "vi": "Hoàn toàn không",
+        "note": "Trong cách dùng cơ bản, đi với phủ định: 全然わかりません (hoàn toàn không hiểu)."
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L5",
+    "lessonName": "A2.2 Bài 5"
+  },
+  {
+    "char": "国",
+    "hv": "Quốc",
+    "meaning": "Đất nước",
+    "strokes": 8,
+    "on": "コク",
+    "kun": "くに",
+    "examples": [
+      {
+        "word": "帰国",
+        "reading": "きこく",
+        "vi": "Về nước"
+      }
+    ],
+    "formula": "囗 (Biên giới) ＋ 玉 (Ngọc)",
+    "strokeGuide": "Vào nhà trước đóng cửa sau: Viết 2 nét khung ngoài ➔ viết chữ Ngọc (玉 - 5 nét) ở trong ➔ nét ngang đáy đóng lại cuối cùng.",
+    "mnemonic": "Biên giới bao quanh (囗) bảo vệ viên ngọc quý (玉) của Đất nước.",
+    "lesson": "A2-2 L5",
+    "lessonName": "A2.2 Bài 5"
+  },
+  {
+    "char": "定",
+    "hv": "Định",
+    "meaning": "Ấn định, ổn định",
+    "strokes": 8,
+    "on": "テイ、ジョウ",
+    "kun": "さだ.める、さだ.まる、さだ.か",
+    "examples": [
+      {
+        "word": "予定",
+        "reading": "よてい",
+        "vi": "Dự định, kế hoạch"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dưới mái nhà (宀) mọi người bước chân (疋) vững vàng, tâm trí Bình định.",
+    "lesson": "A2-2 L5",
+    "lessonName": "A2.2 Bài 5"
+  },
+  {
+    "char": "束",
+    "hv": "Thúc",
+    "meaning": "Bó, ràng buộc",
+    "strokes": 7,
+    "on": "ソク",
+    "kun": "たば、たば.ねる、つか、つか.ねる",
+    "examples": [
+      {
+        "word": "約束",
+        "reading": "やくそく",
+        "vi": "Lời hứa, cuộc hẹn"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Buộc chặt một sợi dây quanh khúc gỗ (木) lại thành từng Bó, từng Thúc.",
+    "lesson": "A2-2 L5",
+    "lessonName": "A2.2 Bài 5"
+  },
+  {
+    "char": "動",
+    "hv": "Động",
+    "meaning": "Chuyển động",
+    "strokes": 11,
+    "on": "ドウ",
+    "kun": "うご.く、うご.かす",
+    "examples": [
+      {
+        "word": "運動",
+        "reading": "うんどう",
+        "vi": "Vận động"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L5",
+    "lessonName": "A2.2 Bài 5"
+  },
+  {
+    "char": "手",
+    "hv": "Thủ",
+    "meaning": "Tay",
+    "strokes": 4,
+    "on": "シュ、ズ",
+    "kun": "て、て-、-て、た-",
+    "examples": [
+      {
+        "word": "運転手",
+        "reading": "うんてんしゅ",
+        "vi": "Tài xế"
+      }
+    ],
+    "formula": "Nét phẩy ＋ 2 nét ngang ＋ sổ cong móc",
+    "strokeGuide": "Phẩy ngắn trên ➔ ngang ngắn ➔ ngang dài ➔ sổ cong móc giữa.",
+    "mnemonic": "Hình bàn tay xòe ra năm ngón làm nên cơ nghiệp Thủ (手).",
+    "lesson": "A2-2 L5",
+    "lessonName": "A2.2 Bài 5"
+  },
+  {
+    "char": "車",
+    "hv": "Xa",
+    "meaning": "Xe",
+    "strokes": 7,
+    "on": "シャ",
+    "kun": "くるま",
+    "examples": [
+      {
+        "word": "自転車",
+        "reading": "じてんしゃ",
+        "vi": "Xe đạp"
+      }
+    ],
+    "formula": "一 ＋ 囗 ＋ 十",
+    "strokeGuide": "Nét ngang trên ➔ nét sổ trái ➔ gập ngang ➔ 2 nét ngang trong ➔ ngang dài đáy ➔ sổ thẳng xuyên qua.",
+    "mnemonic": "Hình cỗ Xa (車) xe có trục và bánh lăn tròn đều.",
+    "lesson": "A2-2 L5",
+    "lessonName": "A2.2 Bài 5"
+  },
+  {
     "char": "観",
     "hv": "Quan",
     "meaning": "Quan sát, ngắm",
@@ -1516,7 +1723,12 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "観光地",
         "reading": "かんこうち",
-        "vi": "Địa điểm du lịch"
+        "vi": "Địa điểm tham quan, du lịch"
+      },
+      {
+        "word": "観光",
+        "reading": "かんこう",
+        "vi": "Tham quan, du lịch"
       }
     ],
     "formula": "",
@@ -1536,7 +1748,17 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "観光地",
         "reading": "かんこうち",
-        "vi": "Địa điểm du lịch"
+        "vi": "Địa điểm tham quan, du lịch"
+      },
+      {
+        "word": "光",
+        "reading": "ひかり",
+        "vi": "Ánh sáng"
+      },
+      {
+        "word": "観光",
+        "reading": "かんこう",
+        "vi": "Tham quan, du lịch"
       }
     ],
     "formula": "",
@@ -1556,7 +1778,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "観光地",
         "reading": "かんこうち",
-        "vi": "Địa điểm du lịch"
+        "vi": "Địa điểm tham quan, du lịch"
       }
     ],
     "formula": "",
@@ -1576,7 +1798,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "女性",
         "reading": "じょせい",
-        "vi": "Phụ nữ"
+        "vi": "Nữ giới"
       }
     ],
     "formula": "Chữ tượng hình",
@@ -1596,7 +1818,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "女性",
         "reading": "じょせい",
-        "vi": "Phụ nữ"
+        "vi": "Nữ giới"
       },
       {
         "word": "男性",
@@ -1642,6 +1864,21 @@ window.A2_2_KANJI_DATA = [
         "word": "動物",
         "reading": "どうぶつ",
         "vi": "Động vật"
+      },
+      {
+        "word": "動きます",
+        "reading": "うごきます",
+        "vi": "Chuyển động, cử động"
+      },
+      {
+        "word": "運動会",
+        "reading": "うんどうかい",
+        "vi": "Hội thao"
+      },
+      {
+        "word": "活動",
+        "reading": "かつどう",
+        "vi": "Hoạt động"
       }
     ],
     "formula": "",
@@ -1721,12 +1958,17 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "料金",
         "reading": "りょうきん",
-        "vi": "Giá, phí"
+        "vi": "Tiền phí"
       },
       {
         "word": "無料",
         "reading": "むりょう",
         "vi": "Miễn phí"
+      },
+      {
+        "word": "入場料",
+        "reading": "にゅうじょうりょう",
+        "vi": "Phí vào cửa"
       }
     ],
     "formula": "米 (Mễ - gạo) ＋ 斗 (Đấu - cái đong lường)",
@@ -1746,7 +1988,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "料金",
         "reading": "りょうきん",
-        "vi": "Giá, phí"
+        "vi": "Tiền phí"
       }
     ],
     "formula": "",
@@ -1767,6 +2009,12 @@ window.A2_2_KANJI_DATA = [
         "word": "無料",
         "reading": "むりょう",
         "vi": "Miễn phí"
+      },
+      {
+        "word": "無い",
+        "reading": "ない",
+        "vi": "Không có",
+        "note": "Cách viết thường gặp trong câu là hiragana ない; 無い là cách viết có Kanji."
       }
     ],
     "formula": "",
@@ -1786,7 +2034,18 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "明るい",
         "reading": "あかるい",
-        "vi": "Sáng"
+        "vi": "Sáng sủa"
+      },
+      {
+        "word": "明日",
+        "reading": "あした",
+        "vi": "Ngày mai",
+        "note": "Ở đây học cách đọc あした của cả từ; không tách thành âm đọc độc lập của 明 và 日."
+      },
+      {
+        "word": "説明",
+        "reading": "せつめい",
+        "vi": "Giải thích"
       }
     ],
     "formula": "",
@@ -1807,6 +2066,11 @@ window.A2_2_KANJI_DATA = [
         "word": "便利",
         "reading": "べんり",
         "vi": "Tiện lợi"
+      },
+      {
+        "word": "不便",
+        "reading": "ふべん",
+        "vi": "Bất tiện"
       }
     ],
     "formula": "",
@@ -1827,6 +2091,11 @@ window.A2_2_KANJI_DATA = [
         "word": "便利",
         "reading": "べんり",
         "vi": "Tiện lợi"
+      },
+      {
+        "word": "利用",
+        "reading": "りよう",
+        "vi": "Tận dụng"
       }
     ],
     "formula": "",
@@ -1901,6 +2170,187 @@ window.A2_2_KANJI_DATA = [
     "lessonName": "A2.2 Bài 6"
   },
   {
+    "char": "運",
+    "hv": "Vận",
+    "meaning": "Vận chuyển, vận động",
+    "strokes": 12,
+    "on": "ウン",
+    "kun": "はこ.ぶ",
+    "examples": [
+      {
+        "word": "運動会",
+        "reading": "うんどうかい",
+        "vi": "Hội thao"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "会",
+    "hv": "Hội",
+    "meaning": "Gặp, hội",
+    "strokes": 6,
+    "on": "カイ、エ",
+    "kun": "あ.う、あ.わせる、あつ.まる",
+    "examples": [
+      {
+        "word": "運動会",
+        "reading": "うんどうかい",
+        "vi": "Hội thao"
+      }
+    ],
+    "formula": "人 (Nhân) ＋ 一 ＋ ム",
+    "strokeGuide": "Nét phẩy và nét mác (bộ Nhân) trên cùng ➔ nét ngang giữa ➔ chữ Khư (厶 - 2 nét) bên dưới.",
+    "mnemonic": "Mọi người (人) cùng tề tựu dưới một mái nhà sum Hội (会).",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "活",
+    "hv": "Hoạt",
+    "meaning": "Sống, hoạt động",
+    "strokes": 9,
+    "on": "カツ",
+    "kun": "い.きる、い.かす、い.ける",
+    "examples": [
+      {
+        "word": "活動",
+        "reading": "かつどう",
+        "vi": "Hoạt động"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dòng nước (氵) tưới vào chiếc lưỡi (舌) hồi sinh sức sống là Linh hoạt, Hoạt bát.",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "入",
+    "hv": "Nhập",
+    "meaning": "Vào",
+    "strokes": 2,
+    "on": "ニュウ、ジュ",
+    "kun": "い.る、-い.る、-い.り、い.れる、-い.れ、はい.る",
+    "examples": [
+      {
+        "word": "入場料",
+        "reading": "にゅうじょうりょう",
+        "vi": "Phí vào cửa"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "場",
+    "hv": "Trường",
+    "meaning": "Nơi, địa điểm",
+    "strokes": 12,
+    "on": "ジョウ、チョウ",
+    "kun": "ば",
+    "examples": [
+      {
+        "word": "入場料",
+        "reading": "にゅうじょうりょう",
+        "vi": "Phí vào cửa"
+      }
+    ],
+    "formula": "土 (Đất) ＋ 昜 (Ánh sáng)",
+    "strokeGuide": "Bộ Thổ (土 - 3 nét) bên trái ➔ chữ Dương (昜 - 9 nét) bên phải.",
+    "mnemonic": "Mảnh đất (土) chan hòa ánh nắng (昜) làm Quảng trường tụ họp.",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "日",
+    "hv": "Nhật",
+    "meaning": "Ngày, mặt trời",
+    "strokes": 4,
+    "on": "ニチ、ジツ",
+    "kun": "ひ、-び、-か",
+    "examples": [
+      {
+        "word": "明日",
+        "reading": "あした",
+        "vi": "Ngày mai",
+        "note": "Ở đây học cách đọc あした của cả từ; không tách thành âm đọc độc lập của 明 và 日."
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "説",
+    "hv": "Thuyết",
+    "meaning": "Giải thích, học thuyết",
+    "strokes": 14,
+    "on": "セツ、ゼイ",
+    "kun": "と.く",
+    "examples": [
+      {
+        "word": "説明",
+        "reading": "せつめい",
+        "vi": "Giải thích"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "不",
+    "hv": "Bất",
+    "meaning": "Không",
+    "strokes": 4,
+    "on": "フ、ブ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "不便",
+        "reading": "ふべん",
+        "vi": "Bất tiện"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
+    "char": "用",
+    "hv": "Dụng",
+    "meaning": "Dùng, công dụng",
+    "strokes": 5,
+    "on": "ヨウ",
+    "kun": "もち.いる",
+    "examples": [
+      {
+        "word": "利用",
+        "reading": "りよう",
+        "vi": "Tận dụng"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L6",
+    "lessonName": "A2.2 Bài 6"
+  },
+  {
     "char": "受",
     "hv": "Thụ",
     "meaning": "Nhận",
@@ -1911,7 +2361,17 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "受付",
         "reading": "うけつけ",
-        "vi": "Quầy lễ tân, tiếp tân"
+        "vi": "Lễ tân"
+      },
+      {
+        "word": "受けます",
+        "reading": "うけます",
+        "vi": "Tiếp nhận, dự thi"
+      },
+      {
+        "word": "受かります",
+        "reading": "うかります",
+        "vi": "Đỗ, đậu"
       }
     ],
     "formula": "",
@@ -1931,7 +2391,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "受付",
         "reading": "うけつけ",
-        "vi": "Quầy lễ tân, tiếp tân"
+        "vi": "Lễ tân"
       }
     ],
     "formula": "",
@@ -1952,6 +2412,16 @@ window.A2_2_KANJI_DATA = [
         "word": "広場",
         "reading": "ひろば",
         "vi": "Quảng trường"
+      },
+      {
+        "word": "広い",
+        "reading": "ひろい",
+        "vi": "Rộng"
+      },
+      {
+        "word": "広告",
+        "reading": "こうこく",
+        "vi": "Quảng cáo"
       }
     ],
     "formula": "广 (Mái hiên) ＋ 厶",
@@ -1972,6 +2442,26 @@ window.A2_2_KANJI_DATA = [
         "word": "広場",
         "reading": "ひろば",
         "vi": "Quảng trường"
+      },
+      {
+        "word": "会場",
+        "reading": "かいじょう",
+        "vi": "Hội trường, địa điểm tổ chức"
+      },
+      {
+        "word": "入場料",
+        "reading": "にゅうじょうりょう",
+        "vi": "Phí vào cửa"
+      },
+      {
+        "word": "工場",
+        "reading": "こうじょう",
+        "vi": "Nhà máy"
+      },
+      {
+        "word": "場所",
+        "reading": "ばしょ",
+        "vi": "Địa điểm"
       }
     ],
     "formula": "土 (Đất) ＋ 昜 (Ánh sáng)",
@@ -1991,7 +2481,12 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "問題",
         "reading": "もんだい",
-        "vi": "Vấn đề"
+        "vi": "Vấn đề, bài tập"
+      },
+      {
+        "word": "質問",
+        "reading": "しつもん",
+        "vi": "Câu hỏi"
       }
     ],
     "formula": "",
@@ -2011,7 +2506,12 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "問題",
         "reading": "もんだい",
-        "vi": "Vấn đề"
+        "vi": "Vấn đề, bài tập"
+      },
+      {
+        "word": "宿題",
+        "reading": "しゅくだい",
+        "vi": "Bài tập về nhà"
       }
     ],
     "formula": "",
@@ -2031,7 +2531,13 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "同じ",
         "reading": "おなじ",
-        "vi": "Giống nhau"
+        "vi": "Giống nhau",
+        "note": "Khi bổ nghĩa danh từ dùng 同じ + danh từ: 同じ学校 (cùng trường)."
+      },
+      {
+        "word": "同意",
+        "reading": "どうい",
+        "vi": "Đồng ý"
       }
     ],
     "formula": "",
@@ -2051,7 +2557,17 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "集まります",
         "reading": "あつまります",
-        "vi": "Tập trung, tụ họp"
+        "vi": "Tụ họp, tập trung"
+      },
+      {
+        "word": "集めます",
+        "reading": "あつめます",
+        "vi": "Thu thập, sưu tầm"
+      },
+      {
+        "word": "集中",
+        "reading": "しゅうちゅう",
+        "vi": "Tập trung"
       }
     ],
     "formula": "",
@@ -2071,6 +2587,12 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "始まります",
         "reading": "はじまります",
+        "vi": "Được bắt đầu",
+        "note": "Tự động từ: sự việc bắt đầu; đối chiếu 始めます là bắt đầu một việc."
+      },
+      {
+        "word": "始めます",
+        "reading": "はじめます",
         "vi": "Bắt đầu"
       }
     ],
@@ -2112,6 +2634,16 @@ window.A2_2_KANJI_DATA = [
         "word": "中止します",
         "reading": "ちゅうしします",
         "vi": "Hủy bỏ"
+      },
+      {
+        "word": "集中",
+        "reading": "しゅうちゅう",
+        "vi": "Tập trung"
+      },
+      {
+        "word": "中止",
+        "reading": "ちゅうし",
+        "vi": "Hủy, dừng"
       }
     ],
     "formula": "",
@@ -2132,6 +2664,28 @@ window.A2_2_KANJI_DATA = [
         "word": "中止します",
         "reading": "ちゅうしします",
         "vi": "Hủy bỏ"
+      },
+      {
+        "word": "止めます",
+        "reading": "とめます",
+        "vi": "Dừng lại",
+        "note": "Tha động từ: dừng một vật hoặc hoạt động, như 車を止めます (dừng xe)."
+      },
+      {
+        "word": "止まります",
+        "reading": "とまります",
+        "vi": "Được dừng lại, không hoạt động",
+        "note": "Tự động từ, không phải thể bị động: xe dừng, máy ngừng chạy; ví dụ 車が止まります."
+      },
+      {
+        "word": "中止",
+        "reading": "ちゅうし",
+        "vi": "Hủy, dừng"
+      },
+      {
+        "word": "禁止",
+        "reading": "きんし",
+        "vi": "Cấm"
       }
     ],
     "formula": "Chữ tượng hình dấu chân dừng lại",
@@ -2151,7 +2705,257 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "教えます",
         "reading": "おしえます",
-        "vi": "Dạy, chỉ cho biết"
+        "vi": "Dạy, chỉ cho"
+      },
+      {
+        "word": "教師",
+        "reading": "きょうし",
+        "vi": "Giáo viên"
+      },
+      {
+        "word": "教室",
+        "reading": "きょうしつ",
+        "vi": "Phòng học"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "告",
+    "hv": "Cáo",
+    "meaning": "Báo, thông báo",
+    "strokes": 7,
+    "on": "コク",
+    "kun": "つ.げる",
+    "examples": [
+      {
+        "word": "広告",
+        "reading": "こうこく",
+        "vi": "Quảng cáo"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "会",
+    "hv": "Hội",
+    "meaning": "Gặp, hội",
+    "strokes": 6,
+    "on": "カイ、エ",
+    "kun": "あ.う、あ.わせる、あつ.まる",
+    "examples": [
+      {
+        "word": "会場",
+        "reading": "かいじょう",
+        "vi": "Hội trường, địa điểm tổ chức"
+      }
+    ],
+    "formula": "人 (Nhân) ＋ 一 ＋ ム",
+    "strokeGuide": "Nét phẩy và nét mác (bộ Nhân) trên cùng ➔ nét ngang giữa ➔ chữ Khư (厶 - 2 nét) bên dưới.",
+    "mnemonic": "Mọi người (人) cùng tề tựu dưới một mái nhà sum Hội (会).",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "入",
+    "hv": "Nhập",
+    "meaning": "Vào",
+    "strokes": 2,
+    "on": "ニュウ、ジュ",
+    "kun": "い.る、-い.る、-い.り、い.れる、-い.れ、はい.る",
+    "examples": [
+      {
+        "word": "入場料",
+        "reading": "にゅうじょうりょう",
+        "vi": "Phí vào cửa"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "料",
+    "hv": "Liệu",
+    "meaning": "Nguyên liệu, phí",
+    "strokes": 10,
+    "on": "リョウ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "入場料",
+        "reading": "にゅうじょうりょう",
+        "vi": "Phí vào cửa"
+      }
+    ],
+    "formula": "米 (Mễ - gạo) ＋ 斗 (Đấu - cái đong lường)",
+    "strokeGuide": "Bộ Mễ (米 - 6 nét) bên trái ➔ bộ Đấu (斗 - 4 nét: chấm, ngang, ngang, sổ dài) bên phải.",
+    "mnemonic": "Lúa gạo (米) đem vào cái đấu (斗) để đong đo nguyên Liệu (料).",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "工",
+    "hv": "Công",
+    "meaning": "Công việc, chế tạo",
+    "strokes": 3,
+    "on": "コウ、ク、グ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "工場",
+        "reading": "こうじょう",
+        "vi": "Nhà máy"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "所",
+    "hv": "Sở",
+    "meaning": "Nơi, chỗ",
+    "strokes": 8,
+    "on": "ショ",
+    "kun": "ところ、-ところ、どころ、とこ",
+    "examples": [
+      {
+        "word": "場所",
+        "reading": "ばしょ",
+        "vi": "Địa điểm"
+      }
+    ],
+    "formula": "戸 (Cánh cửa) ＋ 斤 (Cái rìu)",
+    "strokeGuide": "Bộ Hộ (戸 - 4 nét) bên trái ➔ bộ Cân (斤 - 4 nét cái rìu) bên phải.",
+    "mnemonic": "Cầm rìu (斤) đẽo cánh cửa (戸) dựng lên Nơi ở (所).",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "質",
+    "hv": "Chất",
+    "meaning": "Tính chất, hỏi",
+    "strokes": 15,
+    "on": "シツ、シチ、チ",
+    "kun": "たち、ただ.す、もと、わりふ",
+    "examples": [
+      {
+        "word": "質問",
+        "reading": "しつもん",
+        "vi": "Câu hỏi"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "宿",
+    "hv": "Túc",
+    "meaning": "Chỗ trọ, ở lại",
+    "strokes": 11,
+    "on": "シュク",
+    "kun": "やど、やど.る、やど.す",
+    "examples": [
+      {
+        "word": "宿題",
+        "reading": "しゅくだい",
+        "vi": "Bài tập về nhà"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "意",
+    "hv": "Ý",
+    "meaning": "Ý nghĩ, ý định",
+    "strokes": 13,
+    "on": "イ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "同意",
+        "reading": "どうい",
+        "vi": "Đồng ý"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Âm thanh (音) phát ra từ trái tim (心) chính là Ý niệm.",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "禁",
+    "hv": "Cấm",
+    "meaning": "Cấm",
+    "strokes": 13,
+    "on": "キン",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "禁止",
+        "reading": "きんし",
+        "vi": "Cấm"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "師",
+    "hv": "Sư",
+    "meaning": "Thầy, chuyên gia",
+    "strokes": 10,
+    "on": "シ",
+    "kun": "いくさ",
+    "examples": [
+      {
+        "word": "教師",
+        "reading": "きょうし",
+        "vi": "Giáo viên"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L7",
+    "lessonName": "A2.2 Bài 7"
+  },
+  {
+    "char": "室",
+    "hv": "Thất",
+    "meaning": "Phòng",
+    "strokes": 9,
+    "on": "シツ",
+    "kun": "むろ",
+    "examples": [
+      {
+        "word": "教室",
+        "reading": "きょうしつ",
+        "vi": "Phòng học"
       }
     ],
     "formula": "",
@@ -2177,6 +2981,16 @@ window.A2_2_KANJI_DATA = [
         "word": "日本祭",
         "reading": "にほんまつり",
         "vi": "Lễ hội Nhật Bản"
+      },
+      {
+        "word": "祭り",
+        "reading": "まつり",
+        "vi": "Lễ hội"
+      },
+      {
+        "word": "音楽祭",
+        "reading": "おんがくさい",
+        "vi": "Lễ hội âm nhạc"
       }
     ],
     "formula": "",
@@ -2322,6 +3136,11 @@ window.A2_2_KANJI_DATA = [
         "word": "参加者",
         "reading": "さんかしゃ",
         "vi": "Người tham gia"
+      },
+      {
+        "word": "参加",
+        "reading": "さんか",
+        "vi": "Tham gia"
       }
     ],
     "formula": "",
@@ -2342,6 +3161,11 @@ window.A2_2_KANJI_DATA = [
         "word": "参加者",
         "reading": "さんかしゃ",
         "vi": "Người tham gia"
+      },
+      {
+        "word": "参加",
+        "reading": "さんか",
+        "vi": "Tham gia"
       }
     ],
     "formula": "",
@@ -2362,6 +3186,16 @@ window.A2_2_KANJI_DATA = [
         "word": "参加者",
         "reading": "さんかしゃ",
         "vi": "Người tham gia"
+      },
+      {
+        "word": "若者",
+        "reading": "わかもの",
+        "vi": "Người trẻ tuổi"
+      },
+      {
+        "word": "研究者",
+        "reading": "けんきゅうしゃ",
+        "vi": "Nhà nghiên cứu"
       }
     ],
     "formula": "",
@@ -2382,6 +3216,11 @@ window.A2_2_KANJI_DATA = [
         "word": "急ぎます",
         "reading": "いそぎます",
         "vi": "Vội, gấp"
+      },
+      {
+        "word": "急に",
+        "reading": "きゅうに",
+        "vi": "Đột nhiên"
       }
     ],
     "formula": "",
@@ -2402,6 +3241,12 @@ window.A2_2_KANJI_DATA = [
         "word": "決めます",
         "reading": "きめます",
         "vi": "Quyết định"
+      },
+      {
+        "word": "決まります",
+        "reading": "きまります",
+        "vi": "Được quyết định",
+        "note": "Tự động từ: lịch hoặc sự việc được chốt; đối chiếu 決めます là chủ động quyết định."
       }
     ],
     "formula": "",
@@ -2422,6 +3267,161 @@ window.A2_2_KANJI_DATA = [
         "word": "知ります",
         "reading": "しります",
         "vi": "Biết"
+      },
+      {
+        "word": "お知らせ",
+        "reading": "おしらせ",
+        "vi": "Thông báo"
+      },
+      {
+        "word": "知識",
+        "reading": "ちしき",
+        "vi": "Kiến thức"
+      },
+      {
+        "word": "知り合い",
+        "reading": "しりあい",
+        "vi": "Người quen"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L8",
+    "lessonName": "A2.2 Bài 8"
+  },
+  {
+    "char": "音",
+    "hv": "Âm",
+    "meaning": "Âm thanh",
+    "strokes": 9,
+    "on": "オン、イン、-ノン",
+    "kun": "おと、ね",
+    "examples": [
+      {
+        "word": "音楽祭",
+        "reading": "おんがくさい",
+        "vi": "Lễ hội âm nhạc"
+      }
+    ],
+    "formula": "立 (Đứng) ＋ 日 (Mặt trời)",
+    "strokeGuide": "Trên trước dưới sau: Bộ Lập (立 - 5 nét) ở trên ➔ bộ Nhật (日 - 4 nét) ở dưới.",
+    "mnemonic": "Người đứng (立) dưới ánh mặt trời (日) cất lên Âm thanh.",
+    "lesson": "A2-2 L8",
+    "lessonName": "A2.2 Bài 8"
+  },
+  {
+    "char": "楽",
+    "hv": "Lạc",
+    "meaning": "Vui, âm nhạc",
+    "strokes": 13,
+    "on": "ガク、ラク、ゴウ",
+    "kun": "たの.しい、たの.しむ、この.む",
+    "examples": [
+      {
+        "word": "音楽祭",
+        "reading": "おんがくさい",
+        "vi": "Lễ hội âm nhạc"
+      }
+    ],
+    "formula": "白 ＋ 冫 ＋ 木",
+    "strokeGuide": "Chữ Bạch (白) ở giữa ➔ 4 chấm hai bên (冫) ➔ bộ Mộc (木) ở dưới cùng.",
+    "mnemonic": "Cây đàn gỗ (木) phím trắng (白) tấu khúc ca Âm nhạc vui tươi.",
+    "lesson": "A2-2 L8",
+    "lessonName": "A2.2 Bài 8"
+  },
+  {
+    "char": "若",
+    "hv": "Nhược",
+    "meaning": "Trẻ",
+    "strokes": 8,
+    "on": "ジャク、ニャク、ニャ",
+    "kun": "わか.い、わか-、も.しくわ、も.し、も.しくは、ごと.し",
+    "examples": [
+      {
+        "word": "若者",
+        "reading": "わかもの",
+        "vi": "Người trẻ tuổi"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L8",
+    "lessonName": "A2.2 Bài 8"
+  },
+  {
+    "char": "研",
+    "hv": "Nghiên",
+    "meaning": "Mài, nghiên cứu",
+    "strokes": 9,
+    "on": "ケン",
+    "kun": "と.ぐ",
+    "examples": [
+      {
+        "word": "研究者",
+        "reading": "けんきゅうしゃ",
+        "vi": "Nhà nghiên cứu"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L8",
+    "lessonName": "A2.2 Bài 8"
+  },
+  {
+    "char": "究",
+    "hv": "Cứu",
+    "meaning": "Tìm hiểu đến cùng",
+    "strokes": 7,
+    "on": "キュウ、ク",
+    "kun": "きわ.める",
+    "examples": [
+      {
+        "word": "研究者",
+        "reading": "けんきゅうしゃ",
+        "vi": "Nhà nghiên cứu"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L8",
+    "lessonName": "A2.2 Bài 8"
+  },
+  {
+    "char": "識",
+    "hv": "Thức",
+    "meaning": "Biết, nhận thức",
+    "strokes": 19,
+    "on": "シキ",
+    "kun": "し.る、しる.す",
+    "examples": [
+      {
+        "word": "知識",
+        "reading": "ちしき",
+        "vi": "Kiến thức"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L8",
+    "lessonName": "A2.2 Bài 8"
+  },
+  {
+    "char": "合",
+    "hv": "Hợp",
+    "meaning": "Hợp, khớp",
+    "strokes": 6,
+    "on": "ゴウ、ガッ、カッ",
+    "kun": "あ.う、-あ.う、あ.い、あい-、-あ.い、-あい、あ.わす、あ.わせる、-あ.わせる",
+    "examples": [
+      {
+        "word": "知り合い",
+        "reading": "しりあい",
+        "vi": "Người quen"
       }
     ],
     "formula": "",
@@ -2441,7 +3441,17 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "正月",
         "reading": "しょうがつ",
-        "vi": "Tết, dịp đầu năm mới"
+        "vi": "Tết"
+      },
+      {
+        "word": "正社員",
+        "reading": "せいしゃいん",
+        "vi": "Nhân viên chính thức"
+      },
+      {
+        "word": "正しい",
+        "reading": "ただしい",
+        "vi": "Đúng, chính xác"
       }
     ],
     "formula": "",
@@ -2461,7 +3471,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "正月",
         "reading": "しょうがつ",
-        "vi": "Tết, dịp đầu năm mới"
+        "vi": "Tết"
       }
     ],
     "formula": "",
@@ -2507,6 +3517,11 @@ window.A2_2_KANJI_DATA = [
         "word": "年末",
         "reading": "ねんまつ",
         "vi": "Cuối năm"
+      },
+      {
+        "word": "週末",
+        "reading": "しゅうまつ",
+        "vi": "Cuối tuần"
       }
     ],
     "formula": "一 (Ngang dài) ＋ 木 (Mộc với ngang ngắn)",
@@ -2546,7 +3561,32 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "親",
         "reading": "おや",
-        "vi": "Cha mẹ"
+        "vi": "Bố mẹ (gần gũi hơn)"
+      },
+      {
+        "word": "両親",
+        "reading": "りょうしん",
+        "vi": "Bố mẹ (lịch sự hơn)"
+      },
+      {
+        "word": "父親",
+        "reading": "ちちおや",
+        "vi": "Bố"
+      },
+      {
+        "word": "母親",
+        "reading": "ははおや",
+        "vi": "Mẹ"
+      },
+      {
+        "word": "親切",
+        "reading": "しんせつ",
+        "vi": "Thân thiện, tốt bụng"
+      },
+      {
+        "word": "親しい",
+        "reading": "したしい",
+        "vi": "Thân thiết"
       }
     ],
     "formula": "",
@@ -2587,6 +3627,11 @@ window.A2_2_KANJI_DATA = [
         "word": "特別",
         "reading": "とくべつ",
         "vi": "Đặc biệt"
+      },
+      {
+        "word": "特に",
+        "reading": "とくに",
+        "vi": "Đặc biệt là…"
       }
     ],
     "formula": "",
@@ -2607,6 +3652,11 @@ window.A2_2_KANJI_DATA = [
         "word": "特別",
         "reading": "とくべつ",
         "vi": "Đặc biệt"
+      },
+      {
+        "word": "別れます",
+        "reading": "わかれます",
+        "vi": "Chia tay"
       }
     ],
     "formula": "",
@@ -2666,12 +3716,152 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "喜びます",
         "reading": "よろこびます",
-        "vi": "Vui mừng"
+        "vi": "Hạnh phúc, vui mừng"
       }
     ],
     "formula": "",
     "strokeGuide": "",
     "mnemonic": "",
+    "lesson": "A2-2 L9",
+    "lessonName": "A2.2 Bài 9"
+  },
+  {
+    "char": "社",
+    "hv": "Xã",
+    "meaning": "Đền, công ty",
+    "strokes": 7,
+    "on": "シャ",
+    "kun": "やしろ",
+    "examples": [
+      {
+        "word": "正社員",
+        "reading": "せいしゃいん",
+        "vi": "Nhân viên chính thức"
+      }
+    ],
+    "formula": "礻 (Kỳ - thần linh) ＋ 土 (Thổ - đất đai)",
+    "strokeGuide": "Bộ Kỳ (礻 - 4 nét) bên trái ➔ chữ Thổ (土 - 3 nét: ngang, sổ, ngang đáy) bên phải.",
+    "mnemonic": "Thần linh (礻) bảo vệ đất đai thôn làng thành Xã (社) tắc.",
+    "lesson": "A2-2 L9",
+    "lessonName": "A2.2 Bài 9"
+  },
+  {
+    "char": "員",
+    "hv": "Viên",
+    "meaning": "Thành viên, nhân viên",
+    "strokes": 10,
+    "on": "イン",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "正社員",
+        "reading": "せいしゃいん",
+        "vi": "Nhân viên chính thức"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Cái miệng (口) gắn với tiền bạc (貝 - vỏ sò bối) là Nhân viên phục vụ nhận lương.",
+    "lesson": "A2-2 L9",
+    "lessonName": "A2.2 Bài 9"
+  },
+  {
+    "char": "週",
+    "hv": "Chu",
+    "meaning": "Tuần",
+    "strokes": 11,
+    "on": "シュウ",
+    "kun": "—",
+    "examples": [
+      {
+        "word": "週末",
+        "reading": "しゅうまつ",
+        "vi": "Cuối tuần"
+      }
+    ],
+    "formula": "周 (Chu) ＋ 辶 (Xước)",
+    "strokeGuide": "Viết chữ Chu (周 - 8 nét) bên trong trước ➔ bộ Xước (辶 - 3 nét) bao dưới sau cùng.",
+    "mnemonic": "Bước đi (辶) trọn vẹn một chu kỳ (周) 7 ngày là đúng 1 Tuần (週).",
+    "lesson": "A2-2 L9",
+    "lessonName": "A2.2 Bài 9"
+  },
+  {
+    "char": "両",
+    "hv": "Lưỡng",
+    "meaning": "Cả hai",
+    "strokes": 6,
+    "on": "リョウ",
+    "kun": "てる、ふたつ",
+    "examples": [
+      {
+        "word": "両親",
+        "reading": "りょうしん",
+        "vi": "Bố mẹ (lịch sự hơn)"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L9",
+    "lessonName": "A2.2 Bài 9"
+  },
+  {
+    "char": "父",
+    "hv": "Phụ",
+    "meaning": "Cha, bố",
+    "strokes": 4,
+    "on": "フ",
+    "kun": "ちち",
+    "examples": [
+      {
+        "word": "父親",
+        "reading": "ちちおや",
+        "vi": "Bố"
+      }
+    ],
+    "formula": "八 ＋ 乂",
+    "strokeGuide": "Trên trước dưới sau, Phẩy trước mác sau: Hai nét chấm hai bên trên ➔ nét phẩy ➔ nét mác giao nhau.",
+    "mnemonic": "Hình ảnh người cha uy nghiêm trụ cột của gia đình.",
+    "lesson": "A2-2 L9",
+    "lessonName": "A2.2 Bài 9"
+  },
+  {
+    "char": "母",
+    "hv": "Mẫu",
+    "meaning": "Mẹ",
+    "strokes": 5,
+    "on": "ボ",
+    "kun": "はは、も",
+    "examples": [
+      {
+        "word": "母親",
+        "reading": "ははおや",
+        "vi": "Mẹ"
+      }
+    ],
+    "formula": "Chữ tượng hình",
+    "strokeGuide": "Khung ngoài trước ➔ chấm trên ➔ nét ngang cắt giữa ➔ chấm dưới.",
+    "mnemonic": "Người mẹ ôm con và cho con bú (hai dấu chấm là bầu sữa mẹ).",
+    "lesson": "A2-2 L9",
+    "lessonName": "A2.2 Bài 9"
+  },
+  {
+    "char": "切",
+    "hv": "Thiết",
+    "meaning": "Cắt, thiết tha",
+    "strokes": 4,
+    "on": "セツ、サイ",
+    "kun": "き.る、-き.る、き.り、-き.り、-ぎ.り、き.れる、-き.れる、き.れ、-き.れ、-ぎ.れ",
+    "examples": [
+      {
+        "word": "親切",
+        "reading": "しんせつ",
+        "vi": "Thân thiện, tốt bụng"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Cầm con dao sắc (刀) cắt số bảy (七) làm đôi là Cắt đứt, Quyết thiết.",
     "lesson": "A2-2 L9",
     "lessonName": "A2.2 Bài 9"
   },
@@ -2706,7 +3896,22 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "成長",
         "reading": "せいちょう",
-        "vi": "Sự trưởng thành, phát triển"
+        "vi": "Phát triển, tăng trưởng"
+      },
+      {
+        "word": "成人",
+        "reading": "せいじん",
+        "vi": "Người trưởng thành"
+      },
+      {
+        "word": "成功",
+        "reading": "せいこう",
+        "vi": "Thành công"
+      },
+      {
+        "word": "成人式",
+        "reading": "せいじんしき",
+        "vi": "Lễ thành nhân"
       }
     ],
     "formula": "",
@@ -2726,12 +3931,12 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "成長",
         "reading": "せいちょう",
-        "vi": "Sự trưởng thành, phát triển"
+        "vi": "Phát triển, tăng trưởng"
       },
       {
         "word": "長生き",
         "reading": "ながいき",
-        "vi": "Sống lâu"
+        "vi": "Sống thọ"
       }
     ],
     "formula": "",
@@ -2751,7 +3956,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "長生き",
         "reading": "ながいき",
-        "vi": "Sống lâu"
+        "vi": "Sống thọ"
       }
     ],
     "formula": "Chữ tượng hình mầm cây đâm chồi",
@@ -2792,6 +3997,11 @@ window.A2_2_KANJI_DATA = [
         "word": "願い事",
         "reading": "ねがいごと",
         "vi": "Điều ước"
+      },
+      {
+        "word": "仕事",
+        "reading": "しごと",
+        "vi": "Công việc"
       }
     ],
     "formula": "Chữ tượng hình người cầm bút ghi chép sự việc",
@@ -2811,7 +4021,22 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "合格",
         "reading": "ごうかく",
-        "vi": "Thi đỗ"
+        "vi": "Đỗ đạt"
+      },
+      {
+        "word": "合う",
+        "reading": "あう",
+        "vi": "Hợp, cùng làm"
+      },
+      {
+        "word": "待ち合わせ",
+        "reading": "まちあわせ",
+        "vi": "Cuộc hẹn"
+      },
+      {
+        "word": "試合",
+        "reading": "しあい",
+        "vi": "Trận đấu"
       }
     ],
     "formula": "",
@@ -2831,7 +4056,7 @@ window.A2_2_KANJI_DATA = [
       {
         "word": "合格",
         "reading": "ごうかく",
-        "vi": "Thi đỗ"
+        "vi": "Đỗ đạt"
       }
     ],
     "formula": "",
@@ -2852,6 +4077,11 @@ window.A2_2_KANJI_DATA = [
         "word": "試験",
         "reading": "しけん",
         "vi": "Kỳ thi"
+      },
+      {
+        "word": "試合",
+        "reading": "しあい",
+        "vi": "Trận đấu"
       }
     ],
     "formula": "",
@@ -2872,6 +4102,11 @@ window.A2_2_KANJI_DATA = [
         "word": "試験",
         "reading": "しけん",
         "vi": "Kỳ thi"
+      },
+      {
+        "word": "経験",
+        "reading": "けいけん",
+        "vi": "Kinh nghiệm"
       }
     ],
     "formula": "",
@@ -2912,6 +4147,16 @@ window.A2_2_KANJI_DATA = [
         "word": "大人",
         "reading": "おとな",
         "vi": "Người lớn"
+      },
+      {
+        "word": "成人",
+        "reading": "せいじん",
+        "vi": "Người trưởng thành"
+      },
+      {
+        "word": "成人式",
+        "reading": "せいじんしき",
+        "vi": "Lễ thành nhân"
       }
     ],
     "formula": "丿 ＋ 乀",
@@ -2932,6 +4177,16 @@ window.A2_2_KANJI_DATA = [
         "word": "～式（せいじん式）",
         "reading": "～しき（せいじんしき）",
         "vi": "Lễ ～ (lễ trưởng thành)"
+      },
+      {
+        "word": "成人式",
+        "reading": "せいじんしき",
+        "vi": "Lễ thành nhân"
+      },
+      {
+        "word": "卒業式",
+        "reading": "そつぎょうしき",
+        "vi": "Lễ tốt nghiệp"
       }
     ],
     "formula": "",
@@ -2952,11 +4207,188 @@ window.A2_2_KANJI_DATA = [
         "word": "～市（さいたま市）",
         "reading": "～し（さいたまし）",
         "vi": "Thành phố ～ (thành phố Saitama)"
+      },
+      {
+        "word": "～市",
+        "reading": "～し",
+        "vi": "Thành phố ..."
+      },
+      {
+        "word": "都市",
+        "reading": "とし",
+        "vi": "Thành phố lớn, đô thị"
+      },
+      {
+        "word": "市場",
+        "reading": "いちば",
+        "vi": "Chợ",
+        "note": "Trong mục này đọc いちば (chợ); cách đọc しじょう thường dùng khi nói thị trường."
       }
     ],
     "formula": "",
     "strokeGuide": "",
     "mnemonic": "",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "功",
+    "hv": "Công",
+    "meaning": "Công lao, thành công",
+    "strokes": 5,
+    "on": "コウ、ク",
+    "kun": "いさお",
+    "examples": [
+      {
+        "word": "成功",
+        "reading": "せいこう",
+        "vi": "Thành công"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Dùng sức lực (力) thực hiện công việc (工) hoàn thành mỹ mãn là Công trạng.",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "仕",
+    "hv": "Sĩ",
+    "meaning": "Làm việc, phục vụ",
+    "strokes": 5,
+    "on": "シ、ジ",
+    "kun": "つか.える",
+    "examples": [
+      {
+        "word": "仕事",
+        "reading": "しごと",
+        "vi": "Công việc"
+      }
+    ],
+    "formula": "亻 (Người) ＋ 士 (Kẻ sĩ)",
+    "strokeGuide": "Bộ Nhân đứng (亻 - 2 nét) bên trái ➔ chữ Sĩ (士 - 3 nét) bên phải.",
+    "mnemonic": "Người (亻) kẻ sĩ (士) tận tâm phục vụ Công việc (仕事).",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "待",
+    "hv": "Đãi",
+    "meaning": "Chờ, tiếp đãi",
+    "strokes": 9,
+    "on": "タイ",
+    "kun": "ま.つ、-ま.ち",
+    "examples": [
+      {
+        "word": "待ち合わせ",
+        "reading": "まちあわせ",
+        "vi": "Cuộc hẹn"
+      }
+    ],
+    "formula": "彳 (Bước chân) ＋ 寺 (Chùa)",
+    "strokeGuide": "Bộ Xích (彳 - 3 nét) bên trái ➔ chữ Tự (寺 - 6 nét) bên phải.",
+    "mnemonic": "Dừng bước chân (彳) trước cổng Chùa (寺) để Đợi chờ.",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "経",
+    "hv": "Kinh",
+    "meaning": "Trải qua, kinh qua",
+    "strokes": 11,
+    "on": "ケイ、キョウ、キン",
+    "kun": "へ.る、た.つ、たていと、はか.る、のり",
+    "examples": [
+      {
+        "word": "経験",
+        "reading": "けいけん",
+        "vi": "Kinh nghiệm"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "卒",
+    "hv": "Tốt",
+    "meaning": "Tốt nghiệp, kết thúc",
+    "strokes": 8,
+    "on": "ソツ、シュツ",
+    "kun": "そっ.する、お.える、お.わる、ついに、にわか",
+    "examples": [
+      {
+        "word": "卒業式",
+        "reading": "そつぎょうしき",
+        "vi": "Lễ tốt nghiệp"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Người mặc áo lễ đính mười chữ thập tròn vẹn (十) hoàn tất việc học (Tốt).",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "業",
+    "hv": "Nghiệp",
+    "meaning": "Nghề, nghiệp",
+    "strokes": 13,
+    "on": "ギョウ、ゴウ",
+    "kun": "わざ",
+    "examples": [
+      {
+        "word": "卒業式",
+        "reading": "そつぎょうしき",
+        "vi": "Lễ tốt nghiệp"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "Khung gỗ chạm trổ hình ngọn lửa treo các nhạc cụ lớn dùng làm đại Nghiệp.",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "都",
+    "hv": "Đô",
+    "meaning": "Đô thị, kinh đô",
+    "strokes": 11,
+    "on": "ト、ツ",
+    "kun": "みやこ",
+    "examples": [
+      {
+        "word": "都市",
+        "reading": "とし",
+        "vi": "Thành phố lớn, đô thị"
+      }
+    ],
+    "formula": "",
+    "strokeGuide": "",
+    "mnemonic": "",
+    "lesson": "A2-2 L10",
+    "lessonName": "A2.2 Bài 10"
+  },
+  {
+    "char": "場",
+    "hv": "Trường",
+    "meaning": "Nơi, địa điểm",
+    "strokes": 12,
+    "on": "ジョウ、チョウ",
+    "kun": "ば",
+    "examples": [
+      {
+        "word": "市場",
+        "reading": "いちば",
+        "vi": "Chợ",
+        "note": "Trong mục này đọc いちば (chợ); cách đọc しじょう thường dùng khi nói thị trường."
+      }
+    ],
+    "formula": "土 (Đất) ＋ 昜 (Ánh sáng)",
+    "strokeGuide": "Bộ Thổ (土 - 3 nét) bên trái ➔ chữ Dương (昜 - 9 nét) bên phải.",
+    "mnemonic": "Mảnh đất (土) chan hòa ánh nắng (昜) làm Quảng trường tụ họp.",
     "lesson": "A2-2 L10",
     "lessonName": "A2.2 Bài 10"
   },

@@ -223,6 +223,7 @@ body {
 }
 
 .lookup-examples li + li { margin-top: 8px; }
+.kanji-example-note { display: block; margin-top: 5px; color: #475569; line-height: 1.6; }
 
 .lookup-examples .btn-sound-small,
 .btn-lookup-writing {

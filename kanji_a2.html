@@ -10,7 +10,7 @@
     <script src="assets/js/animate-ui.js" defer></script>
     <script src="assets/js/audio-engine.js?v=2"></script>
     <link rel="stylesheet" href="assets/css/site-theme.css?v=11">
-    <link rel="stylesheet" href="assets/css/kanji-a2.css?v=5">
+    <link rel="stylesheet" href="assets/css/kanji-a2.css?v=6">
 </head>
 <body>
 
@@ -104,7 +104,7 @@
         <details class="writing-tip-pill">
             <summary>Cách học âm On / Kun</summary>
             <p>Mỗi thẻ là một chữ. On là âm Hán, Kun là âm Nhật. Dấu chấm tách phần đuôi kana: あつ.い là 暑い (あつい). Dấu gạch nối chỉ cách đọc dùng khi ghép, dấu — là không có âm được liệt kê. Học cách đọc cả từ qua ví dụ vì có biến âm và cách đọc đặc biệt.</p>
-            <p>Âm đọc và số nét A2.2: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
+            <p>Từ ví dụ gồm danh sách Japan Foundation và phần bạn bổ sung cho Bài 5–10. Âm đọc và số nét A2.2: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
             <p>Nét vẽ: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Dữ liệu nét A2.2 được lưu trong dự án để xem và tập viết khi không có mạng.</p>
         </details>
 
@@ -227,8 +227,8 @@
         <div class="rules-card" style="margin-bottom: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
                 <div>
-                    <h2 style="color: var(--primary); font-size: 1.45rem; margin-bottom: 4px;">374 Mục Tra Cứu Kanji · A2-1 &amp; A2-2</h2>
-                    <p style="color: var(--gray); font-size: 0.95rem; margin: 0;">121 từ A2-1 bài 11–18 và 253 thẻ chữ Hán A2-2 bài 1–18. Mỗi hàng A2.2 là một chữ, có On/Kun và từ ví dụ; bấm “Xem nét &amp; tập viết” để xem từng bước vẽ.</p>
+                    <h2 style="color: var(--primary); font-size: 1.45rem; margin-bottom: 4px;">424 Mục Tra Cứu Kanji · A2-1 &amp; A2-2</h2>
+                    <p style="color: var(--gray); font-size: 0.95rem; margin: 0;">121 từ A2-1 bài 11–18 và 303 thẻ chữ Hán A2-2 bài 1–18. Mỗi hàng A2.2 là một chữ, có On/Kun và từ ví dụ; bấm “Xem nét &amp; tập viết” để xem từng bước vẽ.</p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                     <a href="tests/On_Tap_Mini_Test_A2_15_18.html#kanji-typing" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; font-weight: 700;">⌨️ Phòng Luyện Gõ 121 Kanji (Chấm Điểm Theo Bài) ➔</a>
@@ -240,9 +240,9 @@
 
             <!-- Filter by Lesson Bar -->
             <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-                <button type="button" class="filter-121-btn active" onclick="filter121Vocab('ALL', this)">Tất Cả (374)</button>
+                <button type="button" class="filter-121-btn active" onclick="filter121Vocab('ALL', this)">Tất Cả (424)</button>
                 <button type="button" class="filter-121-btn" style="background: #eef2ff; color: #4338ca; border-color: #818cf8; font-weight: 700;" onclick="filter121Vocab('A2_1', this)">⚡ Trọng Tâm A2-1 (121)</button>
-                <button type="button" class="filter-121-btn" style="background: #fdf2f8; color: #be185d; border-color: #f472b6; font-weight: 700;" onclick="filter121Vocab('A2_2', this)">Trọn Bộ A2-2 (253 chữ)</button>
+                <button type="button" class="filter-121-btn" style="background: #fdf2f8; color: #be185d; border-color: #f472b6; font-weight: 700;" onclick="filter121Vocab('A2_2', this)">Trọn Bộ A2-2 (303 chữ)</button>
                 <button type="button" class="filter-121-btn" onclick="filter121Vocab(11, this)">L11 (15)</button>
                 <button type="button" class="filter-121-btn" onclick="filter121Vocab(12, this)">L12 (18)</button>
                 <button type="button" class="filter-121-btn" onclick="filter121Vocab(13, this)">L13 (22)</button>
@@ -259,12 +259,12 @@
                 <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L2', this)">Bài 2 (12 chữ)</button>
                 <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L3', this)">Bài 3 (19 chữ)</button>
                 <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L4', this)">Bài 4 (9 chữ)</button>
-                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L5', this)">Bài 5 (15 chữ)</button>
-                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L6', this)">Bài 6 (19 chữ)</button>
-                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L7', this)">Bài 7 (13 chữ)</button>
-                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L8', this)">Bài 8 (13 chữ)</button>
-                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L9', this)">Bài 9 (12 chữ)</button>
-                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L10', this)">Bài 10 (14 chữ)</button>
+                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L5', this)">Bài 5 (22 chữ)</button>
+                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L6', this)">Bài 6 (28 chữ)</button>
+                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L7', this)">Bài 7 (25 chữ)</button>
+                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L8', this)">Bài 8 (20 chữ)</button>
+                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L9', this)">Bài 9 (19 chữ)</button>
+                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L10', this)">Bài 10 (22 chữ)</button>
                 <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L11', this)">Bài 11 (15 chữ)</button>
                 <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L12', this)">Bài 12 (14 chữ)</button>
                 <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L13', this)">Bài 13 (17 chữ)</button>
@@ -306,10 +306,10 @@
         <p>Hệ thống học Kanji Marugoto A2.1 &amp; A2.2 • Chuẩn giáo trình Japan Foundation & FPT Software</p>
     </footer>
 </div>
-    <script src="assets/data/kanji_a2_data.js?v=1"></script>
-    <script src="assets/data/kanji_a2_2_data.js?v=1"></script>
-    <script src="assets/data/kanjivg_a2_2_data.js?v=1"></script>
-    <script src="assets/js/kanji-a2.js?v=4"></script>
+    <script src="assets/data/kanji_a2_data.js?v=2"></script>
+    <script src="assets/data/kanji_a2_2_data.js?v=2"></script>
+    <script src="assets/data/kanjivg_a2_2_data.js?v=2"></script>
+    <script src="assets/js/kanji-a2.js?v=5"></script>
 
 <div class="toast-msg" id="toastMsg"></div>
 

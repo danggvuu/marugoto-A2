@@ -223,12 +223,41 @@ GLOSSES = """
 水|Thủy|Nước
 所|Sở|Nơi, chỗ
 最|Tối|Nhất
+定|Định|Ấn định, ổn định
+束|Thúc|Bó, ràng buộc
+告|Cáo|Báo, thông báo
+工|Công|Công việc, chế tạo
+質|Chất|Tính chất, hỏi
+宿|Túc|Chỗ trọ, ở lại
+師|Sư|Thầy, chuyên gia
+楽|Lạc|Vui, âm nhạc
+研|Nghiên|Mài, nghiên cứu
+究|Cứu|Tìm hiểu đến cùng
+識|Thức|Biết, nhận thức
+仕|Sĩ|Làm việc, phục vụ
+功|Công|Công lao, thành công
+待|Đãi|Chờ, tiếp đãi
+経|Kinh|Trải qua, kinh qua
+父|Phụ|Cha, bố
+母|Mẫu|Mẹ
+週|Chu|Tuần
+切|Thiết|Cắt, thiết tha
 """
 
 
 def glossary():
     return {char: {"hv": hv, "meaning": meaning}
             for char, hv, meaning in (line.split("|") for line in GLOSSES.strip().splitlines())}
+
+
+def study_words(number, root=ROOT):
+    root = Path(root)
+    official = json.loads((root / "data/reference/kanji_vocab_a2_2_official.json").read_text(encoding="utf-8"))
+    supplement = json.loads((root / "data/reference/kanji_vocab_a2_2_supplement.json").read_text(encoding="utf-8"))
+    words = {item["word"]: dict(item) for item in official[f"lesson_{number}"]}
+    for item in supplement.get(f"lesson_{number}", []):
+        words[item["word"]] = dict(item)
+    return list(words.values())
 
 
 @lru_cache(maxsize=1)
@@ -266,18 +295,18 @@ def cards_for_words(words, root=None):
                     **writing_notes().get(char, {}),
                 }
             example = {"word": word["word"], "reading": word["kana"], "vi": word["mean"]}
+            if word.get("note"):
+                example["note"] = word["note"]
             if example not in cards[char]["examples"]:
                 cards[char]["examples"].append(example)
     return list(cards.values())
 
 
-def refresh_snapshot():
-    official = json.loads((ROOT / "data/reference/kanji_vocab_a2_2_official.json").read_text(encoding="utf-8"))
+def refresh_snapshot(missing_only=False):
     chars = set("紹介一番目住所姉妹水族館成長近兄弟最近部屋歌手")
-    for key, words in official.items():
-        if key.startswith("lesson_"):
-            for item in words:
-                chars.update(CHARACTER.findall(item["word"]))
+    for number in range(1, 19):
+        for item in study_words(number):
+            chars.update(CHARACTER.findall(item["word"]))
     missing = chars - glossary().keys()
     if missing:
         raise ValueError(f"Missing Vietnamese character glosses: {''.join(sorted(missing))}")
@@ -290,8 +319,10 @@ def refresh_snapshot():
             raise ValueError(f"Invalid dictionary response: {char}")
         return char, {key: item[key] for key in ("stroke_count", "on_readings", "kun_readings")}
 
+    characters = json.loads((ROOT / SNAPSHOT).read_text(encoding="utf-8"))["characters"] if missing_only else {}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        characters = dict(pool.map(fetch, sorted(chars)))
+        characters.update(pool.map(fetch, sorted(chars - characters.keys())))
+    characters = {char: characters[char] for char in sorted(chars)}
     result = {
         "source": "KANJIDIC, Electronic Dictionary Research and Development Group, via kanjiapi.dev",
         "sourceUrl": "https://kanjiapi.dev/v1/kanji/{character}",
@@ -306,5 +337,6 @@ def refresh_snapshot():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", required=True)
-    parser.parse_args()
-    refresh_snapshot()
+    parser.add_argument("--missing-only", action="store_true", help="download only characters missing from the existing snapshot")
+    args = parser.parse_args()
+    refresh_snapshot(args.missing_only)

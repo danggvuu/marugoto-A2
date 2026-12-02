@@ -62,7 +62,7 @@ class BuildHelpersTest(unittest.TestCase):
         actual = [(item["lesson"], item["kanji"], item["kana"], item["vi"])
                   for item in updated if str(item["lesson"]).startswith("A2-2")]
         self.assertEqual(expected, actual)
-        self.assertEqual(len(expected), 181)
+        self.assertEqual(len(expected), 253)
         snapshots = {name: (self.workspace / name).read_bytes()
                      for name in ("assets/data/kanji_a2_data.js", "kanji_a2.html")}
         self.sync()
@@ -84,15 +84,15 @@ class BuildHelpersTest(unittest.TestCase):
         path = self.workspace / "kanji_a2.html"
         html = path.read_text(encoding="utf-8")
         html = re.sub(r"\(\d+( chữ)?\)", lambda match: f"(0{match[1] or ''})", html)
-        html = html.replace("374 Mục Tra Cứu Kanji", "0 Mục Tra Cứu Kanji")
-        html = html.replace("253 thẻ chữ Hán A2-2", "0 thẻ chữ Hán A2-2")
+        html = re.sub(r"\d+ Mục Tra Cứu Kanji", "0 Mục Tra Cứu Kanji", html)
+        html = re.sub(r"\d+ thẻ chữ Hán A2-2", "0 thẻ chữ Hán A2-2", html)
         path.write_text(html, encoding="utf-8")
         self.sync()
         html = path.read_text(encoding="utf-8")
-        self.assertIn("374 Mục Tra Cứu Kanji", html)
-        self.assertIn("Tất Cả (374)", html)
-        self.assertIn("Trọn Bộ A2-2 (253 chữ)", html)
-        self.assertIn("253 thẻ chữ Hán A2-2 bài 1–18.", html)
+        self.assertIn("424 Mục Tra Cứu Kanji", html)
+        self.assertIn("Tất Cả (424)", html)
+        self.assertIn("Trọn Bộ A2-2 (303 chữ)", html)
+        self.assertIn("303 thẻ chữ Hán A2-2 bài 1–18.", html)
         source = json.loads((self.workspace / "data/generated/kanji_characters_a2_2.json").read_text(encoding="utf-8"))
         for number in range(1, 19):
             count = sum(item['lesson'] == f'A2-2 L{number}' for item in source)

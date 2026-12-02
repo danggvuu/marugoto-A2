@@ -232,7 +232,8 @@ def build_lesson_html(
     section_links=None,
     morph_labels=None,
     quiz_count=15,
-    sentence_practice_count=0
+    sentence_practice_count=0,
+    kanji_supplement=None
 ):
     grammar_html = "\n".join(grammar_blocks)
 
@@ -242,7 +243,8 @@ def build_lesson_html(
         if len(k.get("char", "")) != 1:
             raise ValueError("Kanji study cards must contain exactly one character")
         examples = "".join(
-            f'<li><span lang="ja">{escape(ex["word"])} ({escape(ex["reading"])})</span>: {escape(ex["vi"])}</li>'
+            f'<li><span lang="ja">{escape(ex["word"])} ({escape(ex["reading"])})</span>: {escape(ex["vi"])}'
+            + (f'<small class="kanji-example-note">{escape(ex["note"])}</small>' if ex.get("note") else "") + '</li>'
             for ex in k["examples"]
         )
         paths = stroke_data[k["char"]]["paths"]
@@ -274,6 +276,24 @@ def build_lesson_html(
             </div>
         </div>''')
     kanji_html = "\n".join(kanji_cards_html)
+    supplement_html = ""
+    if kanji_supplement:
+        word_rows = "".join(
+            f'<tr data-word="{escape(item["word"], quote=True)}"><td>{index}</td>'
+            f'<td lang="ja">{escape(item["word"])}</td><td lang="ja">{escape(item["kana"])}</td>'
+            f'<td>{escape(item["mean"])}'
+            + (f'<small class="kanji-example-note">{escape(item["note"])}</small>' if item.get("note") else "") + '</td></tr>'
+            for index, item in enumerate(kanji_supplement, 1)
+        )
+        supplement_html = f'''        <details class="kanji-wordlist" open>
+            <summary>Danh sách bổ sung Bài {lesson_num}: {len(kanji_supplement)} từ Kanji</summary>
+            <p>Danh sách bạn bổ sung được giữ theo đúng thứ tự. Các chữ trong từ cũng có thẻ On/Kun và hướng dẫn nét vẽ bên dưới. Trên điện thoại, vuốt ngang bảng để xem đủ các cột.</p>
+            <div class="kanji-word-table-wrap" tabindex="0" role="region" aria-label="Bảng từ Kanji Bài {lesson_num}, có thể cuộn ngang"><table class="kanji-word-table" aria-label="Danh sách Kanji bổ sung Bài {lesson_num}">
+                <thead><tr><th scope="col">STT</th><th scope="col">Từ Kanji</th><th scope="col">Hiragana</th><th scope="col">Nghĩa tiếng Việt / lưu ý</th></tr></thead>
+                <tbody>{word_rows}</tbody>
+            </table></div>
+        </details>
+'''
 
     if section_links:
         sec_links_html = "\n        ".join(section_links)
@@ -311,7 +331,7 @@ def build_lesson_html(
     <script src="../assets/js/audio-engine.js?v=2"></script>
     <link rel="stylesheet" href="../assets/css/lesson-a2-core.css?v=1">
     <link rel="stylesheet" href="../assets/css/site-theme.css?v={site_theme_version}">
-    <link rel="stylesheet" href="../assets/css/lesson-a2-2.css?v=2">
+    <link rel="stylesheet" href="../assets/css/lesson-a2-2.css?v=3">
 </head>
 <body class="lesson-a2-2">
 
@@ -427,9 +447,9 @@ def build_lesson_html(
             <span class="section-tag">Chữ đơn · On / Kun</span>
         </div>
         <p>Học từng chữ trước, sau đó đọc từ ví dụ. On thường viết bằng katakana, Kun bằng hiragana; dấu chấm phân cách phần đuôi kana (ví dụ あつ.い → 暑い). Dấu — nghĩa là từ điển không liệt kê âm đó. Cách đọc của cả từ có thể có biến âm hoặc cách đọc đặc biệt; không ghép âm máy móc.</p>
-        <p class="kanji-source">Từ ví dụ: Japan Foundation. Âm đọc và số nét: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
+        <p class="kanji-source">Từ ví dụ: Japan Foundation và danh sách bổ sung của người học (Bài 5–10). Âm đọc và số nét: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
         <p class="kanji-source">Nét vẽ: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Nét mới tô đỏ; vuốt dải hình để xem tiếp, hoặc mở phần phát nét và tập viết.</p>
-        <div class="kanji-grid">
+{supplement_html}        <div class="kanji-grid">
 {kanji_html}
         </div>
     </section>

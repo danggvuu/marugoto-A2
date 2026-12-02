@@ -40,6 +40,15 @@
 .lesson-a2-2 #sec-kanji .kanji-readings { font-size: 1.05rem; line-height: 1.7; }
 .lesson-a2-2 #sec-kanji .kanji-info ul { padding-left: 1.2em; margin-top: 6px; }
 .lesson-a2-2 #sec-kanji .kanji-source { font-size: .85rem; margin-top: 10px; }
+.lesson-a2-2 .kanji-wordlist { margin: 18px 0; }
+.lesson-a2-2 .kanji-wordlist summary { cursor: pointer; font-weight: 700; }
+.lesson-a2-2 .kanji-wordlist p { margin: 12px 0; }
+.lesson-a2-2 .kanji-word-table-wrap { overflow-x: auto; max-width: 100%; }
+.lesson-a2-2 .kanji-word-table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; }
+.lesson-a2-2 .kanji-word-table :is(th, td) { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.lesson-a2-2 .kanji-word-table th { background: #f1f5f9; color: #334155; }
+.lesson-a2-2 .kanji-word-table td[lang="ja"] { font-size: 1.05rem; min-width: 7em; }
+.lesson-a2-2 .kanji-example-note { display: block; margin-top: 5px; color: #475569; line-height: 1.6; }
 .lesson-a2-2 #sec-kanji .kanji-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .lesson-a2-2 .kanji-writing-guide { margin-top: 12px; }
 .lesson-a2-2 .kanji-writing-guide summary { cursor: pointer; color: #334155; font-weight: 700; }

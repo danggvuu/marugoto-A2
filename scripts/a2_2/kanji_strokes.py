@@ -28,16 +28,14 @@ LICENSE_URL = "https://creativecommons.org/licenses/by-sa/3.0/"
 USER_AGENT = "Mozilla/5.0"
 MAX_WORKERS = 8
 RETRIES = 3
-EXPECTED_CHARACTERS = 202
 
 
 def load_reference(root=ROOT):
     """Read the dictionary snapshot used for the stroke-count comparison."""
     reference = json.loads((Path(root) / REFERENCE.relative_to(ROOT)).read_text(encoding="utf-8"))
     characters = reference.get("characters")
-    if not isinstance(characters, dict) or len(characters) != EXPECTED_CHARACTERS:
-        actual = len(characters) if isinstance(characters, dict) else 0
-        raise ValueError(f"Expected {EXPECTED_CHARACTERS} reference characters, found {actual}")
+    if not isinstance(characters, dict) or not characters:
+        raise ValueError("Dictionary reference must contain Kanji characters")
     for char, item in characters.items():
         if len(char) != 1 or not isinstance(item.get("stroke_count"), int) or item["stroke_count"] < 1:
             raise ValueError(f"Invalid reference entry: {char!r}")
@@ -160,18 +158,20 @@ def write_javascript(characters, root=ROOT):
     path.write_text(javascript, encoding="utf-8")
 
 
-def refresh_snapshot(root=ROOT):
+def refresh_snapshot(root=ROOT, missing_only=False):
     """Download all reference characters, validate them, then write both outputs."""
     reference = load_reference(root)
     expected = reference["characters"]
-    results = {}
+    cached = load_snapshot(root)["characters"] if missing_only else {}
+    results = {char: item for char, item in cached.items()
+               if char in expected and len(item["paths"]) == expected[char]["stroke_count"]}
     mismatches = []
     errors = []
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         futures = {
             executor.submit(_fetch_character, char, item["stroke_count"]): char
-            for char, item in expected.items()
+            for char, item in expected.items() if char not in results
         }
         for future in as_completed(futures):
             char = futures[future]
@@ -225,9 +225,10 @@ def main():
         action="store_true",
         help="download official KanjiVG SVGs and replace the checked-in snapshot",
     )
+    parser.add_argument("--missing-only", action="store_true", help="reuse existing strokes and download only missing characters")
     args = parser.parse_args()
     if args.refresh:
-        refresh_snapshot()
+        refresh_snapshot(missing_only=args.missing_only)
     else:
         snapshot = load_snapshot()
         validate_snapshot()

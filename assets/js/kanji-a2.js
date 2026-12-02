@@ -41,7 +41,7 @@ function render121Table() {
                 <td><strong class="lookup-char" lang="ja">${item.char}</strong><span>${item.strokes} nét</span></td>
                 <td class="lookup-readings"><div><strong>On:</strong> <span lang="ja">${item.on}</span></div><div><strong>Kun:</strong> <span lang="ja">${item.kun}</span></div></td>
                 <td><strong>${item.meaning}</strong><ul class="lookup-examples">${item.examples.map((ex, i) =>
-                    `<li><span lang="ja">${ex.word}（${ex.reading}）</span>: ${ex.vi} <button type="button" class="btn-sound-small" data-example="${i}" aria-label="Nghe ${ex.word}">Nghe</button></li>`
+                    `<li><span lang="ja">${ex.word}（${ex.reading}）</span>: ${ex.vi} <button type="button" class="btn-sound-small" data-example="${i}" aria-label="Nghe ${ex.word}">Nghe</button>${ex.note ? `<small class="kanji-example-note">${ex.note}</small>` : ''}</li>`
                 ).join('')}</ul></td>
                 <td>Hán Việt: ${item.hv}</td>
                 <td><button type="button" class="btn-lookup-writing">Xem nét & tập viết</button></td>`;
@@ -863,7 +863,7 @@ function renderCards(data, preserveScroll = false) {
         card.dataset.index = globalIndex;
 
         const examplesHtml = item.examples.map(ex => 
-            `<div class="example-line">• <span class="example-jp" style="cursor:pointer;" onclick="speakJapanese('${ex.reading}', this)" title="Nghe cách đọc ${ex.reading}">${ex.word}（${ex.reading}）</span> <button type="button" class="fc-speaker-btn" style="width:24px; height:24px; font-size:12px; margin-left:4px; vertical-align:middle;" onclick="speakJapanese('${ex.reading}', this)" title="Nghe cách đọc ${ex.reading}">🔊</button> : ${ex.vi}</div>`
+            `<div class="example-line">• <span class="example-jp" style="cursor:pointer;" onclick="speakJapanese('${ex.reading}', this)" title="Nghe cách đọc ${ex.reading}">${ex.word}（${ex.reading}）</span> <button type="button" class="fc-speaker-btn" style="width:24px; height:24px; font-size:12px; margin-left:4px; vertical-align:middle;" onclick="speakJapanese('${ex.reading}', this)" title="Nghe cách đọc ${ex.reading}">🔊</button> : ${ex.vi}${ex.note ? `<small class="kanji-example-note">${ex.note}</small>` : ''}</div>`
         ).join('');
 
         card.innerHTML = `
