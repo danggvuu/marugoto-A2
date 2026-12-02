@@ -40,6 +40,22 @@
 .lesson-a2-2 #sec-kanji .kanji-readings { font-size: 1.05rem; line-height: 1.7; }
 .lesson-a2-2 #sec-kanji .kanji-info ul { padding-left: 1.2em; margin-top: 6px; }
 .lesson-a2-2 #sec-kanji .kanji-source { font-size: .85rem; margin-top: 10px; }
+.lesson-a2-2 #sec-kanji .kanji-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.lesson-a2-2 .kanji-writing-guide { margin-top: 12px; }
+.lesson-a2-2 .kanji-writing-guide summary { cursor: pointer; color: #334155; font-weight: 700; }
+.lesson-a2-2 .kanji-stroke-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.lesson-a2-2 .kanji-stroke-diagrams {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    overflow-x: auto;
+    padding: 8px 2px;
+    margin: 4px 0;
+}
+.lesson-a2-2 .kanji-stroke-diagrams li { flex: 0 0 64px; text-align: center; font-size: .75rem; color: #475569; }
+.lesson-a2-2 .kanji-stroke-diagrams svg { display: block; width: 64px; height: 64px; border: 1px solid #cbd5e1; border-radius: 5px; }
+.lesson-a2-2 .kanji-writing-link { display: inline-flex; align-items: center; min-height: 44px; color: #1d4ed8; font-weight: 700; }
+.lesson-a2-2 :is(.kanji-writing-link, .kanji-stroke-diagrams, .kanji-writing-guide summary):focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 @media (max-width: 600px) {
     .lesson-a2-2 .quiz-opts { grid-template-columns: minmax(0, 1fr); }
 }

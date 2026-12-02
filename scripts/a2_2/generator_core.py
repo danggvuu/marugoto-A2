@@ -236,6 +236,7 @@ def build_lesson_html(
 ):
     grammar_html = "\n".join(grammar_blocks)
 
+    stroke_data = json.loads((ROOT / "data/reference/kanji_strokes_a2_2.json").read_text(encoding="utf-8"))["characters"]
     kanji_cards_html = []
     for k in kanji_cards:
         if len(k.get("char", "")) != 1:
@@ -243,6 +244,18 @@ def build_lesson_html(
         examples = "".join(
             f'<li><span lang="ja">{escape(ex["word"])} ({escape(ex["reading"])})</span>: {escape(ex["vi"])}</li>'
             for ex in k["examples"]
+        )
+        paths = stroke_data[k["char"]]["paths"]
+        if len(paths) != k["strokes"]:
+            raise ValueError(f"Stroke count mismatch for {k['char']}")
+        stroke_id = f"lesson-{lesson_num}-{ord(k['char']):x}"
+        definitions = "".join(f'<path id="{stroke_id}-{i}" d="{escape(path, quote=True)}"/>' for i, path in enumerate(paths))
+        steps = "".join(
+            f'<li><svg viewBox="0 0 109 109" role="img" aria-label="{k["char"]}: nét {step + 1}/{len(paths)}">'
+            + '<path d="M54.5 0V109M0 54.5H109" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>'
+            + '<g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">'
+            + "".join(f'<use href="#{stroke_id}-{i}" stroke="{"#e74c3c" if i == step else "#334155" if i < step else "#e2e8f0"}"/>' for i in range(len(paths)))
+            + f'</g></svg><span>Nét {step + 1}</span></li>' for step in range(len(paths))
         )
         kanji_cards_html.append(f'''        <div class="kanji-detail-card" data-kanji="{k["char"]}">
             <div class="kanji-big-char" lang="ja">{k["char"]}</div>
@@ -252,6 +265,12 @@ def build_lesson_html(
                 <div class="kanji-readings"><strong>On (âm Hán):</strong> <span lang="ja">{escape(k["on"])}</span><br>
                     <strong>Kun (âm Nhật):</strong> <span lang="ja">{escape(k["kun"])}</span></div>
                 <strong>Từ ví dụ trong bài:</strong><ul>{examples}</ul>
+                <details class="kanji-writing-guide" open>
+                    <summary>Thứ tự nét vẽ ({k["strokes"]} nét)</summary>
+                    <svg class="kanji-stroke-defs" aria-hidden="true"><defs>{definitions}</defs></svg>
+                    <ol class="kanji-stroke-diagrams" aria-label="Thứ tự viết chữ {k["char"]}" tabindex="0">{steps}</ol>
+                    <a class="kanji-writing-link" href="../kanji_a2.html?course=A2_2&amp;lesson={lesson_num}&amp;char={k["char"]}#tab-cards">Phát nét vẽ &amp; tập viết chữ {k["char"]}</a>
+                </details>
             </div>
         </div>''')
     kanji_html = "\n".join(kanji_cards_html)
@@ -292,7 +311,7 @@ def build_lesson_html(
     <script src="../assets/js/audio-engine.js?v=2"></script>
     <link rel="stylesheet" href="../assets/css/lesson-a2-core.css?v=1">
     <link rel="stylesheet" href="../assets/css/site-theme.css?v={site_theme_version}">
-    <link rel="stylesheet" href="../assets/css/lesson-a2-2.css?v=1">
+    <link rel="stylesheet" href="../assets/css/lesson-a2-2.css?v=2">
 </head>
 <body class="lesson-a2-2">
 
@@ -306,7 +325,7 @@ def build_lesson_html(
         <a href="#sec-verb-lab" class="sec-link">🔬 Biến Thể Động Từ</a>
         <a href="#sec-vocab" class="sec-link">🎴 {vocab_count} Flashcard</a>
         <a href="#sec-typing-practice" class="sec-link">⌨️ Luyện Gõ Từ Vựng</a>
-{sentence_link}        <a href="#sec-kanji" class="sec-link">⛩️ {kanji_count} Từ Kanji</a>
+{sentence_link}        <a href="#sec-kanji" class="sec-link">⛩️ {kanji_count} Chữ Kanji</a>
         <a href="#sec-quiz" class="sec-link">📝 Mini Test {quiz_count} Câu</a>
     </div>
 
@@ -409,6 +428,7 @@ def build_lesson_html(
         </div>
         <p>Học từng chữ trước, sau đó đọc từ ví dụ. On thường viết bằng katakana, Kun bằng hiragana; dấu chấm phân cách phần đuôi kana (ví dụ あつ.い → 暑い). Dấu — nghĩa là từ điển không liệt kê âm đó. Cách đọc của cả từ có thể có biến âm hoặc cách đọc đặc biệt; không ghép âm máy móc.</p>
         <p class="kanji-source">Từ ví dụ: Japan Foundation. Âm đọc và số nét: <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC / EDRDG</a> qua <a href="https://kanjiapi.dev/">kanjiapi.dev</a>, <a href="https://www.edrdg.org/edrdg/licence.html">CC BY-SA 4.0</a>.</p>
+        <p class="kanji-source">Nét vẽ: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Nét mới tô đỏ; vuốt dải hình để xem tiếp, hoặc mở phần phát nét và tập viết.</p>
         <div class="kanji-grid">
 {kanji_html}
         </div>

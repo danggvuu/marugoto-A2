@@ -85,21 +85,21 @@ def update_kanji_html():
     html_path = ROOT / "kanji_a2.html"
     content = html_path.read_text(encoding="utf-8")
     
-    source = json.loads((ROOT / "data/generated/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
-    counts = {lesson: len(source[f"lesson_{lesson}"]) for lesson in range(1, 19)}
+    characters = json.loads((ROOT / "data/generated/kanji_characters_a2_2.json").read_text(encoding="utf-8"))
+    counts = {lesson: sum(item["lesson"] == f"A2-2 L{lesson}" for item in characters) for lesson in range(1, 19)}
     runtime = (ROOT / "assets/data/kanji_a2_data.js").read_text(encoding="utf-8")
     items = json.loads(re.search(r"var VOCAB_121_DATA = (\[.*?\]);", runtime)[1])
-    total_count = len(items)
+    total_count = sum(not str(item["lesson"]).startswith("A2-2") for item in items) + len(characters)
     a2_2_count = sum(counts.values())
-    content = re.sub(r">🎴 \d+ Mục Từ Kanji · A2-1 &amp; A2-2<",
-                     f">🎴 {total_count} Mục Từ Kanji · A2-1 &amp; A2-2<", content)
-    content = re.sub(r"\d+ mục (?:Kanji )?A2-2 bài \d+–\d+\.",
-                     f"{a2_2_count} mục Kanji A2-2 bài 1–18.", content)
+    content = re.sub(r">\d+ Mục Tra Cứu Kanji · A2-1 &amp; A2-2<",
+                     f">{total_count} Mục Tra Cứu Kanji · A2-1 &amp; A2-2<", content)
+    content = re.sub(r"\d+ thẻ chữ Hán A2-2 bài \d+–\d+\.",
+                     f"{a2_2_count} thẻ chữ Hán A2-2 bài 1–18.", content)
     content = re.sub(r"Tất Cả \(\d+\)", f"Tất Cả ({total_count})", content)
-    content = re.sub(r"Trọn Bộ A2-2 \(\d+\)", f"Trọn Bộ A2-2 ({a2_2_count})", content)
+    content = re.sub(r"Trọn Bộ A2-2 \(\d+ chữ\)", f"Trọn Bộ A2-2 ({a2_2_count} chữ)", content)
     for lesson, count in counts.items():
-        pattern = rf"(onclick=\"filter121Vocab\('A2-2 L{lesson}', this\)\">Bài {lesson} )\(\d+\)"
-        content = re.sub(pattern, lambda match: match[1] + f"({count})", content)
+        pattern = rf"(onclick=\"filter121Vocab\('A2-2 L{lesson}', this\)\">Bài {lesson} )\(\d+ chữ\)"
+        content = re.sub(pattern, lambda match: match[1] + f"({count} chữ)", content)
     html_path.write_text(content, encoding="utf-8")
     print(f"Updated {html_path} with counts for all 18 A2-2 lessons!")
 

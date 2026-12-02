@@ -430,19 +430,19 @@ def sync_kanji_data():
     js_path.write_text(updated_content, encoding="utf-8")
     print(f"Updated {js_path} with total {len(total_data)} Kanji entries!")
 
-    update_kanji_html(len(total_data), len(new_items))
+    update_kanji_html(len(cleaned_data) + len(character_cards), len(character_cards))
 
 
 def update_kanji_html(total_count, a2_2_count):
     html_path = ROOT / "kanji_a2.html"
     content = html_path.read_text(encoding="utf-8")
-    content = re.sub(r">🎴 \d+ Mục Từ Kanji · A2-1 &amp; A2-2<", f">🎴 {total_count} Mục Từ Kanji · A2-1 &amp; A2-2<", content)
-    content = re.sub(r"121 mục A2-1 bài 11–18 và \d+ mục A2-2 bài 1–2\.", f"121 mục A2-1 bài 11–18 và {a2_2_count} mục Kanji A2-2 bài 1–18.", content)
+    content = re.sub(r">\d+ Mục Tra Cứu Kanji · A2-1 &amp; A2-2<", f">{total_count} Mục Tra Cứu Kanji · A2-1 &amp; A2-2<", content)
+    content = re.sub(r"\d+ thẻ chữ Hán A2-2 bài 1–18\.", f"{a2_2_count} thẻ chữ Hán A2-2 bài 1–18.", content)
     content = re.sub(r"Tất Cả \(\d+\)", f"Tất Cả ({total_count})", content)
-    content = re.sub(r"Trọn Bộ A2-2 \(\d+\)", f"Trọn Bộ A2-2 ({a2_2_count})", content)
+    content = re.sub(r"Trọn Bộ A2-2 \(\d+ chữ\)", f"Trọn Bộ A2-2 ({a2_2_count} chữ)", content)
 
     lesson_buttons = "\n".join(
-        f'''                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L{cfg['num']}', this)">Bài {cfg['num']} ({len(cfg['kanji_list'])})</button>'''
+        f'''                <button type="button" class="filter-121-btn" style="padding: 2px 8px; font-size: 0.78rem;" onclick="filter121Vocab('A2-2 L{cfg['num']}', this)">Bài {cfg['num']} ({len(cfg['kanji_cards'])} chữ)</button>'''
         for cfg in LESSONS_CONFIG
     )
     pattern = r"(<!-- Quick Filter by A2-2 Specific Lesson -->\s*<div[^>]*>).*?(\n\s*</div>)"
