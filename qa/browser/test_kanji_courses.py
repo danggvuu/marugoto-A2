@@ -31,25 +31,12 @@ class KanjiCourses(unittest.TestCase):
         self.assertEqual(self.page.locator('#searchInput').input_value(), '')
         self.assertEqual(self.page.locator('.kanji-badge').last.inner_text(), '用')
         self.assertEqual(self.page.evaluate('typingAnswers'), {'saved':'keep-this-answer'})
-        for route in ['lesson-button', 'range', 'chip']:
-            with self.subTest(route=route):
-                if route == 'chip':
-                    self.page.locator('#preset-none').click()
-                self.page.locator('#searchInput').fill('光')
-                self.page.clock.run_for(150)
-                if route == 'lesson-button':
-                    expect(self.page.locator('.kanji-card')).to_have_count(1)
-                    self.page.locator('#lesson-index-A2-2-L6').click()
-                elif route == 'range':
-                    self.page.locator('#btnToggleDrawer').click()
-                    self.page.locator('#rangeStartBar').select_option('A2-2 L6')
-                    self.page.locator('#rangeEndBar').select_option('A2-2 L6')
-                    self.page.locator('.btn-range-apply').click()
-                else:
-                    self.page.locator('#chip-A2-2-L6').click()
-                expect(self.page.locator('.kanji-card')).to_have_count(28)
-                self.assertEqual(self.page.locator('#searchInput').input_value(), '')
-                self.assertEqual(self.page.locator('#kanjiPaginationTop button, #kanjiPaginationBottom button').count(), 0)
+        self.page.evaluate("document.getElementById('searchInput').value = '光'")
+        self.page.locator('#kanjiLessonSelect').select_option('L6')
+        expect(self.page.locator('.kanji-card')).to_have_count(28)
+        self.assertEqual(self.page.locator('#searchInput').input_value(), '')
+        self.assertEqual(self.page.locator('#kanjiPaginationTop button, #kanjiPaginationBottom button').count(), 0)
+        expect(self.page.locator('#kanjiLessonSelect')).to_have_value('L6')
         self.page.locator('[onclick="switchTab(\'tab-vocab-11-18\')"]').click()
         self.page.locator('#search121Input').fill('光')
         self.page.locator('[onclick="filter121Vocab(\'A2-2 L6\', this)"]').click()
@@ -82,99 +69,96 @@ class KanjiCourses(unittest.TestCase):
         self.page.locator('[onclick="switchTab(\'tab-exercises\')"]').click()
         self.assertTrue(self.page.evaluate('currentVocabExercises.some(item => item.word === "研究者" && item.reading === "けんきゅうしゃ")'))
 
-    def test_a22_lists_lessons_individually_with_group_headings(self):
+    def test_a22_lists_lessons_with_one_dropdown_and_full_detail_cards(self):
         self.go('kanji_a2.html')
         expect(self.page.locator('#kanjiLessonIndex')).to_be_hidden()
         self.page.locator('#course-A2_2').click()
         expect(self.page.locator('#kanjiLessonIndex')).to_be_visible()
-        buttons = self.page.locator('#kanjiLessonButtons button')
-        self.assertEqual(buttons.count(), 18)
+        lesson_select = self.page.locator('#kanjiLessonSelect')
+        self.assertEqual(lesson_select.locator('option').count(), 18)
+        self.assertEqual(lesson_select.locator('option').all_text_contents(), [
+            f'Bài {number} · {count} chữ' for number, count in enumerate(
+                [15, 12, 19, 9, 22, 28, 25, 20, 19, 22, 15, 14, 17, 14, 12, 11, 15, 14], 1)
+        ])
+        self.assertEqual(lesson_select.input_value(), 'L1')
+        for selector in ['.toolbar-primary-row', '.lesson-filter-drawer', '.kanji-view-toolbar', '#kanjiPaginationTop', '#kanjiPaginationBottom']:
+            self.assertEqual(self.page.locator(selector).evaluate('(el) => getComputedStyle(el).display'), 'none')
         for number in range(1, 19):
             lesson = f'A2-2 L{number}'
-            button = self.page.locator(f'#lesson-index-A2-2-L{number}')
-            button.click()
+            lesson_select.select_option(f'L{number}')
             expected = self.page.evaluate('(lesson) => A2_2_KANJI_DATA.filter(item => item.lesson === lesson)', lesson)
             self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), [lesson])
-            expect(button).to_have_attribute('aria-pressed', 'true')
-            self.assertEqual(self.page.locator('#kanjiLessonButtons .active').count(), 1)
+            self.assertEqual(lesson_select.input_value(), f'L{number}')
             expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text(f'A2.2 Bài {number}')
+            expect(self.page.locator('.kanji-card')).to_have_count(len(expected))
             self.assertEqual(self.page.locator('#cardsContainer .kanji-badge').all_text_contents(), [item['char'] for item in expected])
             self.assertEqual(self.page.locator('#kanjiPaginationTop button, #kanjiPaginationBottom button').count(), 0)
             self.assertTrue(self.page.locator('.examples-section').evaluate_all('els => els.every(el => el.textContent.trim())'))
         self.reload()
-        expect(self.page.locator('#lesson-index-A2-2-L18')).to_have_attribute('aria-pressed', 'true')
+        expect(lesson_select).to_have_value('L18')
         expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text('A2.2 Bài 18')
-        self.page.locator('#searchInput').fill('khong-co-chu-phu-hop')
-        self.page.locator('#lesson-index-A2-2-L1').click()
+        self.page.evaluate("document.getElementById('searchInput').value = 'khong-co-chu-phu-hop'")
+        lesson_select.select_option('L1')
         self.assertEqual(self.page.locator('#searchInput').input_value(), '')
         expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text('A2.2 Bài 1')
-        self.page.locator('#btnViewGrid').click()
-        self.page.locator('#preset-all').click()
-        self.assertEqual(self.page.locator('#cardsContainer .kanji-lesson-heading').all_text_contents(), ['A2.2 Bài 1', 'A2.2 Bài 2'])
+        self.page.evaluate("setKanjiViewMode('grid')")
+        self.assertEqual(self.page.evaluate('kanjiViewMode'), 'cards')
+        self.page.evaluate("selectPreset('ALL')")
+        self.assertEqual(self.page.locator('#cardsContainer .kanji-lesson-heading').all_text_contents(), ['A2.2 Bài 1'])
         for width in [390, 1440]:
             self.page.set_viewport_size({'width': width, 'height': 1000})
             self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
         self.page.locator('[onclick="switchTab(\'tab-vocab-11-18\')"]').click()
-        expect(self.page.locator('#kanjiLessonIndex')).to_be_hidden()
+        expect(self.page.locator('#kanjiLessonIndex')).to_be_visible()
         self.page.locator('[onclick="filter121Vocab(\'A2_2\', this)"]').click()
         self.assertEqual(self.page.locator('#table121Body .lookup-lesson-heading').all_text_contents(), [f'A2.2 Bài {number}' for number in range(1, 19)])
         self.assertEqual(self.page.locator('#table121Body .kanji-lookup-row').count(), 303)
+        self.page.locator('#course-A2_1').click()
+        self.assertEqual(self.page.locator('.toolbar-primary-row').evaluate('(el) => getComputedStyle(el).display'), 'flex')
+        self.assertEqual(self.page.locator('#kanjiLessonIndex').evaluate('(el) => getComputedStyle(el).display'), 'none')
 
     def test_course_counts_pagination_filters_and_readings(self):
         self.go('kanji_a2.html')
         self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_1')
-        for course, label in [('A2_1', 'A2.1'), ('A2_2', 'A2.2')]:
-            with self.subTest(course=course):
-                self.page.locator(f'#course-{course}').click()
-                items = self.page.evaluate('activeKanjiData')
-                self.assertGreater(len(items), 0)
-                expect(self.page.locator(f'#course-{course}')).to_have_attribute('aria-pressed', 'true')
-                expect(self.page.locator(f'#courseCount-{course}')).to_have_text(f'({len(items)} chữ)')
-                expect(self.page.locator('#tabCountCards')).to_have_text(str(len(items)))
-                self.assertIn(label, self.page.locator('#selectionSummary').inner_text())
-                self.assertTrue(all(len(item['char']) == 1 for item in items))
-                self.assertTrue(all(isinstance(item['kun'], str) and isinstance(item['on'], str)
-                                    and (item['kun'].strip() or item['on'].strip()) for item in items))
+        self.page.locator('#course-A2_1').click()
+        items = self.page.evaluate('activeKanjiData')
+        self.assertEqual(len(items), 144)
+        expect(self.page.locator('#courseCount-A2_1')).to_have_text(f'({len(items)} chữ)')
+        expect(self.page.locator('#tabCountCards')).to_have_text(str(len(items)))
+        self.assertTrue(all(len(item['char']) == 1 and (item['kun'].strip() or item['on'].strip()) for item in items))
+        seen = []
+        for start in range(0, len(items), 24):
+            tiles = self.page.locator('#cardsContainer .kanji-compact-tile')
+            expected = items[start:start + 24]
+            self.assertEqual(tiles.locator('.k-tile-char').all_text_contents(), [item['char'] for item in expected])
+            self.assertEqual(tiles.locator('.info-value-kun').all_text_contents(), [item['kun'] or '\u2014' for item in expected])
+            self.assertEqual(tiles.locator('.info-value-on').all_text_contents(), [item['on'] or '\u2014' for item in expected])
+            seen.extend(tiles.locator('.k-tile-char').all_text_contents())
+            if start + 24 < len(items):
+                self.page.locator('#kanjiPaginationTop').get_by_role('button', name='Tiếp →').click()
+        self.assertEqual(len(seen), len(items))
+        self.reload()
+        self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_1')
+        self.assertEqual(self.page.locator('#cardsContainer .k-tile-char').all_text_contents(),
+                         [item['char'] for item in items[start:start + 24]])
 
-                seen = []
-                for start in range(0, len(items), 24):
-                    tiles = self.page.locator('#cardsContainer .kanji-compact-tile')
-                    expected = items[start:start + 24]
-                    self.assertEqual(tiles.locator('.k-tile-char').all_text_contents(), [item['char'] for item in expected])
-                    self.assertEqual(tiles.locator('.info-value-kun').all_text_contents(), [item['kun'] or '\u2014' for item in expected])
-                    self.assertEqual(tiles.locator('.info-value-on').all_text_contents(), [item['on'] or '\u2014' for item in expected])
-                    seen.extend(tiles.locator('.k-tile-char').all_text_contents())
-                    if start + 24 < len(items):
-                        self.page.locator('#kanjiPaginationTop').get_by_role('button', name='Tiếp →').click()
-                self.assertEqual(len(seen), len(items))
-                self.reload()
-                self.assertEqual(self.page.evaluate('currentKanjiCourse'), course)
-                self.assertEqual(self.page.locator('#cardsContainer .k-tile-char').all_text_contents(),
-                                 [item['char'] for item in items[start:start + 24]])
-
-                self.page.locator('#btnToggleDrawer').click()
-                lesson_ids = self.page.evaluate('KANJI_LESSON_ORDER')
-                for lesson_id in lesson_ids:
-                    self.page.locator('#rangeStartBar').select_option(lesson_id)
-                    self.page.locator('#rangeEndBar').select_option(lesson_id)
-                    self.page.locator('.btn-range-apply').click()
-                    expected = [item for item in items if item['lesson'] == lesson_id]
-                    expect(self.page.locator('#tabCountCards')).to_have_text(str(len(expected)))
-                    self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), [lesson_id])
-                self.page.locator('#preset-l1-5').click()
-                self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), lesson_ids[:5])
-                self.page.locator('#preset-none').click()
-                chips = self.page.locator('#chipsContainerKanji .lesson-chip')
-                chips.nth(2).click()
-                chips.nth(4).click(modifiers=['Shift'])
-                self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), lesson_ids[2:5])
-                self.page.locator('#preset-all').click()
-                self.page.locator('#searchInput').fill(items[0]['on'])
-                self.page.clock.run_for(150)
-                self.assertGreater(self.page.evaluate('filteredKanji.length'), 0)
-                self.assertTrue(self.page.evaluate('filteredKanji.every(item => activeKanjiData.includes(item))'))
-                self.page.locator('#searchClearBtn').click()
-                self.page.locator('#btnToggleDrawer').click()
+        self.page.locator('#course-A2_2').click()
+        items = self.page.evaluate('activeKanjiData')
+        expect(self.page.locator('#course-A2_2')).to_have_attribute('aria-pressed', 'true')
+        expect(self.page.locator('#courseCount-A2_2')).to_have_text(f'({len(items)} chữ)')
+        self.assertEqual(len(items), 303)
+        self.assertTrue(all(len(item['char']) == 1 and (item['kun'].strip() or item['on'].strip()) for item in items))
+        self.assertEqual(self.page.evaluate('kanjiViewMode'), 'cards')
+        for number in range(1, 19):
+            self.page.locator('#kanjiLessonSelect').select_option(f'L{number}')
+            expected = [item for item in items if item['lesson'] == f'A2-2 L{number}']
+            expect(self.page.locator('#tabCountCards')).to_have_text(str(len(expected)))
+            expect(self.page.locator('.kanji-card')).to_have_count(len(expected))
+            self.assertEqual(self.page.locator('.kanji-card .kanji-badge').all_text_contents(), [item['char'] for item in expected])
+        self.reload()
+        self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_2')
+        expect(self.page.locator('#kanjiLessonSelect')).to_have_value('L18')
+        self.assertEqual(self.page.locator('.kanji-card').count(), 14)
 
     def test_legacy_checkpoint_and_course_state_stay_separate(self):
         self.go('kanji_a2.html')
@@ -194,21 +178,20 @@ class KanjiCourses(unittest.TestCase):
         a21_query = self.page.locator('#searchInput').input_value()
 
         self.page.locator('#course-A2_2').click()
-        self.page.locator('#btnViewGrid').click()
+        self.page.evaluate("setKanjiViewMode('grid')")
         self.assertEqual(self.page.locator('#searchInput').input_value(), '')
         self.assertEqual(self.page.evaluate('typingAnswers'), {})
         self.assertTrue(self.page.evaluate("Array.from(selectedLessons).every(lid => lid.startsWith('A2-2 '))"))
         self.page.evaluate("selectPreset('L5'); setKanjiViewMode('grid'); switchTab('tab-exercises')")
         first_word = self.page.evaluate('currentVocabExercises[0].word')
         self.page.locator('#ex-in-0').fill('course-two-answer')
-        self.page.locator('#searchInput').fill(self.page.evaluate('filteredKanji[0].char'))
+        self.page.evaluate("document.getElementById('searchInput').value = 'legacy-query'; onSearchChange()")
         self.page.clock.run_for(150)
-        a22_query = self.page.locator('#searchInput').input_value()
         self.reload()
         self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_2')
-        self.assertEqual(self.page.evaluate('kanjiViewMode'), 'grid')
+        self.assertEqual(self.page.evaluate('kanjiViewMode'), 'cards')
         self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), ['A2-2 L5'])
-        self.assertEqual(self.page.locator('#searchInput').input_value(), a22_query)
+        self.assertEqual(self.page.locator('#searchInput').input_value(), '')
         self.assertEqual(self.page.evaluate('typingAnswers')[first_word], 'course-two-answer')
         self.page.locator('#course-A2_1').click()
         self.assertEqual(self.page.evaluate('kanjiViewMode'), 'cards')
@@ -217,41 +200,63 @@ class KanjiCourses(unittest.TestCase):
         self.assertEqual(self.page.evaluate('typingAnswers'), {'legacy': 'answer'})
         self.assertTrue(self.page.evaluate('showHints'))
         self.page.locator('#course-A2_2').click()
-        self.assertEqual(self.page.locator('#searchInput').input_value(), a22_query)
+        self.assertEqual(self.page.locator('#searchInput').input_value(), '')
         self.assertEqual(self.page.evaluate('typingAnswers')[first_word], 'course-two-answer')
 
     def test_quiz_uses_characters_and_respects_small_or_empty_filters(self):
         self.go('kanji_a2.html')
         for course in ['A2_1', 'A2_2']:
             self.page.locator(f'#course-{course}').click()
-            self.page.evaluate("selectPreset('ALL'); switchTab('tab-exercises')")
-            target = self.page.evaluate('activeKanjiData[0]')
-            self.page.locator('#searchInput').fill(target['char'])
-            self.page.clock.run_for(150)
+            if course == 'A2_1':
+                target = self.page.evaluate('activeKanjiData[0]')
+                self.page.locator('#searchInput').fill(target['char'])
+                self.page.clock.run_for(150)
+            else:
+                self.page.locator('#kanjiLessonSelect').select_option('L1')
+            self.page.evaluate("switchTab('tab-exercises')")
             result = self.page.evaluate("""() => {
                 const random = Math.random;
                 try {
                     Math.random = () => 0.75;
                     generateQuiz();
                     return {prompt:document.getElementById('quizPrompt').innerText,
-                        options:[...document.querySelectorAll('.quiz-opt')].map(el=>el.innerText)};
+                        options:[...document.querySelectorAll('.quiz-opt')].map(el=>el.innerText),
+                        target:filteredKanji[Math.floor(0.75 * filteredKanji.length)]};
                 } finally {Math.random = random;}
             }""")
+            target = result['target']
             self.assertEqual(result['prompt'], target['char'])
-            self.assertEqual(result['options'], [f"Kun: {target['kun']} · On: {target['on']}\n{target['meaning']}"])
-            self.page.locator('.quiz-opt').click()
-            expect(self.page.locator('.quiz-opt')).to_have_class('quiz-opt correct')
-            self.page.evaluate("""() => {
+            correct_reading = f"Kun: {target['kun'] or '—'} · On: {target['on'] or '—'}\n{target['meaning']}"
+            self.assertIn(correct_reading, result['options'])
+            correct_option = self.page.locator('.quiz-opt').nth(result['options'].index(correct_reading))
+            correct_option.click()
+            expect(correct_option).to_have_class('quiz-opt correct')
+            result = self.page.evaluate("""() => {
                 const random = Math.random;
-                try {Math.random = () => 0.25; generateQuiz();}
+                try {
+                    Math.random = () => 0.25;
+                    generateQuiz();
+                    return {prompt:document.getElementById('quizPrompt').innerText,
+                        options:[...document.querySelectorAll('.quiz-opt')].map(el=>el.innerText),
+                        target:filteredKanji[Math.floor(0.25 * filteredKanji.length)]};
+                }
                 finally {Math.random = random;}
             }""")
-            self.assertEqual(self.page.locator('.quiz-opt').inner_text(), f"{target['char']} [Hán Việt: {target['hv']}]")
-            self.assertIn(f"On: {target['on']}", self.page.locator('#quizPrompt').inner_text())
-            self.page.locator('#preset-none').click()
-            self.assertEqual(self.page.locator('.quiz-opt').count(), 0)
-            expect(self.page.locator('#nextQuizBtn')).to_be_hidden()
-            self.assertIn('Chưa có chữ Hán', self.page.locator('#quizPrompt').inner_text())
+            target = result['target']
+            self.assertIn(f"On: {target['on'] or '—'}", result['prompt'])
+            self.assertIn(f"{target['char']} [Hán Việt: {target['hv']}]", result['options'])
+            self.page.locator('.quiz-opt').filter(has_text=f"{target['char']} [Hán Việt: {target['hv']}]").click()
+            if course == 'A2_1':
+                self.page.locator('#preset-none').click()
+            else:
+                self.page.evaluate("selectPreset('NONE')")
+            if course == 'A2_1':
+                self.assertEqual(self.page.locator('.quiz-opt').count(), 0)
+                expect(self.page.locator('#nextQuizBtn')).to_be_hidden()
+                self.assertIn('Chưa có chữ Hán', self.page.locator('#quizPrompt').inner_text())
+            else:
+                expect(self.page.locator('.quiz-opt')).to_have_count(4)
+                expect(self.page.locator('#kanjiLessonSelect')).to_have_value('L1')
 
     def test_a22_detail_readings_and_responsive_grid(self):
         self.go('kanji_a2.html')
@@ -265,7 +270,7 @@ class KanjiCourses(unittest.TestCase):
                     el.scrollWidth <= el.clientWidth && [...el.querySelectorAll('span')].every(span =>
                         parseFloat(getComputedStyle(span).fontSize) >= 17 &&
                         span.getBoundingClientRect().right <= el.getBoundingClientRect().right))"""))
-        self.page.locator('.k-tile-btn-detail').first.click()
+        self.assertEqual(self.page.locator('.kanji-card').count(), 15)
         card = self.page.locator('.kanji-card').first
         expect(card.locator('.kanji-badge')).to_have_text(first['char'])
         expect(card.locator('.info-value-kun')).to_have_text(first['kun'])

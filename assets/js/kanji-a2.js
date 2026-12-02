@@ -178,7 +178,7 @@ function switchTab(tabId, opts) {
     const targetPanel = document.getElementById(tabId);
     if (targetPanel) targetPanel.classList.add('active');
     const lessonIndex = document.getElementById('kanjiLessonIndex');
-    if (lessonIndex) lessonIndex.hidden = currentKanjiCourse !== 'A2_2' || tabId !== 'tab-cards';
+    if (lessonIndex) lessonIndex.hidden = currentKanjiCourse !== 'A2_2';
 
     if (tabId === 'tab-exercises' && !(opts && opts.isRestore)) {
         renderTypingExercise();
@@ -258,12 +258,13 @@ function configureKanjiCourse(courseId) {
     document.getElementById('kanjiCourseTitle').textContent = `Kanji Marugoto ${course.label}`;
     document.getElementById('kanjiCourseSummary').textContent = `${activeKanjiData.length} chữ Hán · ${course.label} · Học từng chữ với âm On/Kun, xem nét và tập viết.`;
     document.getElementById('lessonFilterLabel').textContent = `⚙️ Lọc ${KANJI_LESSON_ORDER.length} bài ${course.label}`;
-    document.getElementById('kanjiLessonIndex').hidden = courseId !== 'A2_2' || currentKanjiTab !== 'tab-cards';
+    document.getElementById('kanjiExplorer').classList.toggle('kanji-simple-course', courseId === 'A2_2');
+    document.getElementById('kanjiLessonIndex').hidden = courseId !== 'A2_2';
 }
 
 function captureKanjiCourseState() {
     return {
-        lessonListVersion: 1,
+        lessonListVersion: 2,
         selectedLessons: Array.from(selectedLessons),
         searchQuery: document.getElementById('searchInput').value,
         kanjiCurrentPage,
@@ -277,13 +278,16 @@ function captureKanjiCourseState() {
 function applyKanjiCourseState(state = {}) {
     selectedLessons = new Set(Array.isArray(state.selectedLessons)
         ? state.selectedLessons.filter(lid => KANJI_LESSON_ORDER.includes(lid)) : KANJI_LESSON_ORDER);
-    const oldSingleCharacterState = currentKanjiCourse === 'A2_2' && selectedLessons.size === 1 && state.lessonListVersion !== 1;
-    const query = !oldSingleCharacterState && typeof state.searchQuery === 'string' ? state.searchQuery : '';
+    if (currentKanjiCourse === 'A2_2') {
+        const lesson = KANJI_LESSON_ORDER.find(lid => selectedLessons.has(lid)) || KANJI_LESSON_ORDER[0];
+        selectedLessons = new Set([lesson]);
+    }
+    const query = currentKanjiCourse !== 'A2_2' && typeof state.searchQuery === 'string' ? state.searchQuery : '';
     document.getElementById('searchInput').value = query;
     document.getElementById('searchClearBtn').style.display = query ? 'block' : 'none';
     kanjiCurrentPage = Number.isInteger(state.kanjiCurrentPage) ? Math.max(1, state.kanjiCurrentPage) : 1;
     if (['cards', 'grid'].includes(state.kanjiViewMode)) kanjiViewMode = state.kanjiViewMode;
-    if (oldSingleCharacterState) {
+    if (currentKanjiCourse === 'A2_2') {
         kanjiViewMode = 'cards';
         kanjiCurrentPage = 1;
     }
@@ -304,6 +308,7 @@ function setKanjiCourse(courseId) {
     initKanjiLessonChips();
     updatePresetPillsState();
     updateChipsUI();
+    if (courseId === 'A2_2') switchTab('tab-cards', {skipSave: true});
     applyLessonFilter(true);
 }
 
@@ -323,6 +328,8 @@ function openKanjiCharacter(lesson, char) {
     initKanjiLessonChips();
     updatePresetPillsState();
     updateChipsUI();
+    const lessonSelect = document.getElementById('kanjiLessonSelect');
+    if (lessonSelect) lessonSelect.value = `L${String(lesson).match(/L(\d+)$/)?.[1] || 1}`;
     applyLessonFilter();
     switchTab('tab-cards');
     history.replaceState(null, '', `${location.pathname}#tab-cards`);
@@ -352,10 +359,11 @@ function showToast(msg) {
     setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
-// Khởi tạo các Chip & Dropdown dải bài & Custom Multi-Select Dropdown một lần duy nhất
+// Khởi tạo danh sách bài và các bộ lọc dùng riêng trong A2.1.
 function initKanjiLessonChips() {
     const container = document.getElementById('chipsContainerKanji');
     const lessonButtons = document.getElementById('kanjiLessonButtons');
+    const lessonSelect = document.getElementById('kanjiLessonSelect');
     const rangeStart = document.getElementById('rangeStart');
     const rangeEnd = document.getElementById('rangeEnd');
     const rangeStartBar = document.getElementById('rangeStartBar');
@@ -364,6 +372,7 @@ function initKanjiLessonChips() {
 
     if (container) container.innerHTML = '';
     if (lessonButtons) lessonButtons.innerHTML = '';
+    if (lessonSelect) lessonSelect.innerHTML = '';
     if (rangeStart) rangeStart.innerHTML = '';
     if (rangeEnd) rangeEnd.innerHTML = '';
     if (rangeStartBar) rangeStartBar.innerHTML = '';
@@ -374,6 +383,13 @@ function initKanjiLessonChips() {
         const count = lessonCounts[lid] || 0;
         const title = KANJI_LESSON_TITLES[lid] || kanjiLessonLabel(lid);
         const domId = kanjiLessonDomId(lid);
+
+        if (lessonSelect && currentKanjiCourse === 'A2_2') {
+            const option = document.createElement('option');
+            option.value = `L${idx + 1}`;
+            option.textContent = `${kanjiLessonLabel(lid)} · ${count} chữ`;
+            lessonSelect.appendChild(option);
+        }
 
         if (lessonButtons && currentKanjiCourse === 'A2_2') {
             const button = document.createElement('button');
@@ -449,6 +465,10 @@ function initKanjiLessonChips() {
         rangeStartBar.value = KANJI_LESSON_ORDER[0];
         rangeEndBar.value = lastLesson;
     }
+    if (lessonSelect && currentKanjiCourse === 'A2_2') {
+        const selected = KANJI_LESSON_ORDER.find(lid => selectedLessons.has(lid)) || KANJI_LESSON_ORDER[0];
+        lessonSelect.value = `L${String(selected).match(/L(\d+)$/)?.[1] || 1}`;
+    }
 }
 
 // Toggle Dropdown Mở/Đóng cho Kanji
@@ -500,7 +520,12 @@ function prepareKanjiLessonList() {
     clearTimeout(kanjiSearchDebounceTimer);
     document.getElementById('searchInput').value = '';
     document.getElementById('searchClearBtn').style.display = 'none';
-    if (selectedLessons.size !== 1) return;
+    if (selectedLessons.size !== 1) {
+        selectedLessons = new Set([KANJI_LESSON_ORDER.find(lid => selectedLessons.has(lid)) || KANJI_LESSON_ORDER[0]]);
+    }
+    const selected = Array.from(selectedLessons)[0];
+    const lessonSelect = document.getElementById('kanjiLessonSelect');
+    if (lessonSelect) lessonSelect.value = `L${String(selected).match(/L(\d+)$/)?.[1] || 1}`;
     kanjiViewMode = 'cards';
     document.getElementById('btnViewCards').classList.add('active');
     document.getElementById('btnViewGrid').classList.remove('active');
@@ -540,6 +565,18 @@ function onRangeDropdownChange() {
 function selectPreset(type) {
     selectedLessons.clear();
 
+    if (currentKanjiCourse === 'A2_2') {
+        const lessonNumber = Number(String(type).match(/^L(\d+)$/)?.[1]);
+        const lesson = KANJI_LESSON_ORDER[lessonNumber - 1] || KANJI_LESSON_ORDER[0];
+        selectedLessons.add(lesson);
+        lastClickedLessonIdx = -1;
+        prepareKanjiLessonList();
+        updatePresetPillsState();
+        updateChipsUI();
+        applyLessonFilter();
+        return;
+    }
+
     const range = type.match(/^L(\d+)(?:_(\d+))?$/);
     KANJI_LESSON_ORDER.forEach((lid, idx) => {
         if (type === 'ALL' || (range && idx + 1 >= Number(range[1]) && idx + 1 <= Number(range[2] || range[1]))) {
@@ -566,6 +603,11 @@ function updatePresetPillsState(activeType) {
 }
 
 function updateChipsUI() {
+    const lessonSelect = document.getElementById('kanjiLessonSelect');
+    if (lessonSelect && currentKanjiCourse === 'A2_2') {
+        const selected = KANJI_LESSON_ORDER.find(lid => selectedLessons.has(lid)) || KANJI_LESSON_ORDER[0];
+        lessonSelect.value = `L${String(selected).match(/L(\d+)$/)?.[1] || 1}`;
+    }
     KANJI_LESSON_ORDER.forEach(lid => {
         const isSel = selectedLessons.has(lid);
 
@@ -680,6 +722,7 @@ function applyLessonFilter(keepPage = false) {
 
 function setKanjiViewMode(mode) {
     if (!['cards', 'grid'].includes(mode)) return;
+    if (currentKanjiCourse === 'A2_2') mode = 'cards';
     if (kanjiViewMode === mode) return;
     kanjiViewMode = mode;
     const btnCards = document.getElementById('btnViewCards');

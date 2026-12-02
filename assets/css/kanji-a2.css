@@ -195,6 +195,32 @@ body {
 .kanji-lesson-index[hidden] { display: none; }
 .kanji-lesson-index .lesson-chip { min-height: 44px; }
 .kanji-lesson-index .lesson-chip:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.kanji-simple-course .kanji-lesson-index {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #f8fbff;
+}
+.kanji-simple-course .kanji-lesson-index label {
+    color: #1e3a8a;
+    font-weight: 700;
+}
+.kanji-simple-course #kanjiLessonSelect {
+    min-width: min(100%, 260px);
+    min-height: 44px;
+    font-size: 1rem;
+}
+.kanji-simple-course .kanji-course-note,
+.kanji-simple-course .toolbar-primary-row,
+.kanji-simple-course .lesson-filter-drawer,
+.kanji-simple-course .kanji-view-toolbar,
+.kanji-simple-course .kanji-pagination-bar {
+    display: none !important;
+}
 .kanji-lesson-heading {
     grid-column: 1 / -1;
     margin: 8px 0 0;
@@ -1672,6 +1698,8 @@ footer {
     }
     .preset-pill { flex-shrink: 0; }
     .kanji-page-controls { gap: 8px; }
+    .kanji-simple-course .kanji-lesson-index { align-items: stretch; }
+    .kanji-simple-course #kanjiLessonSelect { width: 100%; max-width: none; }
 
     /* Filters */
     .controls {
