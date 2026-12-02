@@ -32,7 +32,7 @@ function render121Table() {
                 <td><strong>${item.meaning}</strong><ul class="lookup-examples">${item.examples.map((ex, i) =>
                     `<li><span lang="ja">${ex.word}（${ex.reading}）</span>: ${ex.vi} <button type="button" class="btn-sound-small" data-example="${i}" aria-label="Nghe ${ex.word}">Nghe</button></li>`
                 ).join('')}</ul></td>
-                <td>${item.hv}</td>
+                <td>Hán Việt: ${item.hv}</td>
                 <td><button type="button" class="btn-lookup-writing">Xem nét & tập viết</button></td>`;
             tr.querySelector('.btn-lookup-writing').addEventListener('click', () => openKanjiCharacter(item.lesson, item.char));
             tr.querySelectorAll('[data-example]').forEach(button => {
@@ -92,14 +92,14 @@ function apply121Filter(opts) {
 function copyAll121Quizlet() {
     const text = current121Filtered.map(item => `${item.kanji}\t[${item.kana}] ${item.vi}`).join('\n');
     navigator.clipboard.writeText(text).then(() => {
-        alert(`✅ Đã sao chép ${current121Filtered.length} từ chuẩn định dạng Tab cho Quizlet Pro!`);
+        alert(`Đã sao chép ${current121Filtered.length} mục chuẩn định dạng Tab cho Quizlet Pro!`);
     });
 }
 
 function copyAll121Colon() {
     const text = current121Filtered.map(item => `${item.kanji}、${item.vi}: ${item.kana}`).join('\n');
     navigator.clipboard.writeText(text).then(() => {
-        alert(`✅ Đã sao chép ${current121Filtered.length} từ định dạng: Từ、Nghĩa: Kana!`);
+        alert(`Đã sao chép ${current121Filtered.length} mục định dạng: Chữ/Từ、Nghĩa: Cách đọc!`);
     });
 }
 
