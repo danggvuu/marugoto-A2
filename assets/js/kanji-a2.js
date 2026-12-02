@@ -69,6 +69,9 @@ function render121Table() {
 
 function filter121Vocab(lesson, btn) {
     current121Lesson = lesson;
+    if (lesson === 'A2_2' || String(lesson).startsWith('A2-2 ')) {
+        document.getElementById('search121Input').value = '';
+    }
     document.querySelectorAll('.filter-121-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     apply121Filter();
@@ -145,6 +148,7 @@ function saveKanjiCheckpoint() {
             t: Date.now(),
             currentKanjiTab,
             currentKanjiCourse,
+            lessonListVersion: 1,
             courseStates: kanjiCourseStates,
             kanjiCurrentPage,
             kanjiViewMode,
@@ -259,6 +263,7 @@ function configureKanjiCourse(courseId) {
 
 function captureKanjiCourseState() {
     return {
+        lessonListVersion: 1,
         selectedLessons: Array.from(selectedLessons),
         searchQuery: document.getElementById('searchInput').value,
         kanjiCurrentPage,
@@ -272,11 +277,16 @@ function captureKanjiCourseState() {
 function applyKanjiCourseState(state = {}) {
     selectedLessons = new Set(Array.isArray(state.selectedLessons)
         ? state.selectedLessons.filter(lid => KANJI_LESSON_ORDER.includes(lid)) : KANJI_LESSON_ORDER);
-    const query = typeof state.searchQuery === 'string' ? state.searchQuery : '';
+    const oldSingleCharacterState = currentKanjiCourse === 'A2_2' && selectedLessons.size === 1 && state.lessonListVersion !== 1;
+    const query = !oldSingleCharacterState && typeof state.searchQuery === 'string' ? state.searchQuery : '';
     document.getElementById('searchInput').value = query;
     document.getElementById('searchClearBtn').style.display = query ? 'block' : 'none';
     kanjiCurrentPage = Number.isInteger(state.kanjiCurrentPage) ? Math.max(1, state.kanjiCurrentPage) : 1;
     if (['cards', 'grid'].includes(state.kanjiViewMode)) kanjiViewMode = state.kanjiViewMode;
+    if (oldSingleCharacterState) {
+        kanjiViewMode = 'cards';
+        kanjiCurrentPage = 1;
+    }
     document.getElementById('btnViewCards').classList.toggle('active', kanjiViewMode === 'cards');
     document.getElementById('btnViewGrid').classList.toggle('active', kanjiViewMode === 'grid');
     typingAnswers = state.typingAnswers && typeof state.typingAnswers === 'object' && !Array.isArray(state.typingAnswers) ? state.typingAnswers : {};
@@ -305,8 +315,8 @@ function openKanjiCharacter(lesson, char) {
     configureKanjiCourse(courseId);
     applyKanjiCourseState(kanjiCourseStates[courseId]);
     selectedLessons = new Set([lesson]);
-    document.getElementById('searchInput').value = char;
-    document.getElementById('searchClearBtn').style.display = 'block';
+    document.getElementById('searchInput').value = courseId === 'A2_2' ? '' : char;
+    document.getElementById('searchClearBtn').style.display = courseId === 'A2_2' ? 'none' : 'block';
     kanjiViewMode = 'cards';
     document.getElementById('btnViewCards').classList.add('active');
     document.getElementById('btnViewGrid').classList.remove('active');
@@ -316,7 +326,15 @@ function openKanjiCharacter(lesson, char) {
     applyLessonFilter();
     switchTab('tab-cards');
     history.replaceState(null, '', `${location.pathname}#tab-cards`);
-    document.getElementById('cardsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const index = filteredKanji.findIndex(item => item.lesson === lesson && item.char === char);
+    const target = document.querySelector(`.kanji-card[data-index="${index}"]`);
+    if (target) {
+        if (!target.dataset.loaded) {
+            target.dataset.loaded = 'true';
+            initKanjiPlayer(filteredKanji[index], index);
+        }
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
     return true;
 }
 
@@ -366,12 +384,7 @@ function initKanjiLessonChips() {
             const isCurrent = selectedLessons.size === 1 && selectedLessons.has(lid);
             button.classList.toggle('active', isCurrent);
             button.setAttribute('aria-pressed', String(isCurrent));
-            button.onclick = () => {
-                clearTimeout(kanjiSearchDebounceTimer);
-                document.getElementById('searchInput').value = '';
-                document.getElementById('searchClearBtn').style.display = 'none';
-                selectPreset(`L${idx + 1}`);
-            };
+            button.onclick = () => selectPreset(`L${idx + 1}`);
             lessonButtons.appendChild(button);
         }
 
@@ -476,9 +489,22 @@ function toggleLesson(lid, idx, event) {
     }
 
     lastClickedLessonIdx = idx;
+    prepareKanjiLessonList();
     updatePresetPillsState();
     updateChipsUI();
     applyLessonFilter();
+}
+
+function prepareKanjiLessonList() {
+    if (currentKanjiCourse !== 'A2_2') return;
+    clearTimeout(kanjiSearchDebounceTimer);
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchClearBtn').style.display = 'none';
+    if (selectedLessons.size !== 1) return;
+    kanjiViewMode = 'cards';
+    document.getElementById('btnViewCards').classList.add('active');
+    document.getElementById('btnViewGrid').classList.remove('active');
+    switchTab('tab-cards', {skipSave: true});
 }
 
 // Chọn dải bài liên tục từ Range Dropdown
@@ -499,6 +525,7 @@ function applyRangeSelection(isBar = false) {
         selectedLessons.add(KANJI_LESSON_ORDER[i]);
     }
 
+    prepareKanjiLessonList();
     updatePresetPillsState();
     updateChipsUI();
     applyLessonFilter();
@@ -521,6 +548,7 @@ function selectPreset(type) {
     });
 
     lastClickedLessonIdx = -1;
+    prepareKanjiLessonList();
     updatePresetPillsState(type);
     updateChipsUI();
     applyLessonFilter();
@@ -730,6 +758,10 @@ function renderKanjiPagination(totalItems, currentPage, pageSize) {
     if (btmBar) btmBar.innerHTML = fullHtml;
 }
 
+function kanjiDetailPageSize(totalItems) {
+    return currentKanjiCourse === 'A2_2' && selectedLessons.size === 1 ? Math.max(1, totalItems) : KANJI_PAGE_SIZE;
+}
+
 window.setKanjiViewMode = setKanjiViewMode;
 window.setKanjiPage = setKanjiPage;
 window.viewKanjiDetail = function(globalIndex) {
@@ -739,7 +771,7 @@ window.viewKanjiDetail = function(globalIndex) {
     if (btnCards) btnCards.classList.add('active');
     if (btnGrid) btnGrid.classList.remove('active');
     
-    kanjiCurrentPage = Math.floor(globalIndex / KANJI_PAGE_SIZE) + 1;
+    kanjiCurrentPage = Math.floor(globalIndex / kanjiDetailPageSize(filteredKanji.length)) + 1;
     renderCards(filteredKanji, true);
     saveKanjiCheckpoint();
     setTimeout(() => {
@@ -843,15 +875,16 @@ function renderCards(data, preserveScroll = false) {
 
     // Standard Cards View
     container.className = 'cards-list';
-    const totalPages = Math.max(1, Math.ceil(data.length / KANJI_PAGE_SIZE));
+    const pageSize = kanjiDetailPageSize(data.length);
+    const totalPages = Math.max(1, Math.ceil(data.length / pageSize));
     if (kanjiCurrentPage > totalPages) kanjiCurrentPage = totalPages;
     if (kanjiCurrentPage < 1) kanjiCurrentPage = 1;
 
-    const startIdx = (kanjiCurrentPage - 1) * KANJI_PAGE_SIZE;
-    const endIdx = Math.min(startIdx + KANJI_PAGE_SIZE, data.length);
+    const startIdx = (kanjiCurrentPage - 1) * pageSize;
+    const endIdx = Math.min(startIdx + pageSize, data.length);
     const pageItems = data.slice(startIdx, endIdx);
 
-    renderKanjiPagination(data.length, kanjiCurrentPage, KANJI_PAGE_SIZE);
+    renderKanjiPagination(data.length, kanjiCurrentPage, pageSize);
 
     const fragment = document.createDocumentFragment();
 
@@ -861,6 +894,7 @@ function renderCards(data, preserveScroll = false) {
         const card = document.createElement('div');
         card.className = 'kanji-card';
         card.dataset.index = globalIndex;
+        card.dataset.kanji = item.char;
 
         const examplesHtml = item.examples.map(ex => 
             `<div class="example-line">• <span class="example-jp" style="cursor:pointer;" onclick="speakJapanese('${ex.reading}', this)" title="Nghe cách đọc ${ex.reading}">${ex.word}（${ex.reading}）</span> <button type="button" class="fc-speaker-btn" style="width:24px; height:24px; font-size:12px; margin-left:4px; vertical-align:middle;" onclick="speakJapanese('${ex.reading}', this)" title="Nghe cách đọc ${ex.reading}">🔊</button> : ${ex.vi}${ex.note ? `<small class="kanji-example-note">${ex.note}</small>` : ''}</div>`
@@ -1743,9 +1777,6 @@ function restoreKanjiCheckpoint() {
         if (search121El && typeof saved.search121Query === 'string') {
             search121El.value = saved.search121Query;
         }
-        kanjiViewMode = saved.kanjiViewMode === 'grid' ? 'grid' : 'cards';
-        document.getElementById('btnViewCards').classList.toggle('active', kanjiViewMode === 'cards');
-        document.getElementById('btnViewGrid').classList.toggle('active', kanjiViewMode === 'grid');
         initKanjiLessonChips();
         updatePresetPillsState();
         if (typeof updateChipsUI === 'function') updateChipsUI();
