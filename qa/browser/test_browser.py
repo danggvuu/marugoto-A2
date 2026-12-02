@@ -147,12 +147,14 @@ class StudyFlows(unittest.TestCase):
     def test_a2_2_kanji_filters_audio_and_restore(self):
         self.go("kanji_a2.html")
         self.page.locator('[onclick="switchTab(\\\'tab-vocab-11-18\\\')"]').click()
-        official_counts = [8, 13, 18, 10, 11, 11, 9, 8, 8, 9, 11, 10, 11, 7, 9, 9, 10, 9]
-        for lesson, count in enumerate(official_counts, 1):
+        for lesson in range(1, 19):
+            items = self.page.evaluate('(lesson) => A2_2_KANJI_DATA.filter(item => item.lesson === `A2-2 L${lesson}`)', lesson)
+            count = len(items)
             self.page.locator(f'.filter-121-btn[onclick="filter121Vocab(\'A2-2 L{lesson}\', this)"]').click()
             self.assertEqual(self.page.locator("#table121Body tr").count(), count)
+            self.assertEqual(self.page.locator('#table121Body .lookup-char').all_text_contents(), [item['char'] for item in items])
             self.page.evaluate("() => {window.__spoken=[];window.speakText=text=>__spoken.push(text);}")
-            expected = self.page.locator("#table121Body tr").first.locator("td").nth(3).inner_text()
+            expected = items[0]['examples'][0]['reading']
             self.page.locator("#table121Body .btn-sound-small").first.click()
             self.assertEqual(self.page.evaluate("__spoken.at(-1)"), expected)
             self.reload()

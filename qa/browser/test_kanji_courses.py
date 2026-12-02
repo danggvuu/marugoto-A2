@@ -187,6 +187,79 @@ class KanjiCourses(unittest.TestCase):
                 self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
                 self.assertTrue(cards.evaluate_all('els => els.every(el => el.scrollWidth <= el.clientWidth)'))
 
+    def test_lesson_six_lookup_characters_examples_search_and_writing(self):
+        self.go('kanji_a2.html#tab-vocab-11-18')
+        self.page.locator('[onclick="filter121Vocab(\'A2-2 L6\', this)"]').click()
+        rows = self.page.locator('#table121Body .kanji-lookup-row')
+        self.assertEqual(rows.locator('.lookup-char').all_text_contents(), list('観光地女性男動物空気料金無明便利中一年'))
+        self.assertEqual(rows.count(), 19)
+        for char in ['観', '光', '地']:
+            row = self.page.locator(f'#table121Body [data-kanji="{char}"]')
+            self.assertIn('観光地（かんこうち）', row.inner_text())
+            self.assertIn('On:', row.inner_text())
+            self.assertIn('Kun:', row.inner_text())
+        for width in [360, 390, 768, 1440]:
+            self.page.set_viewport_size({'width': width, 'height': 900})
+            self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+        self.page.locator('#search121Input').fill('かんこうち')
+        self.assertEqual(rows.locator('.lookup-char').all_text_contents(), list('観光地'))
+        self.page.locator('#table121Body [data-kanji="光"] .btn-lookup-writing').click()
+        expect(self.page.locator('#tab-cards')).to_have_class('tab-panel active')
+        expect(self.page.locator('.kanji-badge')).to_have_text('光')
+        expect(self.page.locator('#kanji-svg-container-0 .active-strokes path')).to_have_count(6)
+        expect(self.page.locator('#stroke-steps-0 .stroke-step-box')).to_have_count(6)
+        self.page.locator('#step-box-0-1').click()
+        self.assertEqual(self.page.evaluate('kanjiPlayers[0].currentStroke'), 1)
+        self.page.locator('#btn-next-0').click()
+        self.assertEqual(self.page.evaluate('kanjiPlayers[0].currentStroke'), 2)
+        self.page.locator('#btn-prev-0').click()
+        self.assertEqual(self.page.evaluate('kanjiPlayers[0].currentStroke'), 1)
+        self.page.locator('#btn-play-0').click()
+        self.page.clock.run_for(6000)
+        self.assertEqual(self.page.evaluate('kanjiPlayers[0].currentStroke'), 6)
+        self.page.locator('#btn-draw-0').click()
+        canvas = self.page.locator('#canvas-0')
+        expect(canvas).to_have_class('practice-canvas active')
+        canvas.dispatch_event('pointerdown', {'clientX': 20, 'clientY': 20})
+        canvas.dispatch_event('pointermove', {'clientX': 50, 'clientY': 50})
+        canvas.dispatch_event('pointerup')
+        self.assertTrue(canvas.evaluate("el => el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(value => value)"))
+        self.page.locator('#btn-clear-0').click()
+        self.assertFalse(canvas.evaluate("el => el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(value => value)"))
+        self.page.locator('[onclick="switchTab(\'tab-vocab-11-18\')"]').click()
+        self.assertEqual(self.page.locator('#search121Input').input_value(), 'かんこうち')
+        self.assertEqual(rows.count(), 3)
+
+    def test_a22_all_strokes_are_local_and_match_dictionary_counts(self):
+        self.go('kanji_a2.html')
+        results = self.page.evaluate('''async () => {
+            const characters = [...new Map(A2_2_KANJI_DATA.map(item => [item.char, item])).values()];
+            return Promise.all(characters.map(async item => {
+                const svg = new DOMParser().parseFromString(await fetchKanjiSvg(item.char), 'image/svg+xml');
+                return {char:item.char, expected:item.strokes, actual:svg.querySelectorAll('path').length,
+                    numbers:svg.querySelectorAll('text').length};
+            }));
+        }''')
+        self.assertEqual(len(results), 202)
+        self.assertTrue(all(item['actual'] == item['expected'] == item['numbers'] for item in results), results)
+
+    def test_a22_lesson_diagrams_and_link_open_exact_character(self):
+        self.go('lessons/Marugoto_A2_2_Lesson_6.html')
+        card = self.page.locator('#sec-kanji [data-kanji="観"]')
+        expect(card.locator('.kanji-stroke-diagrams li')).to_have_count(18)
+        self.assertTrue(card.locator('.kanji-stroke-diagrams use').evaluate_all('els => els.every(el => document.getElementById(el.getAttribute("href").slice(1)))'))
+        for width in [360, 390, 768, 1440]:
+            self.page.set_viewport_size({'width': width, 'height': 900})
+            self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+            self.assertTrue(self.page.locator('#sec-kanji .kanji-detail-card').evaluate_all('els => els.every(el => el.scrollWidth <= el.clientWidth)'))
+        card.locator('.kanji-writing-link').click()
+        expect(self.page.locator('.kanji-badge')).to_have_text('観')
+        expect(self.page.locator('#stroke-steps-0 .stroke-step-box')).to_have_count(18)
+        self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_2')
+        self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), ['A2-2 L6'])
+        self.reload()
+        expect(self.page.locator('.kanji-badge')).to_have_text('観')
+
 
 if __name__ == '__main__':
     unittest.main()

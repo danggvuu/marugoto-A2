@@ -147,7 +147,7 @@ for (let lesson = 1; lesson <= 18; lesson++) {
     assert.deepStrictEqual(renderedCards.map(match => match[1]), characterCards.map(item => item.char),
         `Lesson ${lesson} HTML must render every character once, in order`);
     assert(kanjiSection.includes(`Bài ${lesson} (${characterCards.length} chữ)`));
-    assert(new RegExp(`href="#sec-kanji"[^>]*>[^<]*\\b${characterCards.length} Từ Kanji</a>`).test(html),
+    assert(new RegExp(`href="#sec-kanji"[^>]*>[^<]*\\b${characterCards.length} Chữ Kanji</a>`).test(html),
         `Lesson ${lesson} navigation must count character cards`);
     assert(new RegExp(`<div class="stat-number">${characterCards.length}</div>\\s*<div class="stat-label">Chữ Kanji riêng lẻ</div>`).test(html),
         `Lesson ${lesson} hero must count character cards`);
@@ -164,6 +164,10 @@ for (let lesson = 1; lesson <= 18; lesson++) {
         assert.deepStrictEqual(examples, item.examples.map(example =>
             [`${escapeHtml(example.word)} (${escapeHtml(example.reading)})`, escapeHtml(example.vi)]),
             `Lesson ${lesson}:${char} HTML must retain every example's word, reading and Vietnamese meaning`);
+        assert.strictEqual((cardHtml.match(/<svg viewBox="0 0 109 109" role="img"/g) || []).length, item.strokes,
+            `Lesson ${lesson}:${char} must show every stroke as a drawing`);
+        assert(cardHtml.includes(`lesson=${lesson}&amp;char=${char}#tab-cards`),
+            `Lesson ${lesson}:${char} must link to its own stroke player`);
     });
     const officialWords = new Set(officialRows.map(item => item.word));
     assert.deepStrictEqual(

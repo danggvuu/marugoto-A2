@@ -35,7 +35,7 @@ class BuildHelpersTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="marugoto helpers ")
         self.addCleanup(self.temp.cleanup)
         self.workspace = Path(self.temp.name)
-        for name in ("data/generated/kanji_vocab_a2_2.json", "assets/data/kanji_a2_data.js", "kanji_a2.html"):
+        for name in ("data/generated/kanji_vocab_a2_2.json", "data/generated/kanji_characters_a2_2.json", "assets/data/kanji_a2_data.js", "kanji_a2.html"):
             dest = self.workspace / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, dest)
@@ -83,19 +83,20 @@ class BuildHelpersTest(unittest.TestCase):
     def test_html_counts_follow_full_source(self):
         path = self.workspace / "kanji_a2.html"
         html = path.read_text(encoding="utf-8")
-        html = re.sub(r"\(\d+\)", "(0)", html)
-        html = html.replace("302 Mục Từ Kanji", "0 Mục Từ Kanji")
-        html = html.replace("181 mục Kanji A2-2", "0 mục Kanji A2-2")
+        html = re.sub(r"\(\d+( chữ)?\)", lambda match: f"(0{match[1] or ''})", html)
+        html = html.replace("374 Mục Tra Cứu Kanji", "0 Mục Tra Cứu Kanji")
+        html = html.replace("253 thẻ chữ Hán A2-2", "0 thẻ chữ Hán A2-2")
         path.write_text(html, encoding="utf-8")
         self.sync()
         html = path.read_text(encoding="utf-8")
-        self.assertIn("302 Mục Từ Kanji", html)
-        self.assertIn("Tất Cả (302)", html)
-        self.assertIn("Trọn Bộ A2-2 (181)", html)
-        self.assertIn("181 mục Kanji A2-2 bài 1–18.", html)
-        source = json.loads((self.workspace / "data/generated/kanji_vocab_a2_2.json").read_text(encoding="utf-8"))
+        self.assertIn("374 Mục Tra Cứu Kanji", html)
+        self.assertIn("Tất Cả (374)", html)
+        self.assertIn("Trọn Bộ A2-2 (253 chữ)", html)
+        self.assertIn("253 thẻ chữ Hán A2-2 bài 1–18.", html)
+        source = json.loads((self.workspace / "data/generated/kanji_characters_a2_2.json").read_text(encoding="utf-8"))
         for number in range(1, 19):
-            self.assertIn(f"Bài {number} ({len(source[f'lesson_{number}'])})</button>", html)
+            count = sum(item['lesson'] == f'A2-2 L{number}' for item in source)
+            self.assertIn(f"Bài {number} ({count} chữ)</button>", html)
 
     def test_legacy_cli_and_main_delegate_from_unrelated_cwd(self):
         script = self.workspace / "scripts/build_a2_2_lessons.py"
