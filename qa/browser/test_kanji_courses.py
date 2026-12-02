@@ -17,6 +17,43 @@ class KanjiCourses(unittest.TestCase):
     go = harness.StudyFlows.go
     reload = harness.StudyFlows.reload
 
+    def test_a22_lists_lessons_individually_with_group_headings(self):
+        self.go('kanji_a2.html')
+        expect(self.page.locator('#kanjiLessonIndex')).to_be_hidden()
+        self.page.locator('#course-A2_2').click()
+        expect(self.page.locator('#kanjiLessonIndex')).to_be_visible()
+        buttons = self.page.locator('#kanjiLessonButtons button')
+        self.assertEqual(buttons.count(), 18)
+        for number in range(1, 19):
+            lesson = f'A2-2 L{number}'
+            button = self.page.locator(f'#lesson-index-A2-2-L{number}')
+            button.click()
+            expected = self.page.evaluate('(lesson) => A2_2_KANJI_DATA.filter(item => item.lesson === lesson)', lesson)
+            self.assertEqual(self.page.evaluate('Array.from(selectedLessons)'), [lesson])
+            expect(button).to_have_attribute('aria-pressed', 'true')
+            self.assertEqual(self.page.locator('#kanjiLessonButtons .active').count(), 1)
+            expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text(f'A2.2 Bài {number}')
+            self.assertEqual(self.page.locator('#cardsContainer .k-tile-char').all_text_contents(), [item['char'] for item in expected])
+        self.reload()
+        expect(self.page.locator('#lesson-index-A2-2-L18')).to_have_attribute('aria-pressed', 'true')
+        expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text('A2.2 Bài 18')
+        self.page.locator('#searchInput').fill('khong-co-chu-phu-hop')
+        self.page.locator('#lesson-index-A2-2-L1').click()
+        self.assertEqual(self.page.locator('#searchInput').input_value(), '')
+        self.page.locator('.k-tile-btn-detail').first.click()
+        expect(self.page.locator('#cardsContainer .kanji-lesson-heading')).to_have_text('A2.2 Bài 1')
+        self.page.locator('#btnViewGrid').click()
+        self.page.locator('#preset-all').click()
+        self.assertEqual(self.page.locator('#cardsContainer .kanji-lesson-heading').all_text_contents(), ['A2.2 Bài 1', 'A2.2 Bài 2'])
+        for width in [390, 1440]:
+            self.page.set_viewport_size({'width': width, 'height': 1000})
+            self.assertEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+        self.page.locator('[onclick="switchTab(\'tab-vocab-11-18\')"]').click()
+        expect(self.page.locator('#kanjiLessonIndex')).to_be_hidden()
+        self.page.locator('[onclick="filter121Vocab(\'A2_2\', this)"]').click()
+        self.assertEqual(self.page.locator('#table121Body .lookup-lesson-heading').all_text_contents(), [f'A2.2 Bài {number}' for number in range(1, 19)])
+        self.assertEqual(self.page.locator('#table121Body .kanji-lookup-row').count(), 253)
+
     def test_course_counts_pagination_filters_and_readings(self):
         self.go('kanji_a2.html')
         self.assertEqual(self.page.evaluate('currentKanjiCourse'), 'A2_1')

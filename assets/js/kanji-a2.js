@@ -19,7 +19,18 @@ function render121Table() {
         return;
     }
 
+    const groupLessons = new Set(current121Filtered.map(item => item.lesson)).size > 1;
     current121Filtered.forEach((item, idx) => {
+        if (groupLessons && item.char && current121Filtered[idx - 1]?.lesson !== item.lesson) {
+            const heading = document.createElement('tr');
+            heading.className = 'lookup-lesson-heading';
+            const label = document.createElement('th');
+            label.colSpan = 7;
+            label.scope = 'rowgroup';
+            label.textContent = item.lessonName;
+            heading.appendChild(label);
+            tbody.appendChild(heading);
+        }
         const tr = document.createElement('tr');
         if (item.char) {
             tr.className = 'kanji-lookup-row';
@@ -162,6 +173,8 @@ function switchTab(tabId, opts) {
     });
     const targetPanel = document.getElementById(tabId);
     if (targetPanel) targetPanel.classList.add('active');
+    const lessonIndex = document.getElementById('kanjiLessonIndex');
+    if (lessonIndex) lessonIndex.hidden = currentKanjiCourse !== 'A2_2' || tabId !== 'tab-cards';
 
     if (tabId === 'tab-exercises' && !(opts && opts.isRestore)) {
         renderTypingExercise();
@@ -241,6 +254,7 @@ function configureKanjiCourse(courseId) {
     document.getElementById('kanjiCourseTitle').textContent = `Kanji Marugoto ${course.label}`;
     document.getElementById('kanjiCourseSummary').textContent = `${activeKanjiData.length} chữ Hán · ${course.label} · Học từng chữ với âm On/Kun, xem nét và tập viết.`;
     document.getElementById('lessonFilterLabel').textContent = `⚙️ Lọc ${KANJI_LESSON_ORDER.length} bài ${course.label}`;
+    document.getElementById('kanjiLessonIndex').hidden = courseId !== 'A2_2' || currentKanjiTab !== 'tab-cards';
 }
 
 function captureKanjiCourseState() {
@@ -323,6 +337,7 @@ function showToast(msg) {
 // Khởi tạo các Chip & Dropdown dải bài & Custom Multi-Select Dropdown một lần duy nhất
 function initKanjiLessonChips() {
     const container = document.getElementById('chipsContainerKanji');
+    const lessonButtons = document.getElementById('kanjiLessonButtons');
     const rangeStart = document.getElementById('rangeStart');
     const rangeEnd = document.getElementById('rangeEnd');
     const rangeStartBar = document.getElementById('rangeStartBar');
@@ -330,6 +345,7 @@ function initKanjiLessonChips() {
     const msList = document.getElementById('msOptionsListKanji');
 
     if (container) container.innerHTML = '';
+    if (lessonButtons) lessonButtons.innerHTML = '';
     if (rangeStart) rangeStart.innerHTML = '';
     if (rangeEnd) rangeEnd.innerHTML = '';
     if (rangeStartBar) rangeStartBar.innerHTML = '';
@@ -340,6 +356,24 @@ function initKanjiLessonChips() {
         const count = lessonCounts[lid] || 0;
         const title = KANJI_LESSON_TITLES[lid] || kanjiLessonLabel(lid);
         const domId = kanjiLessonDomId(lid);
+
+        if (lessonButtons && currentKanjiCourse === 'A2_2') {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'lesson-chip';
+            button.id = `lesson-index-${domId}`;
+            button.textContent = `${kanjiLessonLabel(lid)} (${count} chữ)`;
+            const isCurrent = selectedLessons.size === 1 && selectedLessons.has(lid);
+            button.classList.toggle('active', isCurrent);
+            button.setAttribute('aria-pressed', String(isCurrent));
+            button.onclick = () => {
+                clearTimeout(kanjiSearchDebounceTimer);
+                document.getElementById('searchInput').value = '';
+                document.getElementById('searchClearBtn').style.display = 'none';
+                selectPreset(`L${idx + 1}`);
+            };
+            lessonButtons.appendChild(button);
+        }
 
         // A. Tạo Option Item trong Custom Multi-Select Dropdown
         if (msList) {
@@ -509,6 +543,12 @@ function updateChipsUI() {
 
         // 1. Cập nhật Chip Button
         const domId = kanjiLessonDomId(lid);
+        const lessonButton = document.getElementById(`lesson-index-${domId}`);
+        if (lessonButton) {
+            const isCurrent = isSel && selectedLessons.size === 1;
+            lessonButton.classList.toggle('active', isCurrent);
+            lessonButton.setAttribute('aria-pressed', String(isCurrent));
+        }
         const chip = document.getElementById(`chip-${domId}`);
         if (chip) {
             chip.classList.toggle('active', isSel);
@@ -730,6 +770,15 @@ function speakKanjiReadings(readings, button) {
     speakJapanese(parts.join('。'), button);
 }
 
+function appendKanjiLessonHeading(fragment, item, previousLesson) {
+    if (currentKanjiCourse !== 'A2_2' || item.lesson === previousLesson) return;
+    const heading = document.createElement('h2');
+    heading.className = 'kanji-lesson-heading';
+    heading.dataset.lesson = item.lesson;
+    heading.textContent = item.lessonName;
+    fragment.appendChild(heading);
+}
+
 function renderCards(data, preserveScroll = false) {
     const container = document.getElementById('cardsContainer');
     if (!container) return;
@@ -762,6 +811,7 @@ function renderCards(data, preserveScroll = false) {
 
         const fragment = document.createDocumentFragment();
         pageItems.forEach((item, localIdx) => {
+            appendKanjiLessonHeading(fragment, item, pageItems[localIdx - 1]?.lesson);
             const globalIndex = startIdx + localIdx;
             const tile = document.createElement('div');
             tile.className = 'kanji-compact-tile';
@@ -806,6 +856,7 @@ function renderCards(data, preserveScroll = false) {
     const fragment = document.createDocumentFragment();
 
     pageItems.forEach((item, localIdx) => {
+        appendKanjiLessonHeading(fragment, item, pageItems[localIdx - 1]?.lesson);
         const globalIndex = startIdx + localIdx;
         const card = document.createElement('div');
         card.className = 'kanji-card';

@@ -191,6 +191,20 @@ body {
     color: #475569;
 }
 
+.kanji-lesson-index { display: grid; gap: 8px; }
+.kanji-lesson-index[hidden] { display: none; }
+.kanji-lesson-index .lesson-chip { min-height: 44px; }
+.kanji-lesson-index .lesson-chip:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.kanji-lesson-heading {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary-dark);
+    font-size: 1.15rem;
+}
+.ex-table .lookup-lesson-heading th { background: var(--primary-light); color: var(--primary-dark); }
+
 .lookup-char {
     display: block;
     font-size: 2.4rem;
